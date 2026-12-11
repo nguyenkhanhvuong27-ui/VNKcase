@@ -122,6 +122,136 @@
             header, .no-print { display: none !important; }
             body { background: #ffffff; }
         }
+
+        /* QA Formula Card & Mathematical Typography */
+        .qa-card {
+            background: linear-gradient(155deg, #071e3d 0%, #09254c 52%, #0b2d5b 100%);
+            border-radius: 1rem;
+            padding: 1rem;
+            color: #ffffff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        .qa-header {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #60a5fa;
+            margin-bottom: 0.65rem;
+        }
+        .qa-header-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 9999px;
+            background: #38bdf8;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
+            flex-shrink: 0;
+        }
+        .qa-box {
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 0.75rem;
+            padding: 0.65rem 0.75rem;
+        }
+        .qa-tag {
+            display: inline-block;
+            padding: 0.14rem 0.48rem;
+            border-radius: 0.375rem;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(96, 165, 250, 0.28);
+            color: #7dd3fc;
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+        .qa-eq {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.28rem;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 13px;
+            line-height: 1.35;
+            color: #f8fafc;
+        }
+        .qa-var {
+            font-style: italic;
+        }
+        .qa-frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 0.12rem;
+            font-size: 11.5px;
+            line-height: 1.15;
+        }
+        .qa-num {
+            padding: 0 0.25rem 0.14rem;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.75);
+            text-align: center;
+            white-space: nowrap;
+        }
+        .qa-den {
+            padding: 0.14rem 0.25rem 0;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .qa-paren {
+            font-size: 1.85em;
+            font-weight: 300;
+            line-height: 0.85;
+            color: rgba(226, 232, 240, 0.9);
+            font-family: "Times New Roman", serif;
+        }
+        .qa-sqrt {
+            display: inline-flex;
+            align-items: stretch;
+            vertical-align: middle;
+        }
+        .qa-sqrt-sym {
+            font-size: 1.35em;
+            line-height: 0.95;
+            margin-right: 0.05rem;
+        }
+        .qa-sqrt-body {
+            border-top: 1px solid rgba(248, 250, 252, 0.85);
+            padding: 0.12rem 0.22rem 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.15rem;
+        }
+        .qa-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.14rem 0.5rem;
+            border-radius: 0.4rem;
+            font-family: "Be Vietnam Pro", Inter, sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+        }
+        .qa-pill-blue {
+            background: rgba(2, 132, 199, 0.34);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #e0f2fe;
+        }
+        .qa-pill-emerald {
+            background: rgba(16, 185, 129, 0.24);
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            color: #d1fae5;
+        }
+        .qa-pill-amber {
+            background: rgba(245, 158, 11, 0.22);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: #fef3c7;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -430,9 +560,9 @@
             </div>
 
             <!-- 3-Column Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                 <!-- Cột 1: Thông số đầu vào -->
-                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between space-y-4">
+                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
                     <div class="space-y-4">
                         <h2 class="text-base font-bold text-slate-900">Thông số đầu vào</h2>
 
@@ -468,12 +598,29 @@
                         </div>
                     </div>
 
-                    <div class="pt-3 flex items-center gap-2.5">
+                    <div class="pt-1 flex items-center gap-2.5">
                         <button type="button" onclick="calcMod1()" class="cta-pill-btn flex-1 py-2.5 px-4 rounded-full text-white text-sm font-semibold">
                             Tính toán
                         </button>
                         <button type="button" onclick="resetMod1()" class="py-2.5 px-4 rounded-full bg-[#eef3f9] hover:bg-slate-200/80 text-slate-700 text-sm font-semibold transition">
                             Đặt lại
+                        </button>
+                    </div>
+
+                    <!-- Ca lâm sàng mẫu -->
+                    <div class="pt-3 border-t border-slate-100 space-y-2">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">CA LÂM SÀNG MẪU (CHỌN NHANH)</div>
+                        <button type="button" onclick="setMod1Preset(20, 3.0, 3, 1.5)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-brandLight/60 hover:border-blue-200 flex items-center justify-between text-xs transition">
+                            <span class="font-semibold text-slate-700">Tiền liệt tuyến (CHHiP)</span>
+                            <span class="font-mono font-semibold text-[#0062cc]">20 × 3.0 Gy</span>
+                        </button>
+                        <button type="button" onclick="setMod1Preset(15, 2.67, 3, 4)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-brandLight/60 hover:border-blue-200 flex items-center justify-between text-xs transition">
+                            <span class="font-semibold text-slate-700">Ung thư vú (START-B)</span>
+                            <span class="font-mono font-semibold text-[#0062cc]">15 × 2.67 Gy</span>
+                        </button>
+                        <button type="button" onclick="setMod1Preset(35, 2.0, 3, 10)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-brandLight/60 hover:border-blue-200 flex items-center justify-between text-xs transition">
+                            <span class="font-semibold text-slate-700">Đầu – Cổ (Quy ước CFRT)</span>
+                            <span class="font-mono font-semibold text-[#0062cc]">35 × 2.0 Gy</span>
                         </button>
                     </div>
                 </div>
@@ -491,7 +638,7 @@
                         <div class="p-3.5 rounded-xl bg-brandLight/70 border border-blue-200/70">
                             <div class="text-xs font-semibold text-[#0056b3]">BED Mô lành</div>
                             <div id="m1-bed-oar" class="text-2xl font-extrabold text-slate-900 mt-1">120.00</div>
-                            <div id="m1-bed-oar-unit" class="text-xs text-slate-500 mt-0.5">Gy₃</div>
+                            <div id="m1-bed-oar-unit" class="text-xs text-slate-500 mt-0.5">Gy<sub>3</sub></div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-sky-50/80 border border-sky-200/70">
                             <div class="text-xs font-semibold text-sky-800">EQD2 Mô lành</div>
@@ -501,7 +648,7 @@
                         <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200/70">
                             <div class="text-xs font-semibold text-rose-700">BED Mô bướu</div>
                             <div id="m1-bed-tumor" class="text-2xl font-extrabold text-slate-900 mt-1">180.00</div>
-                            <div id="m1-bed-tumor-unit" class="text-xs text-slate-500 mt-0.5">Gy₁.₅</div>
+                            <div id="m1-bed-tumor-unit" class="text-xs text-slate-500 mt-0.5">Gy<sub>1.5</sub></div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/70">
                             <div class="text-xs font-semibold text-amber-800">EQD2 Mô bướu</div>
@@ -510,16 +657,38 @@
                         </div>
                     </div>
 
-                    <div class="rounded-xl bg-gradient-to-br from-[#071e3d] to-[#0b2d5b] p-4 text-white font-mono text-xs space-y-1.5">
-                        <div class="text-[11px] font-bold tracking-wider uppercase text-[#60a5fa]">KIỂM TRA CHÉO CÔNG THỨC (QA)</div>
-                        <div>BED = n · d · (1 + d / (α/β))</div>
-                        <div>EQD2 = D · (d + α/β) / (2 + α/β)</div>
-                        <div id="m1-qa-detail" class="pt-1 border-t border-white/15 text-blue-100 leading-relaxed"></div>
+                    <div class="qa-card">
+                        <div class="qa-header">
+                            <span class="qa-header-dot"></span>
+                            <span>KIỂM TRA CHÉO CÔNG THỨC (QA)</span>
+                        </div>
+                        <div class="qa-box mb-2.5">
+                            <div class="qa-eq justify-center gap-x-4 gap-y-1.5">
+                                <span class="inline-flex items-center gap-1">
+                                    <span>BED = <span class="qa-var">n</span> · <span class="qa-var">d</span></span>
+                                    <span class="qa-paren">(</span>
+                                    <span>1 +</span>
+                                    <span class="qa-frac">
+                                        <span class="qa-num"><span class="qa-var">d</span></span>
+                                        <span class="qa-den">α/β</span>
+                                    </span>
+                                    <span class="qa-paren">)</span>
+                                </span>
+                                <span class="inline-flex items-center gap-1">
+                                    <span>EQD2 =</span>
+                                    <span class="qa-frac">
+                                        <span class="qa-num">BED</span>
+                                        <span class="qa-den">1 + 2/(α/β)</span>
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                        <div id="m1-qa-steps" class="space-y-2.5"></div>
                     </div>
                 </div>
 
                 <!-- Cột 3: Biểu đồ trực quan -->
-                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between">
+                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <h2 class="text-base font-bold text-slate-900">Biểu đồ trực quan</h2>
@@ -528,9 +697,27 @@
                                 <button id="m1-btn-sf" onclick="setM1Chart('sf')" class="px-3 py-1 rounded-full text-slate-600">Sống sót LQ</button>
                             </div>
                         </div>
-                        <canvas id="m1-canvas" width="420" height="310" class="w-full h-auto rounded-xl bg-slate-50/60 border border-slate-100"></canvas>
+                        <canvas id="m1-canvas" width="420" height="295" class="w-full h-auto rounded-xl bg-slate-50/70 border border-slate-200/70"></canvas>
+                        <p id="m1-chart-caption" class="text-xs text-slate-500 mt-2.5 leading-relaxed">Đối chiếu trực quan tổng liều D, BED và EQD2 giữa mô lành và mô bướu.</p>
                     </div>
-                    <p class="text-xs text-slate-500 mt-3">Đối chiếu trực quan tổng liều D, BED và EQD2 giữa mô lành và mô bướu.</p>
+
+                    <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-800">Phân tích sinh học nhanh</span>
+                            <span id="m1-regime-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-[#0056b3]">Giảm phân liều vừa (MHRT)</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div class="p-2.5 rounded-lg bg-white border border-slate-200/70">
+                                <div class="text-[11px] text-slate-500 font-medium">Hệ số RE mô lành</div>
+                                <div id="m1-re-oar" class="text-sm font-bold text-slate-900 mt-0.5">2.00</div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-white border border-slate-200/70">
+                                <div class="text-[11px] text-slate-500 font-medium">Hệ số RE mô bướu</div>
+                                <div id="m1-re-tumor" class="text-sm font-bold text-slate-900 mt-0.5">3.00</div>
+                            </div>
+                        </div>
+                        <p id="m1-bio-summary" class="text-xs text-slate-600 leading-relaxed"></p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -547,7 +734,7 @@
                 </button>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                 <!-- Cột 1: Thông số đầu vào -->
                 <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
                     <h2 class="text-base font-bold text-slate-900">Thông số đầu vào</h2>
@@ -555,69 +742,73 @@
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Số phân liều (n)</label>
-                            <input id="m2-n" type="number" min="1" value="30" oninput="calcMod2()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 font-semibold">
+                            <input id="m2-n" type="number" min="1" value="30" oninput="calcMod2()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:ring-2 focus:ring-[#0062cc] outline-none font-semibold">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Liều/buổi d (Gy)</label>
-                            <input id="m2-d" type="number" min="0.1" step="0.1" value="2.0" oninput="calcMod2()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 font-semibold">
+                            <input id="m2-d" type="number" min="0.1" step="0.1" value="2.0" oninput="calcMod2()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:ring-2 focus:ring-[#0062cc] outline-none font-semibold">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">α/β Mô bướu (Gy)</label>
-                            <input id="m2-ab-tumor" type="number" min="0.1" step="0.1" value="10" oninput="calcMod2()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 font-semibold">
+                            <input id="m2-ab-tumor" type="number" min="0.1" step="0.1" value="10" oninput="calcMod2()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:ring-2 focus:ring-[#0062cc] outline-none font-semibold">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">α/β Mô lành (Gy)</label>
-                            <input id="m2-ab-oar" type="number" min="0.1" step="0.1" value="3" oninput="calcMod2()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 font-semibold">
+                            <input id="m2-ab-oar" type="number" min="0.1" step="0.1" value="3" oninput="calcMod2()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:ring-2 focus:ring-[#0062cc] outline-none font-semibold">
                         </div>
-                    </div>
-
-                    <div class="p-3.5 rounded-xl bg-brandLight/60 border border-blue-200/70 space-y-3">
-                        <div class="text-xs font-bold text-[#0056b3]">Thông số riêng của mô lành (không mặc định bằng liều bướu)</div>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <div>
-                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Liều mô lành d<sub>c</sub> (Gy/lần)</label>
-                                <input id="m2-dc" type="number" min="0" step="0.1" value="1.4" oninput="calcMod2()" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-sm font-semibold">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">K<sub>c</sub> (Gy/ngày)</label>
-                                <input id="m2-kc" type="number" min="0" step="0.05" value="0" oninput="calcMod2()" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-sm font-semibold">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Ngày bắt đầu tái sinh mô lành T<sub>k,c</sub></label>
-                            <input id="m2-tkc" type="number" min="0" value="21" oninput="calcMod2()" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-sm font-semibold">
-                        </div>
-                        <div class="flex flex-wrap gap-1.5">
-                            <button type="button" onclick="setMod2Tissue('late')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-[#0062cc]">Mô muộn: K<sub>c</sub> = 0</button>
-                            <button type="button" onclick="setMod2Tissue('early')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-[#0062cc]">Mô sớm (giả định)</button>
-                        </div>
-                        <p class="text-[11px] text-slate-500 leading-snug">Mô lành đáp ứng sớm: chỉ chạy ví dụ với K<sub>c</sub> và T<sub>k,c</sub> giả định; phải có dữ liệu mô cụ thể mới dùng để nghiên cứu.</p>
                     </div>
 
                     <div class="grid grid-cols-3 gap-2.5">
                         <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tổng thời gian T (ngày)</label>
-                            <input id="m2-T" type="number" min="1" value="42" oninput="calcMod2()" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 text-sm font-semibold">
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tổng T (ngày)</label>
+                            <input id="m2-T" type="number" min="1" value="42" oninput="calcMod2()" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:ring-2 focus:ring-[#0062cc] outline-none text-sm font-semibold">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Thời gian trễ T<sub>k</sub> (ngày)</label>
-                            <input id="m2-Tk" type="number" min="0" value="28" oninput="calcMod2()" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 text-sm font-semibold">
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Trễ T<sub>k</sub> (ngày)</label>
+                            <input id="m2-Tk" type="number" min="0" value="28" oninput="calcMod2()" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:ring-2 focus:ring-[#0062cc] outline-none text-sm font-semibold">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Hệ số tái sinh K (Gy/ngày)</label>
-                            <input id="m2-K" type="number" min="0" step="0.05" value="0.9" oninput="calcMod2()" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 text-sm font-semibold">
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">K (Gy/ngày)</label>
+                            <input id="m2-K" type="number" min="0" step="0.05" value="0.9" oninput="calcMod2()" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:ring-2 focus:ring-[#0062cc] outline-none text-sm font-semibold">
                         </div>
                     </div>
 
                     <div class="flex flex-wrap gap-1.5">
-                        <button type="button" onclick="setMod2Preset(42, 28, 0.9)" class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#eef3f9] hover:bg-brandLight text-slate-700">Ví dụ Đầu-Cổ (28; 0,9)</button>
-                        <button type="button" onclick="setMod2Preset(42, 28, 0.2)" class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#eef3f9] hover:bg-brandLight text-slate-700">Thông số giả định B (28; 0,2)</button>
-                        <button type="button" onclick="setMod2Preset(42, 21, 0.5)" class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#eef3f9] hover:bg-brandLight text-slate-700">Thông số giả định C (21; 0,5)</button>
+                        <button type="button" onclick="setMod2Preset(42, 28, 0.9)" class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#eef3f9] hover:bg-brandLight text-slate-700 hover:text-[#0056b3] transition">Đầu-Cổ (28; 0.9)</button>
+                        <button type="button" onclick="setMod2Preset(42, 28, 0.2)" class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#eef3f9] hover:bg-brandLight text-slate-700 hover:text-[#0056b3] transition">Giả định A (28; 0.2)</button>
+                        <button type="button" onclick="setMod2Preset(42, 21, 0.5)" class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#eef3f9] hover:bg-brandLight text-slate-700 hover:text-[#0056b3] transition">Giả định B (21; 0.5)</button>
                     </div>
 
-                    <div class="pt-2 flex items-center gap-2.5">
+                    <div class="p-3.5 rounded-xl bg-brandLight/60 border border-blue-200/70 space-y-3">
+                        <button type="button" onclick="toggleM2Oar()" class="w-full flex items-center justify-between text-left text-xs font-bold text-[#0056b3]">
+                            <span><span id="m2-oar-arrow">▾</span> Thông số riêng của mô lành (OAR)</span>
+                        </button>
+                        <div id="m2-oar-body" class="space-y-2.5">
+                            <div class="grid grid-cols-3 gap-2">
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">d<sub>c</sub> (Gy/lần)</label>
+                                    <input id="m2-dc" type="number" min="0" step="0.1" value="1.4" oninput="calcMod2()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-sm font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">K<sub>c</sub> (Gy/ng)</label>
+                                    <input id="m2-kc" type="number" min="0" step="0.05" value="0" oninput="calcMod2()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-sm font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">T<sub>k,c</sub> (ngày)</label>
+                                    <input id="m2-tkc" type="number" min="0" value="21" oninput="calcMod2()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-sm font-semibold">
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="setMod2Tissue('late')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-[#0062cc] transition">Mô muộn: K<sub>c</sub> = 0</button>
+                                <button type="button" onclick="setMod2Tissue('early')" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-[#0062cc] transition">Mô sớm (K<sub>c</sub> = 0.3)</button>
+                            </div>
+                            <p class="text-[11px] text-slate-500 leading-snug">Mô lành đáp ứng sớm: K<sub>c</sub> và T<sub>k,c</sub> mang tính minh họa, cần dữ liệu mô cụ thể khi nghiên cứu lâm sàng.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-1 flex items-center gap-2.5">
                         <button type="button" onclick="calcMod2()" class="cta-pill-btn flex-1 py-2.5 px-4 rounded-full text-white text-sm font-semibold">Tính toán</button>
-                        <button type="button" onclick="resetMod2()" class="py-2.5 px-4 rounded-full bg-[#eef3f9] hover:bg-slate-200/80 text-slate-700 text-sm font-semibold">Đặt lại</button>
+                        <button type="button" onclick="resetMod2()" class="py-2.5 px-4 rounded-full bg-[#eef3f9] hover:bg-slate-200/80 text-slate-700 text-sm font-semibold transition">Đặt lại</button>
                     </div>
                 </div>
 
@@ -628,46 +819,79 @@
                     <div class="grid grid-cols-2 gap-3">
                         <div class="p-3.5 rounded-xl bg-brandLight/70 border border-blue-200/70">
                             <div class="text-xs font-semibold text-[#0056b3]">BED trước tái sinh</div>
-                            <div id="m2-bed-raw" class="text-xl font-extrabold text-slate-900 mt-1">72.00</div>
-                            <div id="m2-bed-raw-unit" class="text-xs text-slate-500">Gy₁₀</div>
+                            <div id="m2-bed-raw" class="text-2xl font-extrabold text-slate-900 mt-1">72.00</div>
+                            <div id="m2-bed-raw-unit" class="text-xs text-slate-500">Gy<sub>10</sub></div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/80">
                             <div class="text-xs font-semibold text-amber-800">BED hao hụt (T &gt; T<sub>k</sub>)</div>
-                            <div id="m2-bed-loss" class="text-xl font-extrabold text-amber-900 mt-1">-12.60</div>
-                            <div class="text-xs text-slate-500">Gy</div>
+                            <div id="m2-bed-loss" class="text-2xl font-extrabold text-amber-900 mt-1">-12.60</div>
+                            <div id="m2-bed-loss-unit" class="text-xs text-slate-500">Gy<sub>10</sub></div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70">
                             <div class="text-xs font-semibold text-emerald-800">BED thực tế (Mô bướu)</div>
-                            <div id="m2-bed-net" class="text-xl font-extrabold text-slate-900 mt-1">59.40</div>
-                            <div id="m2-bed-net-unit" class="text-xs text-slate-500">Gy₁₀</div>
+                            <div id="m2-bed-net" class="text-2xl font-extrabold text-slate-900 mt-1">59.40</div>
+                            <div id="m2-bed-net-unit" class="text-xs text-slate-500">Gy<sub>10</sub></div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-slate-100/80 border border-slate-200">
                             <div class="text-xs font-semibold text-slate-700">EQD2 sau tái sinh</div>
-                            <div id="m2-eqd2-net" class="text-xl font-extrabold text-slate-900 mt-1">49.50</div>
+                            <div id="m2-eqd2-net" class="text-2xl font-extrabold text-slate-900 mt-1">49.50</div>
                             <div class="text-xs text-slate-500">Gy</div>
                         </div>
                     </div>
 
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs space-y-1.5">
-                        <div class="flex justify-between"><span class="text-slate-600">BED mô lành trước tái sinh</span><strong id="m2-oar-raw" class="text-slate-900">61.60 Gy</strong></div>
-                        <div class="flex justify-between"><span class="text-slate-600">BED mô lành hao hụt</span><strong id="m2-oar-loss" class="text-slate-900">-0.00 Gy</strong></div>
-                        <div class="flex justify-between"><span class="text-slate-600">BED mô lành sau hiệu chỉnh</span><strong id="m2-oar-net" class="text-slate-900">61.60 Gy</strong></div>
+                        <div class="flex justify-between"><span class="text-slate-600">BED mô lành trước tái sinh</span><strong id="m2-oar-raw" class="text-slate-900">61.60 Gy<sub>3</sub></strong></div>
+                        <div class="flex justify-between"><span class="text-slate-600">BED mô lành hao hụt</span><strong id="m2-oar-loss" class="text-slate-900">0.00 Gy<sub>3</sub></strong></div>
+                        <div class="flex justify-between"><span class="text-slate-600">BED mô lành sau hiệu chỉnh</span><strong id="m2-oar-net" class="text-slate-900">61.60 Gy<sub>3</sub></strong></div>
                     </div>
 
-                    <div class="rounded-xl bg-gradient-to-br from-[#071e3d] to-[#0b2d5b] p-4 text-white font-mono text-xs space-y-1">
-                        <div class="text-[11px] font-bold tracking-wider uppercase text-[#60a5fa]">KIỂM TRA CHÉO CÔNG THỨC (QA)</div>
-                        <div>BED = n·d·(1 + d/(α/β)) - K·max(0, T - T<sub>k</sub>)</div>
-                        <div id="m2-qa-detail" class="pt-1 border-t border-white/15 text-blue-100 leading-relaxed"></div>
+                    <div class="qa-card">
+                        <div class="qa-header">
+                            <span class="qa-header-dot"></span>
+                            <span>KIỂM TRA CHÉO CÔNG THỨC (QA)</span>
+                        </div>
+                        <div class="qa-box mb-2.5">
+                            <div class="qa-eq justify-center">
+                                <span>BED = <span class="qa-var">n</span> · <span class="qa-var">d</span></span>
+                                <span class="qa-paren">(</span>
+                                <span>1 +</span>
+                                <span class="qa-frac">
+                                    <span class="qa-num"><span class="qa-var">d</span></span>
+                                    <span class="qa-den">α/β</span>
+                                </span>
+                                <span class="qa-paren">)</span>
+                                <span>− <span class="qa-var">K</span> · max(0, <span class="qa-var">T</span> − <span class="qa-var">T</span><sub>k</sub>)</span>
+                            </div>
+                        </div>
+                        <div id="m2-qa-steps" class="space-y-2.5"></div>
                     </div>
                 </div>
 
                 <!-- Cột 3: Suy giảm BED theo Thời gian T -->
-                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between">
+                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
                     <div>
                         <h2 class="text-base font-bold text-slate-900 mb-3">Suy giảm BED theo Thời gian T</h2>
-                        <canvas id="m2-canvas" width="420" height="320" class="w-full h-auto rounded-xl bg-slate-50/60 border border-slate-100"></canvas>
+                        <canvas id="m2-canvas" width="420" height="310" class="w-full h-auto rounded-xl bg-slate-50/70 border border-slate-200/70"></canvas>
+                        <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">Đường BED mô bướu giữ nguyên đến ngày T<sub>k</sub> và giảm tuyến tính theo hệ số K khi T &gt; T<sub>k</sub>.</p>
                     </div>
-                    <p class="text-xs text-slate-500 mt-3">Đường BED giữ nguyên tới ngày T<sub>k</sub> và giảm tuyến tính theo hệ số K khi T &gt; T<sub>k</sub>.</p>
+
+                    <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-800">Đánh giá hao hụt tái sinh</span>
+                            <span id="m2-delay-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Vượt T<sub>k</sub> 14 ngày</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div class="p-2.5 rounded-lg bg-white border border-slate-200/70">
+                                <div class="text-[11px] text-slate-500 font-medium">Tỷ lệ BED hao hụt</div>
+                                <div id="m2-loss-pct" class="text-sm font-bold text-amber-800 mt-0.5">17.5%</div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-white border border-slate-200/70">
+                                <div class="text-[11px] text-slate-500 font-medium">Hao hụt quy đổi</div>
+                                <div id="m2-loss-fx" class="text-sm font-bold text-slate-900 mt-0.5">-5.3 buổi 2 Gy</div>
+                            </div>
+                        </div>
+                        <p id="m2-repop-summary" class="text-xs text-slate-600 leading-relaxed"></p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -684,31 +908,31 @@
                 </button>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                 <!-- Cột 1: Phác đồ gốc & Mục tiêu chuyển đổi -->
-                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between space-y-4">
+                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
                     <div class="space-y-4">
                         <h2 class="text-base font-bold text-slate-900">Phác đồ gốc &amp; Mục tiêu chuyển đổi</h2>
 
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Số buổi gốc (n₁)</label>
-                                <input id="m3-n1" type="number" min="1" value="25" oninput="calcMod3()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 font-semibold">
+                                <input id="m3-n1" type="number" min="1" value="25" oninput="calcMod3()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:ring-2 focus:ring-[#0062cc] outline-none font-semibold">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Liều/buổi gốc d₁ (Gy)</label>
-                                <input id="m3-d1" type="number" min="0.1" step="0.1" value="2.0" oninput="calcMod3()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 font-semibold">
+                                <input id="m3-d1" type="number" min="0.1" step="0.1" value="2.0" oninput="calcMod3()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:ring-2 focus:ring-[#0062cc] outline-none font-semibold">
                             </div>
                         </div>
 
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Tỷ số α/β tham chiếu (Gy)</label>
-                            <input id="m3-ab" type="number" min="0.1" step="0.1" value="4" oninput="calcMod3()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 font-semibold mb-2">
+                            <input id="m3-ab" type="number" min="0.1" step="0.1" value="4" oninput="calcMod3()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:ring-2 focus:ring-[#0062cc] outline-none font-semibold mb-2">
                             <div class="flex flex-wrap gap-1.5">
-                                <button type="button" onclick="setVal('m3-ab', 1.5)" class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#eef3f9] hover:bg-brandLight text-slate-700">Tiền liệt tuyến (1.5)</button>
-                                <button type="button" onclick="setVal('m3-ab', 3)" class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#eef3f9] hover:bg-brandLight text-slate-700">Mô lành (3)</button>
-                                <button type="button" onclick="setVal('m3-ab', 4)" class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#eef3f9] hover:bg-brandLight text-slate-700">Ung thư vú (4)</button>
-                                <button type="button" onclick="setVal('m3-ab', 10)" class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#eef3f9] hover:bg-brandLight text-slate-700">U thường (10)</button>
+                                <button type="button" onclick="setVal('m3-ab', 1.5)" class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#eef3f9] hover:bg-brandLight text-slate-700 hover:text-[#0056b3] transition">Tiền liệt tuyến (1.5)</button>
+                                <button type="button" onclick="setVal('m3-ab', 3)" class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#eef3f9] hover:bg-brandLight text-slate-700 hover:text-[#0056b3] transition">Mô lành (3)</button>
+                                <button type="button" onclick="setVal('m3-ab', 4)" class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#eef3f9] hover:bg-brandLight text-slate-700 hover:text-[#0056b3] transition">Ung thư vú (4)</button>
+                                <button type="button" onclick="setVal('m3-ab', 10)" class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#eef3f9] hover:bg-brandLight text-slate-700 hover:text-[#0056b3] transition">U thường (10)</button>
                             </div>
                         </div>
 
@@ -726,18 +950,35 @@
 
                         <div id="m3-wrap-n2">
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Số phân liều mới (n₂)</label>
-                            <input id="m3-n2" type="number" min="1" value="15" oninput="calcMod3()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-brandLight/40 font-bold text-[#0056b3]">
+                            <input id="m3-n2" type="number" min="1" value="15" oninput="calcMod3()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-brandLight/40 focus:bg-white focus:ring-2 focus:ring-[#0062cc] outline-none font-bold text-[#0056b3]">
                         </div>
 
                         <div id="m3-wrap-d2" class="hidden">
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Liều mỗi phân liều mới d₂ (Gy)</label>
-                            <input id="m3-d2" type="number" min="0.1" step="0.1" value="2.9" oninput="calcMod3()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-brandLight/40 font-bold text-[#0056b3]">
+                            <input id="m3-d2" type="number" min="0.1" step="0.1" value="2.9" oninput="calcMod3()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-brandLight/40 focus:bg-white focus:ring-2 focus:ring-[#0062cc] outline-none font-bold text-[#0056b3]">
                         </div>
                     </div>
 
-                    <div class="pt-3 flex items-center gap-2.5">
+                    <div class="pt-1 flex items-center gap-2.5">
                         <button type="button" onclick="calcMod3()" class="cta-pill-btn flex-1 py-2.5 px-4 rounded-full text-white text-sm font-semibold">Chuyển đổi</button>
-                        <button type="button" onclick="resetMod3()" class="py-2.5 px-4 rounded-full bg-[#eef3f9] hover:bg-slate-200/80 text-slate-700 text-sm font-semibold">Đặt lại</button>
+                        <button type="button" onclick="resetMod3()" class="py-2.5 px-4 rounded-full bg-[#eef3f9] hover:bg-slate-200/80 text-slate-700 text-sm font-semibold transition">Đặt lại</button>
+                    </div>
+
+                    <!-- Ca chuyển đổi mẫu -->
+                    <div class="pt-3 border-t border-slate-100 space-y-2">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">CA CHUYỂN ĐỔI MẪU (CHỌN NHANH)</div>
+                        <button type="button" onclick="setMod3Preset(25, 2.0, 4, 'fix-n2', 15)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-brandLight/60 hover:border-blue-200 flex items-center justify-between text-xs transition">
+                            <span class="font-semibold text-slate-700">Vú: 25fx → 15fx (α/β = 4)</span>
+                            <span class="font-mono font-semibold text-[#0062cc]">Tìm d₂</span>
+                        </button>
+                        <button type="button" onclick="setMod3Preset(37, 2.0, 1.5, 'fix-n2', 20)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-brandLight/60 hover:border-blue-200 flex items-center justify-between text-xs transition">
+                            <span class="font-semibold text-slate-700">Tiền liệt tuyến: 37fx → 20fx</span>
+                            <span class="font-mono font-semibold text-[#0062cc]">Tìm d₂</span>
+                        </button>
+                        <button type="button" onclick="setMod3Preset(35, 2.0, 10, 'fix-d2', 1.2)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-brandLight/60 hover:border-blue-200 flex items-center justify-between text-xs transition">
+                            <span class="font-semibold text-slate-700">Tăng phân liều: d₂ = 1.2 Gy</span>
+                            <span class="font-mono font-semibold text-[#0062cc]">Tìm n₂</span>
+                        </button>
                     </div>
                 </div>
 
@@ -758,28 +999,49 @@
                                 <tr><td class="py-2 px-3 text-slate-600">Số buổi (n)</td><td id="m3-t-n1" class="py-2 px-3">25</td><td id="m3-t-n2" class="py-2 px-3 text-[#0056b3]">15</td></tr>
                                 <tr><td class="py-2 px-3 text-slate-600">Liều/buổi (d)</td><td id="m3-t-d1" class="py-2 px-3">2.00 Gy</td><td id="m3-t-d2" class="py-2 px-3 text-[#0056b3]">2.90 Gy</td></tr>
                                 <tr><td class="py-2 px-3 text-slate-600">Tổng liều (D)</td><td id="m3-t-D1" class="py-2 px-3">50.00 Gy</td><td id="m3-t-D2" class="py-2 px-3 text-[#0056b3]">43.48 Gy</td></tr>
-                                <tr><td class="py-2 px-3 text-slate-600">BED</td><td id="m3-t-bed1" class="py-2 px-3">75.00 Gy</td><td id="m3-t-bed2" class="py-2 px-3 text-[#0056b3]">75.00 Gy</td></tr>
+                                <tr><td class="py-2 px-3 text-slate-600">BED</td><td id="m3-t-bed1" class="py-2 px-3">75.00 Gy<sub>4</sub></td><td id="m3-t-bed2" class="py-2 px-3 text-[#0056b3]">75.00 Gy<sub>4</sub></td></tr>
                                 <tr><td class="py-2 px-3 text-slate-600">EQD2</td><td id="m3-t-eqd1" class="py-2 px-3">50.00 Gy</td><td id="m3-t-eqd2" class="py-2 px-3 text-[#0056b3]">50.00 Gy</td></tr>
                             </tbody>
                         </table>
                     </div>
 
-                    <div id="m3-note" class="p-3.5 rounded-xl bg-brandLight/70 border border-blue-200/70 text-xs text-slate-700 leading-relaxed"></div>
+                    <div id="m3-note" class="p-3.5 rounded-xl bg-brandLight/70 border border-blue-200/70 text-xs text-slate-700 leading-relaxed space-y-2"></div>
 
-                    <div class="rounded-xl bg-gradient-to-br from-[#071e3d] to-[#0b2d5b] p-4 text-white font-mono text-xs space-y-1">
-                        <div class="text-[11px] font-bold tracking-wider uppercase text-[#60a5fa]">KIỂM TRA CHÉO CÔNG THỨC (QA)</div>
-                        <div>BED₁ = BED₂ ⇔ D₂ = D₁·(d₁+α/β)/(d₂+α/β)</div>
-                        <div id="m3-qa-detail" class="pt-1 border-t border-white/15 text-blue-100 leading-relaxed"></div>
+                    <div class="qa-card">
+                        <div class="qa-header">
+                            <span class="qa-header-dot"></span>
+                            <span>KIỂM TRA CHÉO CÔNG THỨC (QA)</span>
+                        </div>
+                        <div id="m3-qa-formula-box" class="qa-box mb-2.5"></div>
+                        <div id="m3-qa-steps" class="space-y-2.5"></div>
                     </div>
                 </div>
 
                 <!-- Cột 3: Biểu đồ so sánh -->
-                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between">
+                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
                     <div>
                         <h2 class="text-base font-bold text-slate-900 mb-3">So sánh Phác đồ gốc vs. Mới</h2>
-                        <canvas id="m3-canvas" width="420" height="320" class="w-full h-auto rounded-xl bg-slate-50/60 border border-slate-100"></canvas>
+                        <canvas id="m3-canvas" width="420" height="305" class="w-full h-auto rounded-xl bg-slate-50/70 border border-slate-200/70"></canvas>
+                        <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">So sánh Tổng liều D, BED và EQD2 giữa phác đồ gốc và phác đồ mới đồng hiệu quả.</p>
                     </div>
-                    <p class="text-xs text-slate-500 mt-3">So sánh Tổng liều D, BED và EQD2 giữa phác đồ gốc và phác đồ mới đồng hiệu quả.</p>
+
+                    <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-800">Đối chiếu mô lành (α/β = 3 Gy)</span>
+                            <span id="m3-regime-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-[#0056b3]">Giảm phân liều</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div class="p-2.5 rounded-lg bg-white border border-slate-200/70">
+                                <div class="text-[11px] text-slate-500 font-medium">Biến thiên tổng liều D</div>
+                                <div id="m3-delta-d-pct" class="text-sm font-bold text-slate-900 mt-0.5">-13.0%</div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-white border border-slate-200/70">
+                                <div class="text-[11px] text-slate-500 font-medium">EQD2 mô lành mới</div>
+                                <div id="m3-oar-eqd2" class="text-sm font-bold text-rose-600 mt-0.5">51.30 Gy</div>
+                            </div>
+                        </div>
+                        <p id="m3-oar-summary" class="text-xs text-slate-600 leading-relaxed"></p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -806,9 +1068,9 @@
                 </button>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                 <!-- Cột 1: Nhập liệu Tình huống A / B -->
-                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between space-y-4">
+                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
                     <!-- Tình huống A -->
                     <div id="m4-form-a" class="space-y-4">
                         <div>
@@ -890,9 +1152,26 @@
                         </div>
                     </div>
 
-                    <div class="pt-3 flex items-center gap-2.5">
+                    <div class="pt-1 flex items-center gap-2.5">
                         <button type="button" onclick="calcMod4()" class="cta-pill-btn flex-1 py-2.5 px-4 rounded-full text-white text-sm font-semibold">Tính phương án bù</button>
-                        <button type="button" onclick="resetMod4()" class="py-2.5 px-4 rounded-full bg-[#eef3f9] hover:bg-slate-200/80 text-slate-700 text-sm font-semibold">Đặt lại</button>
+                        <button type="button" onclick="resetMod4()" class="py-2.5 px-4 rounded-full bg-[#eef3f9] hover:bg-slate-200/80 text-slate-700 text-sm font-semibold transition">Đặt lại</button>
+                    </div>
+
+                    <!-- Ví dụ tình huống Joiner -->
+                    <div id="m4-presets-a" class="pt-3 border-t border-slate-100 space-y-2">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">VÍ DỤ TÌNH HUỐNG JOINER (CHỌN NHANH)</div>
+                        <button type="button" onclick="setMod4APreset(60, 2.0, 15, 3.0)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-brandLight/60 hover:border-blue-200 flex items-center justify-between text-xs transition">
+                            <span class="font-semibold text-slate-700">Chiếu quá liều/buổi (e = 3 Gy)</span>
+                            <span class="font-mono font-semibold text-[#0062cc]">27 buổi</span>
+                        </button>
+                        <button type="button" onclick="setMod4APreset(60, 2.0, 15, 1.5)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-brandLight/60 hover:border-blue-200 flex items-center justify-between text-xs transition">
+                            <span class="font-semibold text-slate-700">Chiếu thiếu liều/buổi (e = 1.5 Gy)</span>
+                            <span class="font-mono font-semibold text-[#0062cc]">20.77 buổi</span>
+                        </button>
+                        <button type="button" onclick="setMod4APreset(70, 2.0, 12, 3.0)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-brandLight/60 hover:border-blue-200 flex items-center justify-between text-xs transition">
+                            <span class="font-semibold text-slate-700">Số buổi bù lẻ (Làm tròn nguyên)</span>
+                            <span class="font-mono font-semibold text-[#0062cc]">32.35 buổi</span>
+                        </button>
                     </div>
                 </div>
 
@@ -915,20 +1194,25 @@
 
                     <div id="m4-advantage-box" class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200/80 text-xs text-slate-700 leading-relaxed"></div>
 
-                    <div class="rounded-xl bg-gradient-to-br from-[#071e3d] to-[#0b2d5b] p-4 text-white font-mono text-xs space-y-1">
-                        <div class="text-[11px] font-bold tracking-wider uppercase text-[#60a5fa]">KIỂM TRA CHÉO CÔNG THỨC (QA)</div>
-                        <div id="m4-qa-formula">D_bù = P - E ; d_bù = (p·P - e·E) / (P - E)</div>
-                        <div id="m4-qa-detail" class="pt-1 border-t border-white/15 text-blue-100 leading-relaxed"></div>
+                    <div class="qa-card">
+                        <div class="qa-header">
+                            <span class="qa-header-dot"></span>
+                            <span>KIỂM TRA CHÉO CÔNG THỨC (QA)</span>
+                        </div>
+                        <div id="m4-qa-formula-box" class="qa-box mb-2.5"></div>
+                        <div id="m4-qa-steps" class="space-y-2.5"></div>
                     </div>
                 </div>
 
                 <!-- Cột 3: Biểu đồ Phân bố Đã chiếu & Cần bù -->
-                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between">
+                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
                     <div>
                         <h2 class="text-base font-bold text-slate-900 mb-3">Biểu đồ Phân bố Đã chiếu &amp; Cần bù</h2>
-                        <canvas id="m4-canvas" width="420" height="320" class="w-full h-auto rounded-xl bg-slate-50/60 border border-slate-100"></canvas>
+                        <canvas id="m4-canvas" width="420" height="305" class="w-full h-auto rounded-xl bg-slate-50/70 border border-slate-200/70"></canvas>
+                        <p id="m4-chart-caption" class="text-xs text-slate-500 mt-2.5 leading-relaxed">So sánh kế hoạch gốc với phần đã chiếu sai (đỏ cảnh báo) và phần cần bù hiệu chỉnh (xanh dương).</p>
                     </div>
-                    <p class="text-xs text-slate-500 mt-3">So sánh kế hoạch gốc với tổng liều thực tế sau khi bù hiệu chỉnh.</p>
+
+                    <div id="m4-verify-card" class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-2"></div>
                 </div>
             </div>
         </section>
@@ -976,6 +1260,38 @@
             if (tab === 'mod4') calcMod4();
         }
 
+        // Shared Chart Helpers
+        function setupHiDpiCanvas(canvas, w, h) {
+            const dpr = Math.max(window.devicePixelRatio || 1, 2);
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, w, h);
+            return ctx;
+        }
+
+        function niceMaxTick(val, steps = 5) {
+            const raw = Math.max(val * 1.15, 10);
+            const roughStep = raw / steps;
+            const mag = Math.pow(10, Math.floor(Math.log10(roughStep)));
+            const norm = roughStep / mag;
+            let niceStep;
+            if (norm <= 1) niceStep = 1 * mag;
+            else if (norm <= 1.6) niceStep = 1.6 * mag;
+            else if (norm <= 2) niceStep = 2 * mag;
+            else if (norm <= 2.5) niceStep = 2.5 * mag;
+            else if (norm <= 5) niceStep = 5 * mag;
+            else niceStep = 10 * mag;
+            if (niceStep >= 10) niceStep = Math.ceil(niceStep / 5) * 5;
+            const maxTick = Math.ceil(raw / niceStep) * niceStep;
+            return { maxTick, step: niceStep };
+        }
+
+        function formatNumTrim(num) {
+            return Number.isInteger(num) ? String(num) : String(parseFloat(num.toFixed(2)));
+        }
+
         // ---------------- MODULE 01 ----------------
         function setM1Chart(type) {
             m1ChartType = type;
@@ -985,15 +1301,22 @@
             document.getElementById('m1-btn-sf').className = type === 'sf'
                 ? 'px-3 py-1 rounded-full bg-white text-[#0056b3] shadow-sm'
                 : 'px-3 py-1 rounded-full text-slate-600';
+            document.getElementById('m1-chart-caption').textContent = type === 'bar'
+                ? 'Đối chiếu trực quan tổng liều D, BED và EQD2 giữa mô lành và mô bướu.'
+                : 'Đường cong sống sót tế bào theo mô hình Tuyến tính – Bậc hai (LQ).';
+            calcMod1();
+        }
+
+        function setMod1Preset(n, d, abOar, abTumor) {
+            document.getElementById('m1-n').value = n;
+            document.getElementById('m1-d').value = d;
+            document.getElementById('m1-ab-oar').value = abOar;
+            document.getElementById('m1-ab-tumor').value = abTumor;
             calcMod1();
         }
 
         function resetMod1() {
-            document.getElementById('m1-n').value = 20;
-            document.getElementById('m1-d').value = 3.0;
-            document.getElementById('m1-ab-oar').value = 3;
-            document.getElementById('m1-ab-tumor').value = 1.5;
-            calcMod1();
+            setMod1Preset(20, 3.0, 3, 1.5);
         }
 
         function calcMod1() {
@@ -1003,21 +1326,101 @@
             const abTumor = parseFloat(document.getElementById('m1-ab-tumor').value) || 1;
 
             const D = n * d;
-            const bedOar = D * (1 + d / abOar);
+            const reOar = 1 + d / abOar;
+            const reTumor = 1 + d / abTumor;
+            const bedOar = D * reOar;
             const eqd2Oar = bedOar / (1 + 2 / abOar);
-            const bedTumor = D * (1 + d / abTumor);
+            const bedTumor = D * reTumor;
             const eqd2Tumor = bedTumor / (1 + 2 / abTumor);
+
+            const abOarStr = formatNumTrim(abOar);
+            const abTumorStr = formatNumTrim(abTumor);
+            const dStr = formatNumTrim(d);
 
             document.getElementById('m1-total-d').textContent = `${D.toFixed(2)} Gy`;
             document.getElementById('m1-bed-oar').textContent = bedOar.toFixed(2);
-            document.getElementById('m1-bed-oar-unit').innerHTML = `Gy<sub>${abOar}</sub>`;
+            document.getElementById('m1-bed-oar-unit').innerHTML = `Gy<sub>${abOarStr}</sub>`;
             document.getElementById('m1-eqd2-oar').textContent = eqd2Oar.toFixed(2);
             document.getElementById('m1-bed-tumor').textContent = bedTumor.toFixed(2);
-            document.getElementById('m1-bed-tumor-unit').innerHTML = `Gy<sub>${abTumor}</sub>`;
+            document.getElementById('m1-bed-tumor-unit').innerHTML = `Gy<sub>${abTumorStr}</sub>`;
             document.getElementById('m1-eqd2-tumor').textContent = eqd2Tumor.toFixed(2);
 
-            document.getElementById('m1-qa-detail').textContent =
-                `D = ${n} × ${d} = ${D.toFixed(2)} Gy | BED_lành = ${bedOar.toFixed(2)} Gy | BED_bướu = ${bedTumor.toFixed(2)} Gy`;
+            // QA Steps
+            document.getElementById('m1-qa-steps').innerHTML = `
+                <div class="qa-box">
+                    <div class="qa-tag">TỔNG D</div>
+                    <div class="qa-eq">
+                        <span><span class="qa-var">D</span> = ${formatNumTrim(n)} × ${dStr} =</span>
+                        <span class="qa-pill qa-pill-blue">${D.toFixed(2)} Gy</span>
+                    </div>
+                </div>
+                <div class="qa-box space-y-2">
+                    <div class="qa-tag">MÔ LÀNH</div>
+                    <div class="qa-eq">
+                        <span>BED<sub>lành</sub> = ${D.toFixed(2)}</span>
+                        <span class="qa-paren">(</span>
+                        <span>1 +</span>
+                        <span class="qa-frac"><span class="qa-num">${dStr}</span><span class="qa-den">${abOarStr}</span></span>
+                        <span class="qa-paren">)</span>
+                        <span>=</span>
+                        <span class="qa-pill qa-pill-blue">${bedOar.toFixed(2)} Gy<sub>${abOarStr}</sub></span>
+                    </div>
+                    <div class="qa-eq">
+                        <span>EQD2<sub>lành</sub> =</span>
+                        <span class="qa-frac"><span class="qa-num">${bedOar.toFixed(2)}</span><span class="qa-den">1 + 2/${abOarStr}</span></span>
+                        <span>=</span>
+                        <span class="qa-pill qa-pill-emerald">${eqd2Oar.toFixed(2)} Gy</span>
+                    </div>
+                </div>
+                <div class="qa-box space-y-2">
+                    <div class="qa-tag">MÔ BƯỚU</div>
+                    <div class="qa-eq">
+                        <span>BED<sub>bướu</sub> = ${D.toFixed(2)}</span>
+                        <span class="qa-paren">(</span>
+                        <span>1 +</span>
+                        <span class="qa-frac"><span class="qa-num">${dStr}</span><span class="qa-den">${abTumorStr}</span></span>
+                        <span class="qa-paren">)</span>
+                        <span>=</span>
+                        <span class="qa-pill qa-pill-amber">${bedTumor.toFixed(2)} Gy<sub>${abTumorStr}</sub></span>
+                    </div>
+                    <div class="qa-eq">
+                        <span>EQD2<sub>bướu</sub> =</span>
+                        <span class="qa-frac"><span class="qa-num">${bedTumor.toFixed(2)}</span><span class="qa-den">1 + 2/${abTumorStr}</span></span>
+                        <span>=</span>
+                        <span class="qa-pill qa-pill-emerald">${eqd2Tumor.toFixed(2)} Gy</span>
+                    </div>
+                </div>
+            `;
+
+            // Phân tích sinh học nhanh
+            let regimeText = 'Phân liều quy ước (CFRT)';
+            let regimeCls = 'bg-slate-100 text-slate-700';
+            if (d < 1.8) {
+                regimeText = 'Tăng phân liều (Hyperfx)';
+                regimeCls = 'bg-indigo-100 text-indigo-700';
+            } else if (d > 2.2 && d < 5.0) {
+                regimeText = 'Giảm phân liều vừa (MHRT)';
+                regimeCls = 'bg-sky-100 text-[#0056b3]';
+            } else if (d >= 5.0) {
+                regimeText = 'Giảm phân liều cực đại (SBRT)';
+                regimeCls = 'bg-rose-100 text-rose-700';
+            }
+            const badge = document.getElementById('m1-regime-badge');
+            badge.textContent = regimeText;
+            badge.className = `px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${regimeCls}`;
+
+            document.getElementById('m1-re-oar').textContent = reOar.toFixed(2);
+            document.getElementById('m1-re-tumor').textContent = reTumor.toFixed(2);
+
+            const diffEqd2 = eqd2Tumor - eqd2Oar;
+            const bioEl = document.getElementById('m1-bio-summary');
+            if (diffEqd2 > 0.05) {
+                bioEl.innerHTML = `Lợi thế sinh học nghiêng về diệt u (EQD2 bướu cao hơn mô lành <strong class="text-emerald-700">+${diffEqd2.toFixed(2)} Gy</strong>).`;
+            } else if (diffEqd2 < -0.05) {
+                bioEl.innerHTML = `Cần thận trọng bảo vệ mô lành (EQD2 mô lành cao hơn bướu <strong class="text-rose-600">+${Math.abs(diffEqd2).toFixed(2)} Gy</strong>).`;
+            } else {
+                bioEl.innerHTML = `Hiệu quả sinh học tương đương giữa mô bướu và mô lành (chênh lệch EQD2 ≈ 0.00 Gy).`;
+            }
 
             drawM1Chart(D, bedOar, eqd2Oar, bedTumor, eqd2Tumor, abOar, abTumor);
         }
@@ -1025,8 +1428,11 @@
         function drawM1Chart(D, bedOar, eqd2Oar, bedTumor, eqd2Tumor, abOar, abTumor) {
             const canvas = document.getElementById('m1-canvas');
             if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const W = 420, H = 295;
+            const ctx = setupHiDpiCanvas(canvas, W, H);
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(0, 0, W, H);
 
             if (m1ChartType === 'bar') {
                 const items = [
@@ -1036,65 +1442,151 @@
                     { label: 'BED Bướu', val: bedTumor, color: '#e11d48' },
                     { label: 'EQD2 Bướu', val: eqd2Tumor, color: '#f59e0b' }
                 ];
-                const maxVal = Math.max(...items.map(i => i.val), 10) * 1.15;
-                const baseY = 265;
-                const maxH = 205;
+                const rawMax = Math.max(...items.map(i => i.val), 10);
+                let maxTick, step;
+                if (rawMax <= 220 && rawMax >= 150) {
+                    maxTick = 250; step = 50;
+                } else {
+                    ({ maxTick, step } = niceMaxTick(rawMax, 5));
+                }
 
-                ctx.strokeStyle = '#cbd5e1';
+                const leftX = 46, rightX = 398, topY = 38, baseY = 258;
+                const plotW = rightX - leftX, plotH = baseY - topY;
+
+                // Y-axis title
+                ctx.fillStyle = '#334155';
+                ctx.font = 'bold 10.5px "Be Vietnam Pro", sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText('Liều (Gy / Gy_α/β)', leftX, 24);
+
+                // Plot white box
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(leftX, topY, plotW, plotH);
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(leftX, topY, plotW, plotH);
+
+                // Gridlines + Y ticks
+                ctx.font = '10px "Be Vietnam Pro", sans-serif';
+                for (let v = 0; v <= maxTick + 0.001; v += step) {
+                    const y = baseY - (v / maxTick) * plotH;
+                    ctx.strokeStyle = v === 0 ? '#94a3b8' : '#f1f5f9';
+                    ctx.beginPath();
+                    ctx.moveTo(leftX, y);
+                    ctx.lineTo(rightX, y);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#64748b';
+                    ctx.textAlign = 'right';
+                    ctx.fillText(Math.round(v), leftX - 7, y + 3.5);
+                }
+
+                // Axes border left & bottom
+                ctx.strokeStyle = '#94a3b8';
                 ctx.beginPath();
-                ctx.moveTo(45, 40);
-                ctx.lineTo(45, baseY);
-                ctx.lineTo(400, baseY);
+                ctx.moveTo(leftX, topY);
+                ctx.lineTo(leftX, baseY);
+                ctx.lineTo(rightX, baseY);
                 ctx.stroke();
 
+                const slotW = plotW / items.length;
+                const barW = 42;
                 items.forEach((it, idx) => {
-                    const x = 62 + idx * 66;
-                    const h = (it.val / maxVal) * maxH;
+                    const cx = leftX + slotW * (idx + 0.5);
+                    const x = cx - barW / 2;
+                    const h = Math.max(0, (it.val / maxTick) * plotH);
                     ctx.fillStyle = it.color;
                     ctx.beginPath();
-                    ctx.roundRect(x, baseY - h, 38, h, [6, 6, 0, 0]);
+                    ctx.roundRect(x, baseY - h, barW, h, [6, 6, 0, 0]);
                     ctx.fill();
 
                     ctx.fillStyle = '#0f172a';
-                    ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif';
+                    ctx.font = 'bold 10.5px "Be Vietnam Pro", sans-serif';
                     ctx.textAlign = 'center';
-                    ctx.fillText(it.val.toFixed(0), x + 19, baseY - h - 6);
+                    ctx.fillText(it.val.toFixed(2), cx, baseY - h - 6);
 
                     ctx.fillStyle = '#475569';
                     ctx.font = '10px "Be Vietnam Pro", sans-serif';
-                    ctx.fillText(it.label, x + 19, baseY + 16);
+                    ctx.fillText(it.label, cx, baseY + 17);
                 });
             } else {
-                const maxD = Math.max(D, 60);
-                const drawCurve = (ab, strokeColor, label) => {
+                const leftX = 48, rightX = 398, topY = 44, baseY = 258;
+                const plotW = rightX - leftX, plotH = baseY - topY;
+                const maxD = Math.max(D * 1.2, 60);
+
+                // Legend
+                ctx.font = 'bold 10.5px "Be Vietnam Pro", sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#0284c7';
+                ctx.fillRect(leftX, 16, 10, 10);
+                ctx.fillStyle = '#1e293b';
+                ctx.fillText(`Mô lành (α/β = ${formatNumTrim(abOar)} Gy)`, leftX + 14, 25);
+
+                ctx.fillStyle = '#e11d48';
+                ctx.fillRect(leftX + 175, 16, 10, 10);
+                ctx.fillStyle = '#1e293b';
+                ctx.fillText(`Mô bướu (α/β = ${formatNumTrim(abTumor)} Gy)`, leftX + 189, 25);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(leftX, topY, plotW, plotH);
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.strokeRect(leftX, topY, plotW, plotH);
+
+                // Gridlines
+                for (let i = 0; i <= 4; i++) {
+                    const y = baseY - (i / 4) * plotH;
+                    ctx.strokeStyle = i === 0 ? '#94a3b8' : '#f1f5f9';
+                    ctx.beginPath();
+                    ctx.moveTo(leftX, y);
+                    ctx.lineTo(rightX, y);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = '10px "Be Vietnam Pro", sans-serif';
+                    ctx.textAlign = 'right';
+                    ctx.fillText((i * 25) + '%', leftX - 6, y + 3.5);
+                }
+
+                const drawCurve = (ab, strokeColor) => {
                     ctx.strokeStyle = strokeColor;
                     ctx.lineWidth = 2.5;
                     ctx.beginPath();
-                    for (let step = 0; step <= 40; step++) {
-                        const dose = (step / 40) * maxD;
+                    for (let step = 0; step <= 50; step++) {
+                        const dose = (step / 50) * maxD;
                         const eff = dose * (1 + dose / ab);
-                        const sf = Math.exp(-0.25 * eff);
-                        const px = 50 + (step / 40) * 340;
-                        const py = 265 - sf * 210;
+                        const sf = Math.exp(-0.025 * eff);
+                        const px = leftX + (step / 50) * plotW;
+                        const py = baseY - sf * plotH;
                         if (step === 0) ctx.moveTo(px, py);
                         else ctx.lineTo(px, py);
                     }
                     ctx.stroke();
-                    ctx.fillStyle = strokeColor;
-                    ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif';
-                    ctx.textAlign = 'left';
-                    ctx.fillText(label, 55, strokeColor === '#0284c7' ? 35 : 52);
                 };
-                drawCurve(abOar, '#0284c7', `Mô lành (α/β = ${abOar} Gy)`);
-                drawCurve(abTumor, '#e11d48', `Mô bướu (α/β = ${abTumor} Gy)`);
+                drawCurve(abOar, '#0284c7');
+                drawCurve(abTumor, '#e11d48');
+
+                ctx.fillStyle = '#475569';
+                ctx.font = '10px "Be Vietnam Pro", sans-serif';
+                ctx.textAlign = 'center';
+                for (let i = 0; i <= 4; i++) {
+                    const dTick = Math.round((i / 4) * maxD);
+                    ctx.fillText(`${dTick} Gy`, leftX + (i / 4) * plotW, baseY + 17);
+                }
             }
         }
 
         // ---------------- MODULE 02 ----------------
+        function toggleM2Oar() {
+            const body = document.getElementById('m2-oar-body');
+            const arrow = document.getElementById('m2-oar-arrow');
+            const isHidden = body.classList.toggle('hidden');
+            arrow.textContent = isHidden ? '▸' : '▾';
+        }
+
         function setMod2Tissue(mode) {
             if (mode === 'late') {
                 document.getElementById('m2-kc').value = 0;
-                document.getElementById('m2-tkc').value = 999;
+                document.getElementById('m2-tkc').value = 21;
             } else {
                 document.getElementById('m2-kc').value = 0.3;
                 document.getElementById('m2-tkc').value = 21;
@@ -1144,48 +1636,200 @@
             const oarLoss = kc * Math.max(0, T - tkc);
             const oarNet = Math.max(0, oarRaw - oarLoss);
 
+            const abTumorStr = formatNumTrim(abTumor);
+            const abOarStr = formatNumTrim(abOar);
+            const dStr = formatNumTrim(d);
+
             document.getElementById('m2-bed-raw').textContent = rawBed.toFixed(2);
-            document.getElementById('m2-bed-raw-unit').innerHTML = `Gy<sub>${abTumor}</sub>`;
-            document.getElementById('m2-bed-loss').textContent = `-${lossBed.toFixed(2)}`;
+            document.getElementById('m2-bed-raw-unit').innerHTML = `Gy<sub>${abTumorStr}</sub>`;
+            document.getElementById('m2-bed-loss').textContent = lossBed > 0 ? `-${lossBed.toFixed(2)}` : '0.00';
+            document.getElementById('m2-bed-loss-unit').innerHTML = `Gy<sub>${abTumorStr}</sub>`;
             document.getElementById('m2-bed-net').textContent = netBed.toFixed(2);
-            document.getElementById('m2-bed-net-unit').innerHTML = `Gy<sub>${abTumor}</sub>`;
+            document.getElementById('m2-bed-net-unit').innerHTML = `Gy<sub>${abTumorStr}</sub>`;
             document.getElementById('m2-eqd2-net').textContent = netEqd2.toFixed(2);
 
-            document.getElementById('m2-oar-raw').textContent = `${oarRaw.toFixed(2)} Gy`;
-            document.getElementById('m2-oar-loss').textContent = `-${oarLoss.toFixed(2)} Gy`;
-            document.getElementById('m2-oar-net').textContent = `${oarNet.toFixed(2)} Gy`;
+            document.getElementById('m2-oar-raw').innerHTML = `${oarRaw.toFixed(2)} Gy<sub>${abOarStr}</sub>`;
+            document.getElementById('m2-oar-loss').innerHTML = oarLoss > 0 ? `-${oarLoss.toFixed(2)} Gy<sub>${abOarStr}</sub>` : `0.00 Gy<sub>${abOarStr}</sub>`;
+            document.getElementById('m2-oar-net').innerHTML = `${oarNet.toFixed(2)} Gy<sub>${abOarStr}</sub>`;
 
-            document.getElementById('m2-qa-detail').textContent =
-                `BƯỚU: ${n}×${d}×(1 + ${d}/${abTumor}) = ${rawBed.toFixed(2)} Gy | Hao hụt: ${lossBed.toFixed(2)} Gy | BED_thực = ${netBed.toFixed(2)} Gy`;
+            document.getElementById('m2-qa-steps').innerHTML = `
+                <div class="qa-box">
+                    <div class="qa-tag">TRƯỚC TÁI SINH</div>
+                    <div class="qa-eq">
+                        <span>BED<sub>0</sub> = ${formatNumTrim(n)} × ${dStr}</span>
+                        <span class="qa-paren">(</span>
+                        <span>1 +</span>
+                        <span class="qa-frac"><span class="qa-num">${dStr}</span><span class="qa-den">${abTumorStr}</span></span>
+                        <span class="qa-paren">)</span>
+                        <span>=</span>
+                        <span class="qa-pill qa-pill-blue">${rawBed.toFixed(2)} Gy<sub>${abTumorStr}</sub></span>
+                    </div>
+                </div>
+                <div class="qa-box">
+                    <div class="qa-tag">HAO HỤT</div>
+                    <div class="qa-eq">
+                        <span>ΔBED = ${formatNumTrim(K)} × max(0, ${formatNumTrim(T)} − ${formatNumTrim(Tk)}) =</span>
+                        <span class="qa-pill qa-pill-amber">${lossBed.toFixed(2)} Gy<sub>${abTumorStr}</sub></span>
+                    </div>
+                </div>
+                <div class="qa-box space-y-2">
+                    <div class="qa-tag">THỰC TẾ</div>
+                    <div class="qa-eq">
+                        <span>BED<sub>thực</sub> = ${rawBed.toFixed(2)} − ${lossBed.toFixed(2)} =</span>
+                        <span class="qa-pill qa-pill-emerald">${netBed.toFixed(2)} Gy<sub>${abTumorStr}</sub></span>
+                    </div>
+                    <div class="qa-eq">
+                        <span>EQD2 =</span>
+                        <span class="qa-frac"><span class="qa-num">${netBed.toFixed(2)}</span><span class="qa-den">1 + 2/${abTumorStr}</span></span>
+                        <span>=</span>
+                        <span class="qa-pill qa-pill-blue">${netEqd2.toFixed(2)} Gy</span>
+                    </div>
+                </div>
+            `;
 
-            drawM2Chart(rawBed, T, Tk, K);
+            // Đánh giá hao hụt tái sinh
+            const extraDays = Math.max(0, T - Tk);
+            const lossPct = rawBed > 0 ? (lossBed / rawBed) * 100 : 0;
+            const bedPer2Gy = 2 * (1 + 2 / abTumor);
+            const lostFx = bedPer2Gy > 0 ? lossBed / bedPer2Gy : 0;
+
+            const delayBadge = document.getElementById('m2-delay-badge');
+            if (extraDays > 0) {
+                delayBadge.innerHTML = `Vượt T<sub>k</sub> ${formatNumTrim(extraDays)} ngày`;
+                delayBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800';
+            } else {
+                delayBadge.innerHTML = 'Trong ngưỡng T<sub>k</sub>';
+                delayBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700';
+            }
+
+            document.getElementById('m2-loss-pct').textContent = `${lossPct.toFixed(1)}%`;
+            document.getElementById('m2-loss-fx').textContent = lostFx > 0 ? `-${lostFx.toFixed(1)} buổi 2 Gy` : '0.0 buổi 2 Gy';
+
+            const summaryEl = document.getElementById('m2-repop-summary');
+            if (extraDays > 0 && lossBed > 0) {
+                summaryEl.innerHTML = `Kéo dài <strong>${formatNumTrim(extraDays)} ngày</strong> sau mốc T<sub>k</sub> làm hao hụt <strong>${lossPct.toFixed(1)}%</strong> BED (tương đương mất khoảng <strong>${lostFx.toFixed(1)} buổi chuẩn 2 Gy</strong>).`;
+            } else {
+                summaryEl.innerHTML = `Thời gian điều trị T = <strong>${formatNumTrim(T)} ngày</strong> chưa vượt mốc trễ T<sub>k</sub> = <strong>${formatNumTrim(Tk)} ngày</strong>, không ghi nhận hao hụt do tái sinh.`;
+            }
+
+            drawM2Chart(rawBed, T, Tk, K, abTumorStr);
         }
 
-        function drawM2Chart(rawBed, T, Tk, K) {
+        function drawM2Chart(rawBed, T, Tk, K, abTumorStr) {
             const canvas = document.getElementById('m2-canvas');
             if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const W = 420, H = 310;
+            const ctx = setupHiDpiCanvas(canvas, W, H);
 
-            const maxDays = Math.max(T + 14, 60);
-            const maxY = Math.max(rawBed * 1.15, 80);
-            const baseY = 270;
-            const topY = 35;
-            const leftX = 48;
-            const rightX = 395;
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(0, 0, W, H);
 
-            ctx.strokeStyle = '#cbd5e1';
-            ctx.beginPath();
-            ctx.moveTo(leftX, topY);
-            ctx.lineTo(leftX, baseY);
-            ctx.lineTo(rightX, baseY);
-            ctx.stroke();
+            const maxDays = Math.max(60, Math.ceil((Math.max(T, Tk) + 10) / 10) * 10);
+            const dayStep = maxDays <= 70 ? 10 : Math.ceil(maxDays / 6 / 5) * 5;
+            const { maxTick: maxY, step: yStep } = niceMaxTick(Math.max(rawBed, 80), 5);
 
-            const toX = day => leftX + (day / maxDays) * (rightX - leftX);
-            const toY = val => baseY - (Math.max(0, val) / maxY) * (baseY - topY);
+            const leftX = 44, rightX = 398, topY = 44, baseY = 266;
+            const plotW = rightX - leftX, plotH = baseY - topY;
+            const toX = day => leftX + (day / maxDays) * plotW;
+            const toY = val => baseY - (Math.max(0, val) / maxY) * plotH;
 
-            ctx.strokeStyle = '#0062cc';
-            ctx.lineWidth = 2.8;
+            // Top Legend
+            ctx.font = 'bold 9.5px "Be Vietnam Pro", sans-serif';
+            ctx.textAlign = 'left';
+            const legItems = [
+                { color: '#0056b3', text: 'BED Mô bướu' },
+                { color: '#f59e0b', text: 'Mốc trễ T_k' },
+                { color: '#e11d48', text: `Điểm hiện tại (T=${formatNumTrim(T)}d)` }
+            ];
+            let lx = 34;
+            legItems.forEach(item => {
+                ctx.fillStyle = item.color;
+                ctx.fillRect(lx, 12, 9, 9);
+                ctx.fillStyle = '#334155';
+                ctx.fillText(item.text, lx + 13, 20);
+                lx += ctx.measureText(item.text).width + 26;
+            });
+
+            // Y-axis title
+            ctx.fillStyle = '#334155';
+            ctx.font = 'bold 10px "Be Vietnam Pro", sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(`BED (Gy_${abTumorStr})`, leftX, 36);
+
+            // White plot background
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(leftX, topY, plotW, plotH);
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(leftX, topY, plotW, plotH);
+
+            // Horizontal gridlines & Y ticks
+            ctx.font = '10px "Be Vietnam Pro", sans-serif';
+            for (let v = 0; v <= maxY + 0.001; v += yStep) {
+                const y = toY(v);
+                ctx.strokeStyle = v === 0 ? '#94a3b8' : '#f1f5f9';
+                ctx.beginPath();
+                ctx.moveTo(leftX, y);
+                ctx.lineTo(rightX, y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#64748b';
+                ctx.textAlign = 'right';
+                ctx.fillText(Math.round(v), leftX - 6, y + 3.5);
+            }
+
+            // Vertical gridlines & X ticks
+            for (let day = 0; day <= maxDays; day += dayStep) {
+                const x = toX(day);
+                ctx.strokeStyle = day === 0 ? '#94a3b8' : '#f1f5f9';
+                ctx.beginPath();
+                ctx.moveTo(x, topY);
+                ctx.lineTo(x, baseY);
+                ctx.stroke();
+
+                ctx.fillStyle = '#64748b';
+                ctx.textAlign = 'center';
+                ctx.fillText(day === 0 ? '0' : `${day}d`, x, baseY + 14);
+            }
+
+            // X-axis title
+            ctx.fillStyle = '#334155';
+            ctx.font = 'bold 10px "Be Vietnam Pro", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Thời gian điều trị T (ngày)', (leftX + rightX) / 2, baseY + 30);
+
+            // Tk vertical dashed line + label pill
+            if (Tk >= 0 && Tk <= maxDays) {
+                const tkX = toX(Tk);
+                ctx.save();
+                ctx.setLineDash([4, 3]);
+                ctx.strokeStyle = '#f59e0b';
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.moveTo(tkX, topY);
+                ctx.lineTo(tkX, baseY);
+                ctx.stroke();
+                ctx.restore();
+
+                const tkText = `T_k=${formatNumTrim(Tk)}d`;
+                ctx.font = 'bold 9.5px "Be Vietnam Pro", sans-serif';
+                const tw = ctx.measureText(tkText).width + 12;
+                const tx = Math.min(Math.max(tkX - tw / 2, leftX + 4), rightX - tw - 4);
+                ctx.fillStyle = '#fef3c7';
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.roundRect(tx, topY + 6, tw, 17, 4);
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#b45309';
+                ctx.textAlign = 'center';
+                ctx.fillText(tkText, tx + tw / 2, topY + 18);
+            }
+
+            // BED Curve
+            ctx.strokeStyle = '#0056b3';
+            ctx.lineWidth = 2.6;
             ctx.beginPath();
             ctx.moveTo(toX(0), toY(rawBed));
             ctx.lineTo(toX(Math.min(Tk, maxDays)), toY(rawBed));
@@ -1195,18 +1839,45 @@
             }
             ctx.stroke();
 
-            // Điểm hiện tại T
+            // Current point T guide lines + dot + callout
             const curVal = Math.max(0, rawBed - K * Math.max(0, T - Tk));
-            ctx.fillStyle = '#e11d48';
-            ctx.beginPath();
-            ctx.arc(toX(T), toY(curVal), 5, 0, Math.PI * 2);
-            ctx.fill();
+            const px = toX(Math.min(T, maxDays));
+            const py = toY(curVal);
 
-            ctx.fillStyle = '#475569';
-            ctx.font = '10px "Be Vietnam Pro", sans-serif';
-            ctx.fillText('0', leftX - 4, baseY + 15);
-            ctx.fillText(`T=${T}d`, toX(T) - 12, baseY + 15);
-            ctx.fillText(`${maxDays}d`, rightX - 18, baseY + 15);
+            ctx.save();
+            ctx.setLineDash([3, 3]);
+            ctx.strokeStyle = 'rgba(225, 29, 72, 0.45)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(leftX, py);
+            ctx.lineTo(px, py);
+            ctx.lineTo(px, baseY);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.fillStyle = '#e11d48';
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(px, py, 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            const callout = `T=${formatNumTrim(T)}d: ${curVal.toFixed(2)} Gy`;
+            ctx.font = 'bold 9.5px "Be Vietnam Pro", sans-serif';
+            const cw = ctx.measureText(callout).width + 12;
+            const cx = px + 8 + cw <= rightX - 4 ? px + 8 : px - cw - 8;
+            const cy = Math.max(topY + 26, Math.min(py - 24, baseY - 24));
+            ctx.fillStyle = '#fff1f2';
+            ctx.strokeStyle = '#fda4af';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(cx, cy, cw, 18, 4);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#be123c';
+            ctx.textAlign = 'center';
+            ctx.fillText(callout, cx + cw / 2, cy + 12.5);
         }
 
         // ---------------- MODULE 03 ----------------
@@ -1217,13 +1888,22 @@
             calcMod3();
         }
 
+        function setMod3Preset(n1, d1, ab, mode, targetVal) {
+            document.getElementById('m3-n1').value = n1;
+            document.getElementById('m3-d1').value = d1;
+            document.getElementById('m3-ab').value = ab;
+            const radio = document.querySelector(`input[name="m3-mode"][value="${mode}"]`);
+            if (radio) radio.checked = true;
+            if (mode === 'fix-n2') {
+                document.getElementById('m3-n2').value = targetVal;
+            } else {
+                document.getElementById('m3-d2').value = targetVal;
+            }
+            toggleM3Mode();
+        }
+
         function resetMod3() {
-            document.getElementById('m3-n1').value = 25;
-            document.getElementById('m3-d1').value = 2.0;
-            document.getElementById('m3-ab').value = 4;
-            document.getElementById('m3-n2').value = 15;
-            document.getElementById('m3-d2').value = 2.9;
-            calcMod3();
+            setMod3Preset(25, 2.0, 4, 'fix-n2', 15);
         }
 
         function calcMod3() {
@@ -1252,65 +1932,270 @@
             const bed2 = D2 * (1 + d2 / ab);
             const eqd2 = bed2 / (1 + 2 / ab);
 
-            const n2Disp = Number.isInteger(n2) ? n2 : n2.toFixed(1);
-            document.getElementById('m3-t-n1').textContent = n1;
+            const abStr = formatNumTrim(ab);
+            const d1Str = formatNumTrim(d1);
+            const n1Disp = formatNumTrim(n1);
+            const n2Disp = Number.isInteger(n2) ? String(n2) : n2.toFixed(2);
+            const d2Disp = d2.toFixed(2);
+
+            document.getElementById('m3-t-n1').textContent = n1Disp;
             document.getElementById('m3-t-n2').textContent = n2Disp;
             document.getElementById('m3-t-d1').textContent = `${d1.toFixed(2)} Gy`;
-            document.getElementById('m3-t-d2').textContent = `${d2.toFixed(2)} Gy`;
+            document.getElementById('m3-t-d2').textContent = `${d2Disp} Gy`;
             document.getElementById('m3-t-D1').textContent = `${D1.toFixed(2)} Gy`;
             document.getElementById('m3-t-D2').textContent = `${D2.toFixed(2)} Gy`;
-            document.getElementById('m3-t-bed1').textContent = `${bed1.toFixed(2)} Gy`;
-            document.getElementById('m3-t-bed2').textContent = `${bed2.toFixed(2)} Gy`;
+            document.getElementById('m3-t-bed1').innerHTML = `${bed1.toFixed(2)} Gy<sub>${abStr}</sub>`;
+            document.getElementById('m3-t-bed2').innerHTML = `${bed2.toFixed(2)} Gy<sub>${abStr}</sub>`;
             document.getElementById('m3-t-eqd1').textContent = `${eqd1.toFixed(2)} Gy`;
             document.getElementById('m3-t-eqd2').textContent = `${eqd2.toFixed(2)} Gy`;
 
             const deltaD = D1 - D2;
-            document.getElementById('m3-note').textContent =
-                `Nhận xét: Chuyển từ ${D1.toFixed(2)} Gy/${n1}fx sang ${D2.toFixed(2)} Gy/${n2Disp}fx (${deltaD >= 0 ? 'giảm ' + deltaD.toFixed(2) : 'tăng ' + Math.abs(deltaD).toFixed(2)} Gy tổng liều vật lý) trong khi giữ BED = ${bed1.toFixed(2)} Gy.`;
+            const deltaText = deltaD >= 0
+                ? `giảm ${deltaD.toFixed(2)} Gy tổng liều vật lý`
+                : `tăng ${Math.abs(deltaD).toFixed(2)} Gy tổng liều vật lý`;
 
-            document.getElementById('m3-qa-detail').textContent =
-                `BED1 = ${D1.toFixed(2)}×(1 + ${d1}/${ab}) = ${bed1.toFixed(2)} Gy | d2 = ${d2.toFixed(2)} Gy | n2 = ${n2Disp}`;
+            const roundingNote = mode === 'fix-n2'
+                ? `Ghi chú làm tròn: D<sub>2</sub> = ${D2.toFixed(2)} Gy được tính từ nghiệm chính xác d<sub>2</sub> = ${d2.toFixed(4)} Gy để bảo toàn tuyệt đối BED = ${bed1.toFixed(2)} Gy<sub>${abStr}</sub>.`
+                : `Ghi chú làm tròn: D<sub>2</sub> = ${D2.toFixed(2)} Gy được tính từ nghiệm chính xác n<sub>2</sub> = ${n2.toFixed(2)} buổi (với d<sub>2</sub> = ${formatNumTrim(d2)} Gy) để bảo toàn BED = ${bed1.toFixed(2)} Gy<sub>${abStr}</sub>.`;
 
-            drawM3Chart(D1, D2, bed1, bed2, eqd1, eqd2);
+            document.getElementById('m3-note').innerHTML = `
+                <div><strong>Nhận xét:</strong> Chuyển từ <strong>${D1.toFixed(2)} Gy / ${n1Disp}fx</strong> sang <strong>${D2.toFixed(2)} Gy / ${n2Disp}fx</strong> (${deltaText}) trong khi giữ nguyên <strong>BED = ${bed1.toFixed(2)} Gy<sub>${abStr}</sub></strong>.</div>
+                <div class="pt-2 border-t border-blue-200/70 text-[11px] italic text-slate-600">${roundingNote}</div>
+            `;
+
+            const formulaBox = document.getElementById('m3-qa-formula-box');
+            const stepsEl = document.getElementById('m3-qa-steps');
+            if (mode === 'fix-n2') {
+                formulaBox.innerHTML = `
+                    <div class="qa-eq justify-center">
+                        <span><span class="qa-var">d</span><sub>2</sub> =</span>
+                        <span class="qa-frac">
+                            <span class="qa-num inline-flex items-center gap-1">
+                                <span>−(α/β) +</span>
+                                <span class="qa-sqrt">
+                                    <span class="qa-sqrt-sym">√</span>
+                                    <span class="qa-sqrt-body">
+                                        <span>(α/β)<sup>2</sup> +</span>
+                                        <span class="qa-frac" style="font-size:10px;"><span class="qa-num">4(α/β)·BED<sub>1</sub></span><span class="qa-den"><span class="qa-var">n</span><sub>2</sub></span></span>
+                                    </span>
+                                </span>
+                            </span>
+                            <span class="qa-den">2</span>
+                        </span>
+                    </div>
+                `;
+                stepsEl.innerHTML = `
+                    <div class="qa-box">
+                        <div class="qa-tag">BED GỐC</div>
+                        <div class="qa-eq">
+                            <span>BED<sub>1</sub> = ${D1.toFixed(2)}</span>
+                            <span class="qa-paren">(</span>
+                            <span>1 +</span>
+                            <span class="qa-frac"><span class="qa-num">${d1Str}</span><span class="qa-den">${abStr}</span></span>
+                            <span class="qa-paren">)</span>
+                            <span>=</span>
+                            <span class="qa-pill qa-pill-blue">${bed1.toFixed(2)} Gy<sub>${abStr}</sub></span>
+                        </div>
+                    </div>
+                    <div class="qa-box">
+                        <div class="qa-tag">LIỀU MỚI</div>
+                        <div class="qa-eq">
+                            <span><span class="qa-var">d</span><sub>2</sub> =</span>
+                            <span class="qa-frac">
+                                <span class="qa-num inline-flex items-center gap-1">
+                                    <span>−${abStr} +</span>
+                                    <span class="qa-sqrt">
+                                        <span class="qa-sqrt-sym">√</span>
+                                        <span class="qa-sqrt-body">${abStr}<sup>2</sup> + 4·${abStr}·${bed1.toFixed(2)}/${n2Disp}</span>
+                                    </span>
+                                </span>
+                                <span class="qa-den">2</span>
+                            </span>
+                            <span>=</span>
+                            <span class="qa-pill qa-pill-emerald">${d2.toFixed(4)} Gy</span>
+                        </div>
+                    </div>
+                    <div class="qa-box">
+                        <div class="qa-tag">TỔNG LIỀU</div>
+                        <div class="qa-eq">
+                            <span><span class="qa-var">D</span><sub>2</sub> = ${n2Disp} × ${d2.toFixed(4)} =</span>
+                            <span class="qa-pill qa-pill-amber">${D2.toFixed(2)} Gy</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                formulaBox.innerHTML = `
+                    <div class="qa-eq justify-center">
+                        <span><span class="qa-var">n</span><sub>2</sub> =</span>
+                        <span class="qa-frac">
+                            <span class="qa-num">BED<sub>1</sub></span>
+                            <span class="qa-den"><span class="qa-var">d</span><sub>2</sub> · (1 + <span class="qa-var">d</span><sub>2</sub> / (α/β))</span>
+                        </span>
+                    </div>
+                `;
+                stepsEl.innerHTML = `
+                    <div class="qa-box">
+                        <div class="qa-tag">BED GỐC</div>
+                        <div class="qa-eq">
+                            <span>BED<sub>1</sub> = ${D1.toFixed(2)}</span>
+                            <span class="qa-paren">(</span>
+                            <span>1 +</span>
+                            <span class="qa-frac"><span class="qa-num">${d1Str}</span><span class="qa-den">${abStr}</span></span>
+                            <span class="qa-paren">)</span>
+                            <span>=</span>
+                            <span class="qa-pill qa-pill-blue">${bed1.toFixed(2)} Gy<sub>${abStr}</sub></span>
+                        </div>
+                    </div>
+                    <div class="qa-box">
+                        <div class="qa-tag">SỐ BUỔI MỚI</div>
+                        <div class="qa-eq">
+                            <span><span class="qa-var">n</span><sub>2</sub> =</span>
+                            <span class="qa-frac">
+                                <span class="qa-num">${bed1.toFixed(2)}</span>
+                                <span class="qa-den">${formatNumTrim(d2)}·(1 + ${formatNumTrim(d2)}/${abStr})</span>
+                            </span>
+                            <span>=</span>
+                            <span class="qa-pill qa-pill-emerald">${n2.toFixed(2)} buổi</span>
+                        </div>
+                    </div>
+                    <div class="qa-box">
+                        <div class="qa-tag">TỔNG LIỀU</div>
+                        <div class="qa-eq">
+                            <span><span class="qa-var">D</span><sub>2</sub> = ${n2.toFixed(2)} × ${formatNumTrim(d2)} =</span>
+                            <span class="qa-pill qa-pill-amber">${D2.toFixed(2)} Gy</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Đối chiếu mô lành (α/β = 3 Gy)
+            const abOarRef = 3;
+            const eqdOar1 = D1 * (d1 + abOarRef) / (2 + abOarRef);
+            const eqdOar2 = D2 * (d2 + abOarRef) / (2 + abOarRef);
+            const deltaPct = D1 > 0 ? ((D2 - D1) / D1) * 100 : 0;
+            const deltaOar = eqdOar2 - eqdOar1;
+
+            const regimeBadge = document.getElementById('m3-regime-badge');
+            if (d2 > d1 + 0.01) {
+                regimeBadge.textContent = 'Giảm phân liều';
+                regimeBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-[#0056b3]';
+            } else if (d2 < d1 - 0.01) {
+                regimeBadge.textContent = 'Tăng phân liều';
+                regimeBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700';
+            } else {
+                regimeBadge.textContent = 'Đồng phân liều';
+                regimeBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700';
+            }
+
+            document.getElementById('m3-delta-d-pct').textContent = `${deltaPct > 0 ? '+' : ''}${deltaPct.toFixed(1)}%`;
+            const oarEqdEl = document.getElementById('m3-oar-eqd2');
+            oarEqdEl.textContent = `${eqdOar2.toFixed(2)} Gy`;
+            oarEqdEl.className = `text-sm font-bold mt-0.5 ${deltaOar > 0.05 ? 'text-rose-600' : (deltaOar < -0.05 ? 'text-emerald-700' : 'text-slate-900')}`;
+
+            const oarSummary = document.getElementById('m3-oar-summary');
+            if (deltaOar > 0.05) {
+                oarSummary.innerHTML = `Mô lành muộn (α/β = 3 Gy) chịu EQD2 <strong class="text-rose-600">tăng +${deltaOar.toFixed(2)} Gy</strong> (${eqdOar1.toFixed(2)} → ${eqdOar2.toFixed(2)} Gy) – cần kiểm soát chặt thể tích OAR.`;
+            } else if (deltaOar < -0.05) {
+                oarSummary.innerHTML = `Mô lành muộn (α/β = 3 Gy) chịu EQD2 <strong class="text-emerald-700">giảm ${deltaOar.toFixed(2)} Gy</strong> (${eqdOar1.toFixed(2)} → ${eqdOar2.toFixed(2)} Gy) – có lợi cho bảo vệ OAR.`;
+            } else {
+                oarSummary.innerHTML = `Mô lành muộn (α/β = 3 Gy) chịu EQD2 tương đương (${eqdOar1.toFixed(2)} → ${eqdOar2.toFixed(2)} Gy).`;
+            }
+
+            drawM3Chart(D1, D2, bed1, bed2, eqd1, eqd2, abStr);
         }
 
-        function drawM3Chart(D1, D2, bed1, bed2, eqd1, eqd2) {
+        function drawM3Chart(D1, D2, bed1, bed2, eqd1, eqd2, abStr) {
             const canvas = document.getElementById('m3-canvas');
             if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const W = 420, H = 305;
+            const ctx = setupHiDpiCanvas(canvas, W, H);
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(0, 0, W, H);
+
+            const leftX = 44, rightX = 398, topY = 44, baseY = 266;
+            const plotW = rightX - leftX, plotH = baseY - topY;
+            const rawMax = Math.max(D1, D2, bed1, bed2, eqd1, eqd2, 10);
+            const { maxTick, step } = rawMax <= 85 && rawMax >= 55
+                ? { maxTick: 100, step: 20 }
+                : niceMaxTick(rawMax, 5);
+
+            // Legend
+            ctx.font = 'bold 10px "Be Vietnam Pro", sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#071e3d';
+            ctx.fillRect(105, 11, 10, 10);
+            ctx.fillStyle = '#334155';
+            ctx.fillText('Phác đồ gốc', 119, 20);
+
+            ctx.fillStyle = '#0062cc';
+            ctx.fillRect(218, 11, 10, 10);
+            ctx.fillStyle = '#334155';
+            ctx.fillText('Phác đồ mới', 232, 20);
+
+            // Y-axis title
+            ctx.fillStyle = '#334155';
+            ctx.font = 'bold 10px "Be Vietnam Pro", sans-serif';
+            ctx.fillText(`Liều (Gy / Gy_${abStr})`, leftX, 36);
+
+            // Plot white box
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(leftX, topY, plotW, plotH);
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(leftX, topY, plotW, plotH);
+
+            // Gridlines + Y ticks
+            ctx.font = '10px "Be Vietnam Pro", sans-serif';
+            for (let v = 0; v <= maxTick + 0.001; v += step) {
+                const y = baseY - (v / maxTick) * plotH;
+                ctx.strokeStyle = v === 0 ? '#94a3b8' : '#f1f5f9';
+                ctx.beginPath();
+                ctx.moveTo(leftX, y);
+                ctx.lineTo(rightX, y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#64748b';
+                ctx.textAlign = 'right';
+                ctx.fillText(Math.round(v), leftX - 6, y + 3.5);
+            }
 
             const groups = [
                 { label: 'Tổng liều D', a: D1, b: D2 },
-                { label: 'BED (Gy)', a: bed1, b: bed2 },
+                { label: `BED (Gy_${abStr})`, a: bed1, b: bed2 },
                 { label: 'EQD2 (Gy)', a: eqd1, b: eqd2 }
             ];
-            const maxVal = Math.max(D1, D2, bed1, bed2, eqd1, eqd2, 10) * 1.15;
-            const baseY = 265;
-            const maxH = 200;
-
-            ctx.strokeStyle = '#cbd5e1';
-            ctx.beginPath();
-            ctx.moveTo(45, 35);
-            ctx.lineTo(45, baseY);
-            ctx.lineTo(395, baseY);
-            ctx.stroke();
+            const slotW = plotW / groups.length;
+            const barW = 32;
+            const gap = 8;
 
             groups.forEach((g, idx) => {
-                const gx = 75 + idx * 105;
-                const ha = (g.a / maxVal) * maxH;
-                const hb = (g.b / maxVal) * maxH;
+                const cx = leftX + slotW * (idx + 0.5);
+                const x1 = cx - barW - gap / 2;
+                const x2 = cx + gap / 2;
+                const ha = Math.max(0, (g.a / maxTick) * plotH);
+                const hb = Math.max(0, (g.b / maxTick) * plotH);
 
                 ctx.fillStyle = '#071e3d';
-                ctx.fillRect(gx, baseY - ha, 28, ha);
+                ctx.beginPath();
+                ctx.roundRect(x1, baseY - ha, barW, ha, [5, 5, 0, 0]);
+                ctx.fill();
 
                 ctx.fillStyle = '#0062cc';
-                ctx.fillRect(gx + 32, baseY - hb, 28, hb);
+                ctx.beginPath();
+                ctx.roundRect(x2, baseY - hb, barW, hb, [5, 5, 0, 0]);
+                ctx.fill();
+
+                ctx.font = 'bold 9.5px "Be Vietnam Pro", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#0f172a';
+                ctx.fillText(g.a.toFixed(2), x1 + barW / 2, baseY - ha - 5);
+                ctx.fillStyle = '#0056b3';
+                ctx.fillText(g.b.toFixed(2), x2 + barW / 2, baseY - hb - 5);
 
                 ctx.fillStyle = '#475569';
-                ctx.font = '11px "Be Vietnam Pro", sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText(g.label, gx + 30, baseY + 18);
+                ctx.font = '10px "Be Vietnam Pro", sans-serif';
+                ctx.fillText(g.label, cx, baseY + 17);
             });
         }
 
@@ -1326,6 +2211,15 @@
 
             document.getElementById('m4-form-a').classList.toggle('hidden', sc !== 'A');
             document.getElementById('m4-form-b').classList.toggle('hidden', sc !== 'B');
+            document.getElementById('m4-presets-a').classList.toggle('hidden', sc !== 'A');
+            calcMod4();
+        }
+
+        function setMod4APreset(P, p, E, e) {
+            document.getElementById('m4a-P').value = P;
+            document.getElementById('m4a-p').value = p;
+            document.getElementById('m4a-E').value = E;
+            document.getElementById('m4a-e').value = e;
             calcMod4();
         }
 
@@ -1345,30 +2239,120 @@
         }
 
         function calcMod4() {
-            if (m4Scenario === 'A') {
-                const P = parseFloat(document.getElementById('m4a-P').value) || 1;
-                const p = parseFloat(document.getElementById('m4a-p').value) || 0.1;
-                const E = parseFloat(document.getElementById('m4a-E').value) || 0;
-                const e = parseFloat(document.getElementById('m4a-e').value) || 0.1;
+            const formulaBox = document.getElementById('m4-qa-formula-box');
+            const stepsEl = document.getElementById('m4-qa-steps');
+            const verifyCard = document.getElementById('m4-verify-card');
+            const captionEl = document.getElementById('m4-chart-caption');
 
-                const dBu = Math.max(0.1, P - E);
-                const liềuBu = (p * P - e * E) / dBu;
-                const soBuoi = dBu / liềuBu;
+            if (m4Scenario === 'A') {
+                const P = parseFloat(document.getElementById('m4a-P').value) || 0;
+                const p = parseFloat(document.getElementById('m4a-p').value) || 0;
+                const E = parseFloat(document.getElementById('m4a-E').value) || 0;
+                const e = parseFloat(document.getElementById('m4a-e').value) || 0;
+
+                const dBuRaw = P - E;
+                const numer = p * P - e * E;
+                const valid = dBuRaw > 0 && numer > 0;
+                const dBu = Math.max(0, dBuRaw);
+                const lieuBu = valid ? (numer / dBu) : 0;
+                const soBuoi = valid && lieuBu > 0 ? (dBu / lieuBu) : 0;
 
                 document.getElementById('m4-kpi1-label').innerHTML = 'Tổng liều bù (D<sub>bù</sub>)';
-                document.getElementById('m4-kpi1-val').textContent = `${dBu.toFixed(2)} Gy`;
+                document.getElementById('m4-kpi1-val').textContent = valid ? `${dBu.toFixed(2)} Gy` : 'N/A';
                 document.getElementById('m4-kpi2-label').innerHTML = 'Liều/buổi bù (d<sub>bù</sub>)';
-                document.getElementById('m4-kpi2-val').textContent = `${liềuBu.toFixed(2)} Gy`;
+                document.getElementById('m4-kpi2-val').textContent = valid ? `${lieuBu.toFixed(2)} Gy` : 'N/A';
 
-                document.getElementById('m4-rec-box').innerHTML =
-                    `<strong>Khuyến nghị thực hành:</strong> Số buổi tính chính xác: <strong>${soBuoi.toFixed(2)} buổi</strong>, mỗi buổi <strong>${liềuBu.toFixed(2)} Gy</strong> (Tổng liều phần còn lại: <strong>${dBu.toFixed(2)} Gy</strong>).`;
+                if (valid) {
+                    const isFrac = Math.abs(soBuoi - Math.round(soBuoi)) > 0.05;
+                    const nRound = Math.max(1, Math.round(soBuoi));
+                    const dRound = dBu / nRound;
+                    document.getElementById('m4-rec-box').innerHTML =
+                        `<div><strong>Khuyến nghị thực hành:</strong> Số buổi tính chính xác: <strong>${soBuoi.toFixed(2)} buổi</strong>, mỗi buổi <strong>${lieuBu.toFixed(2)} Gy</strong> (Tổng liều phần còn lại: <strong>${dBu.toFixed(2)} Gy</strong>).</div>` +
+                        (isFrac ? `<div class="pt-1 border-t border-emerald-200/70 text-[11px] text-emerald-900">Làm tròn thực hành: <strong>${nRound} buổi</strong> × <strong>${dRound.toFixed(2)} Gy/buổi</strong> (D<sub>bù</sub> = ${dBu.toFixed(2)} Gy).</div>` : '');
+                } else {
+                    document.getElementById('m4-rec-box').innerHTML =
+                        `<strong class="text-rose-700">Cảnh báo dữ liệu:</strong> Tổng liều đã chiếu sai (${E.toFixed(2)} Gy) hoặc tích phân liều đã vượt ngưỡng kế hoạch gốc (${P.toFixed(2)} Gy), không thể bù bằng Joiner thuận.`;
+                }
+
                 document.getElementById('m4-advantage-box').innerHTML =
-                    `<strong>Ưu điểm Joiner:</strong> Triệt tiêu đồng thời α và β, đưa hiệu ứng sinh học về đúng kế hoạch cho mọi loại mô mà không cần biết trước α/β.`;
-                document.getElementById('m4-qa-formula').textContent = 'D_bù = P - E ; d_bù = (p·P - e·E) / (P - E)';
-                document.getElementById('m4-qa-detail').textContent =
-                    `D_bù = ${P} - ${E} = ${dBu.toFixed(2)} Gy | d_bù = (${p}×${P} - ${e}×${E}) / ${dBu.toFixed(2)} = ${liềuBu.toFixed(2)} Gy`;
+                    `<strong>Ưu điểm Joiner:</strong> Triệt tiêu đồng thời α và β, đưa hiệu ứng sinh học về đúng kế hoạch cho mọi loại mô mà không cần biết trước tỷ số α/β.`;
 
-                drawM4Chart(P, E, dBu, 'Kế hoạch gốc (P)', 'Đã chiếu + Cần bù');
+                formulaBox.innerHTML = `
+                    <div class="qa-eq justify-center gap-x-3.5 gap-y-1.5">
+                        <span><span class="qa-var">D</span><sub>bù</sub> = <span class="qa-var">P</span> − <span class="qa-var">E</span></span>
+                        <span class="inline-flex items-center gap-1">
+                            <span><span class="qa-var">d</span><sub>bù</sub> =</span>
+                            <span class="qa-frac"><span class="qa-num"><span class="qa-var">p</span>·<span class="qa-var">P</span> − <span class="qa-var">e</span>·<span class="qa-var">E</span></span><span class="qa-den"><span class="qa-var">P</span> − <span class="qa-var">E</span></span></span>
+                        </span>
+                        <span class="inline-flex items-center gap-1">
+                            <span><span class="qa-var">n</span><sub>bù</sub> =</span>
+                            <span class="qa-frac"><span class="qa-num"><span class="qa-var">D</span><sub>bù</sub></span><span class="qa-den"><span class="qa-var">d</span><sub>bù</sub></span></span>
+                        </span>
+                    </div>
+                `;
+
+                stepsEl.innerHTML = `
+                    <div class="qa-box">
+                        <div class="qa-tag">TỔNG LIỀU</div>
+                        <div class="qa-eq">
+                            <span><span class="qa-var">D</span><sub>bù</sub> = ${formatNumTrim(P)} − ${formatNumTrim(E)} =</span>
+                            <span class="qa-pill qa-pill-blue">${dBu.toFixed(2)} Gy</span>
+                        </div>
+                    </div>
+                    <div class="qa-box">
+                        <div class="qa-tag">LIỀU/BUỔI</div>
+                        <div class="qa-eq">
+                            <span><span class="qa-var">d</span><sub>bù</sub> =</span>
+                            <span class="qa-frac">
+                                <span class="qa-num">${formatNumTrim(p)} × ${formatNumTrim(P)} − ${formatNumTrim(e)} × ${formatNumTrim(E)}</span>
+                                <span class="qa-den">${dBu.toFixed(2)}</span>
+                            </span>
+                            <span>=</span>
+                            <span class="qa-pill qa-pill-amber">${valid ? lieuBu.toFixed(2) + ' Gy' : 'N/A'}</span>
+                        </div>
+                    </div>
+                    <div class="qa-box">
+                        <div class="qa-tag">SỐ BUỔI</div>
+                        <div class="qa-eq">
+                            <span><span class="qa-var">n</span><sub>bù</sub> =</span>
+                            <span class="qa-frac">
+                                <span class="qa-num">${dBu.toFixed(2)}</span>
+                                <span class="qa-den">${valid ? lieuBu.toFixed(2) : '—'}</span>
+                            </span>
+                            <span>=</span>
+                            <span class="qa-pill qa-pill-emerald">${valid ? soBuoi.toFixed(2) + ' buổi' : 'N/A'}</span>
+                        </div>
+                    </div>
+                `;
+
+                captionEl.textContent = 'So sánh kế hoạch gốc với phần đã chiếu sai (đỏ cảnh báo) và phần cần bù hiệu chỉnh (xanh dương).';
+
+                if (valid) {
+                    const bedPlan3 = P * (1 + p / 3);
+                    const bedAct3 = E * (1 + e / 3) + dBu * (1 + lieuBu / 3);
+                    const bedPlan10 = P * (1 + p / 10);
+                    const bedAct10 = E * (1 + e / 10) + dBu * (1 + lieuBu / 10);
+
+                    verifyCard.innerHTML = `
+                        <div class="flex items-center justify-between gap-2 pb-1">
+                            <span class="text-xs font-bold text-slate-800">Kiểm chứng định lý Joiner</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">Khớp 100%</span>
+                        </div>
+                        <div class="px-3 py-2 rounded-lg bg-white border border-slate-200/70 flex items-center justify-between text-xs">
+                            <span class="text-slate-600">Mô lành (α/β = 3 Gy)</span>
+                            <span class="font-semibold text-slate-800">${bedPlan3.toFixed(2)} = <strong class="text-emerald-700">${bedAct3.toFixed(2)} Gy<sub>3</sub></strong></span>
+                        </div>
+                        <div class="px-3 py-2 rounded-lg bg-white border border-slate-200/70 flex items-center justify-between text-xs">
+                            <span class="text-slate-600">Mô bướu (α/β = 10 Gy)</span>
+                            <span class="font-semibold text-slate-800">${bedPlan10.toFixed(2)} = <strong class="text-emerald-700">${bedAct10.toFixed(2)} Gy<sub>10</sub></strong></span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 leading-relaxed pt-0.5">Tổng BED thực tế sau bù khớp tuyệt đối kế hoạch gốc cho mọi tỷ số α/β.</p>
+                    `;
+                } else {
+                    verifyCard.innerHTML = `<div class="text-xs text-rose-700 font-medium">Không thể kiểm chứng Joiner khi dữ liệu vượt kế hoạch gốc.</div>`;
+                }
+
+                drawM4Chart(P, E, dBu, 'Kế hoạch gốc (P)', 'Chiếu sai + Cần bù', 'A');
             } else {
                 const n = parseFloat(document.getElementById('m4b-n').value) || 1;
                 const d = parseFloat(document.getElementById('m4b-d').value) || 0.1;
@@ -1378,6 +2362,7 @@
                 const K = parseFloat(document.getElementById('m4b-k').value) || 0;
                 const rem = parseFloat(document.getElementById('m4b-rem').value) || 1;
 
+                const abStr = formatNumTrim(ab);
                 const targetBed = n * d * (1 + d / ab);
                 const doneBed = done * d * (1 + d / ab);
                 const penalty = K * gap;
@@ -1388,57 +2373,194 @@
                 const c = -needRemBed;
                 const dNew = (-b + Math.sqrt(Math.max(0, b * b - 4 * a * c))) / (2 * a);
                 const totalRemDose = rem * dNew;
+                const actualTotalBed = doneBed - penalty + totalRemDose * (1 + dNew / ab);
 
                 document.getElementById('m4-kpi1-label').textContent = 'BED cần bù thêm';
-                document.getElementById('m4-kpi1-val').textContent = `+${penalty.toFixed(2)} Gy`;
+                document.getElementById('m4-kpi1-val').innerHTML = `+${penalty.toFixed(2)} Gy<sub>${abStr}</sub>`;
                 document.getElementById('m4-kpi2-label').innerHTML = 'Liều/buổi mới (d<sub>mới</sub>)';
                 document.getElementById('m4-kpi2-val').textContent = `${dNew.toFixed(2)} Gy`;
 
                 document.getElementById('m4-rec-box').innerHTML =
-                    `<strong>Phác đồ bù gián đoạn:</strong> Chiếu <strong>${rem} buổi</strong> còn lại với liều <strong>${dNew.toFixed(2)} Gy/buổi</strong> (Tổng liều giai đoạn bù: <strong>${totalRemDose.toFixed(2)} Gy</strong>).`;
+                    `<strong>Phác đồ bù gián đoạn:</strong> Chiếu <strong>${formatNumTrim(rem)} buổi</strong> còn lại với liều <strong>${dNew.toFixed(2)} Gy/buổi</strong> (Tổng liều giai đoạn bù: <strong>${totalRemDose.toFixed(2)} Gy</strong>).`;
                 document.getElementById('m4-advantage-box').innerHTML =
                     `<strong>Lưu ý lâm sàng:</strong> Cần cân nhắc tăng liều/buổi lên mô lành lân cận và có thể chia thêm buổi cuối tuần nếu d<sub>mới</sub> vượt ngưỡng an toàn.`;
-                document.getElementById('m4-qa-formula').textContent = 'BED_bù = K · ΔT_nghỉ ; giải d_mới theo BED còn lại';
-                document.getElementById('m4-qa-detail').textContent =
-                    `Hao hụt = ${K} × ${gap} = ${penalty.toFixed(2)} Gy | BED_cần = ${needRemBed.toFixed(2)} Gy | d_mới = ${dNew.toFixed(2)} Gy`;
 
-                drawM4Chart(n * d, done * d, totalRemDose, 'Kế hoạch gốc', 'Đã chiếu + Bù');
+                formulaBox.innerHTML = `
+                    <div class="qa-eq justify-center gap-x-3 gap-y-1">
+                        <span>BED<sub>bù</sub> = <span class="qa-var">K</span> · Δ<span class="qa-var">T</span><sub>nghỉ</sub></span>
+                        <span>|</span>
+                        <span>BED<sub>còn</sub> = BED<sub>gốc</sub> − BED<sub>đã</sub> + BED<sub>bù</sub></span>
+                    </div>
+                `;
+
+                stepsEl.innerHTML = `
+                    <div class="qa-box">
+                        <div class="qa-tag">HAO HỤT</div>
+                        <div class="qa-eq">
+                            <span>BED<sub>bù</sub> = ${formatNumTrim(K)} × ${formatNumTrim(gap)} =</span>
+                            <span class="qa-pill qa-pill-amber">+${penalty.toFixed(2)} Gy<sub>${abStr}</sub></span>
+                        </div>
+                    </div>
+                    <div class="qa-box">
+                        <div class="qa-tag">BED CẦN BÙ</div>
+                        <div class="qa-eq">
+                            <span>BED<sub>còn</sub> = ${targetBed.toFixed(2)} − ${doneBed.toFixed(2)} + ${penalty.toFixed(2)} =</span>
+                            <span class="qa-pill qa-pill-blue">${needRemBed.toFixed(2)} Gy<sub>${abStr}</sub></span>
+                        </div>
+                    </div>
+                    <div class="qa-box">
+                        <div class="qa-tag">LIỀU/BUỔI MỚI</div>
+                        <div class="qa-eq">
+                            <span><span class="qa-var">d</span><sub>mới</sub> (${formatNumTrim(rem)} buổi) =</span>
+                            <span class="qa-pill qa-pill-emerald">${dNew.toFixed(2)} Gy</span>
+                        </div>
+                    </div>
+                `;
+
+                captionEl.textContent = 'So sánh kế hoạch gốc với phần đã chiếu trước gián đoạn và tổng liều giai đoạn bù hiệu chỉnh.';
+
+                verifyCard.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 pb-1">
+                        <span class="text-xs font-bold text-slate-800">Kiểm chứng bù gián đoạn</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">Bảo toàn BED</span>
+                    </div>
+                    <div class="px-3 py-2 rounded-lg bg-white border border-slate-200/70 flex items-center justify-between text-xs">
+                        <span class="text-slate-600">BED mục tiêu vs. Thực tế</span>
+                        <span class="font-semibold text-slate-800">${targetBed.toFixed(2)} = <strong class="text-emerald-700">${actualTotalBed.toFixed(2)} Gy<sub>${abStr}</sub></strong></span>
+                    </div>
+                    <div class="px-3 py-2 rounded-lg bg-white border border-slate-200/70 flex items-center justify-between text-xs">
+                        <span class="text-slate-600">Tổng liều vật lý mới</span>
+                        <span class="font-semibold text-slate-800">${(done * d + totalRemDose).toFixed(2)} Gy <span class="text-slate-400">(gốc ${(n * d).toFixed(2)} Gy)</span></span>
+                    </div>
+                `;
+
+                drawM4Chart(n * d, done * d, totalRemDose, 'Kế hoạch gốc', 'Đã chiếu + Bù', 'B');
             }
         }
 
-        function drawM4Chart(origDose, doneDose, compDose, label1, label2) {
+        function drawM4Chart(origDose, doneDose, compDose, label1, label2, mode) {
             const canvas = document.getElementById('m4-canvas');
             if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const W = 420, H = 305;
+            const ctx = setupHiDpiCanvas(canvas, W, H);
 
-            const maxVal = Math.max(origDose, doneDose + compDose, 10) * 1.15;
-            const baseY = 265;
-            const maxH = 205;
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(0, 0, W, H);
 
-            ctx.strokeStyle = '#cbd5e1';
-            ctx.beginPath();
-            ctx.moveTo(50, 35);
-            ctx.lineTo(50, baseY);
-            ctx.lineTo(390, baseY);
-            ctx.stroke();
+            const leftX = 44, rightX = 398, topY = 44, baseY = 266;
+            const plotW = rightX - leftX, plotH = baseY - topY;
+            const totalRight = doneDose + compDose;
+            const rawMax = Math.max(origDose, totalRight, 10);
+            const { maxTick, step } = (rawMax >= 50 && rawMax <= 66)
+                ? { maxTick: 80, step: 16 }
+                : niceMaxTick(rawMax, 5);
 
-            const hOrig = (origDose / maxVal) * maxH;
-            ctx.fillStyle = '#071e3d';
-            ctx.fillRect(105, baseY - hOrig, 64, hOrig);
+            // Legend
+            ctx.font = 'bold 9.5px "Be Vietnam Pro", sans-serif';
+            ctx.textAlign = 'left';
+            const legItems = mode === 'A'
+                ? [
+                    { color: '#071e3d', text: 'Kế hoạch gốc' },
+                    { color: '#ef4444', text: 'Đã chiếu sai' },
+                    { color: '#0284c7', text: 'Cần bù (Joiner)' }
+                ]
+                : [
+                    { color: '#071e3d', text: 'Kế hoạch gốc' },
+                    { color: '#ef4444', text: 'Đã chiếu' },
+                    { color: '#0284c7', text: 'Cần bù' }
+                ];
+            let lx = 58;
+            legItems.forEach(it => {
+                ctx.fillStyle = it.color;
+                ctx.fillRect(lx, 12, 9, 9);
+                ctx.fillStyle = '#334155';
+                ctx.fillText(it.text, lx + 13, 20);
+                lx += ctx.measureText(it.text).width + 26;
+            });
 
-            const hDone = (doneDose / maxVal) * maxH;
-            const hComp = (compDose / maxVal) * maxH;
-            ctx.fillStyle = '#0284c7';
-            ctx.fillRect(255, baseY - hDone, 64, hDone);
-            ctx.fillStyle = '#f59e0b';
-            ctx.fillRect(255, baseY - hDone - hComp, 64, hComp);
-
+            // Y-axis title
             ctx.fillStyle = '#334155';
-            ctx.font = '11px "Be Vietnam Pro", sans-serif';
+            ctx.font = 'bold 10px "Be Vietnam Pro", sans-serif';
+            ctx.fillText('Tổng liều (Gy)', leftX, 36);
+
+            // Plot frame
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(leftX, topY, plotW, plotH);
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(leftX, topY, plotW, plotH);
+
+            // Gridlines + Y ticks
+            ctx.font = '10px "Be Vietnam Pro", sans-serif';
+            for (let v = 0; v <= maxTick + 0.001; v += step) {
+                const y = baseY - (v / maxTick) * plotH;
+                ctx.strokeStyle = v === 0 ? '#94a3b8' : '#f1f5f9';
+                ctx.beginPath();
+                ctx.moveTo(leftX, y);
+                ctx.lineTo(rightX, y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#64748b';
+                ctx.textAlign = 'right';
+                ctx.fillText(Math.round(v), leftX - 6, y + 3.5);
+            }
+
+            const barW = 72;
+            const c1 = leftX + plotW * 0.28;
+            const c2 = leftX + plotW * 0.72;
+
+            // Bar 1: Kế hoạch gốc
+            const hOrig = Math.max(0, (origDose / maxTick) * plotH);
+            ctx.fillStyle = '#071e3d';
+            ctx.beginPath();
+            ctx.roundRect(c1 - barW / 2, baseY - hOrig, barW, hOrig, [6, 6, 0, 0]);
+            ctx.fill();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 10.5px "Be Vietnam Pro", sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(label1, 137, baseY + 18);
-            ctx.fillText(label2, 287, baseY + 18);
+            ctx.fillText(`${origDose.toFixed(2)} Gy`, c1, baseY - hOrig - 6);
+
+            // Bar 2: Stacked Đã chiếu + Cần bù
+            const hDone = Math.max(0, (doneDose / maxTick) * plotH);
+            const hComp = Math.max(0, (compDose / maxTick) * plotH);
+
+            ctx.fillStyle = '#ef4444';
+            if (hComp <= 0.5) {
+                ctx.beginPath();
+                ctx.roundRect(c2 - barW / 2, baseY - hDone, barW, hDone, [6, 6, 0, 0]);
+                ctx.fill();
+            } else {
+                ctx.fillRect(c2 - barW / 2, baseY - hDone, barW, hDone);
+            }
+
+            if (hComp > 0.5) {
+                ctx.fillStyle = '#0284c7';
+                ctx.beginPath();
+                ctx.roundRect(c2 - barW / 2, baseY - hDone - hComp, barW, hComp, [6, 6, 0, 0]);
+                ctx.fill();
+            }
+
+            // Total label above bar 2
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 10.5px "Be Vietnam Pro", sans-serif';
+            ctx.fillText(`${totalRight.toFixed(2)} Gy`, c2, baseY - hDone - hComp - 6);
+
+            // Inside labels
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 10px "Be Vietnam Pro", sans-serif';
+            if (hDone >= 18) {
+                ctx.fillText(`${doneDose.toFixed(2)} Gy`, c2, baseY - hDone / 2 + 3.5);
+            }
+            if (hComp >= 18) {
+                ctx.fillText(`${compDose.toFixed(2)} Gy`, c2, baseY - hDone - hComp / 2 + 3.5);
+            }
+
+            // X labels
+            ctx.fillStyle = '#475569';
+            ctx.font = '10.5px "Be Vietnam Pro", sans-serif';
+            ctx.fillText(label1, c1, baseY + 17);
+            ctx.fillText(label2, c2, baseY + 17);
         }
 
         window.addEventListener('DOMContentLoaded', () => {
