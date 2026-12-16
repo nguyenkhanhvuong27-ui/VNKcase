@@ -36,8 +36,8 @@ function calcBasic() {
     document.getElementById('res-basic-total').textContent = `${totalD.toFixed(2)} Gy`;
     document.getElementById('res-basic-eqd2').textContent = `${eqd2.toFixed(2)} Gy`;
 
-    document.getElementById('res-basic-step').textContent =
-        `BED = ${n} × ${d} × (1 + ${d} / ${ab}) = ${bed.toFixed(2)} Gy`;
+    document.getElementById('res-basic-step').innerHTML =
+        `BED = ${n} × ${d} × (1 + <span class="math-frac"><span>${d}</span><span>α/β = ${ab}</span></span>) = ${bed.toFixed(2)} Gy`;
     document.getElementById('res-basic-note').textContent =
         `Hệ số hiệu quả tương đối RE = 1 + d/(α/β) = ${re.toFixed(3)}. Tương đương ${eqd2.toFixed(2)} Gy nếu chiếu ở phân liều chuẩn 2 Gy/buổi.`;
 }

@@ -10,6 +10,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- KaTeX for standard mathematical typography -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
     
     <script>
         tailwind.config = {
@@ -124,10 +127,132 @@
         }
 
         /* QA Formula Card & Mathematical Typography */
+        .intro-equation {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            gap: 0.38rem;
+            min-height: 3.75rem;
+            margin: 0.5rem 0 0.75rem;
+            color: #0f172a;
+            font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+            font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+            font-weight: 400;
+            font-style: normal;
+            line-height: 1.4;
+            font-variant-numeric: lining-nums;
+        }
+        .intro-equation .katex {
+            font-size: 1.12em;
+            font-weight: 400 !important;
+            color: #0f172a;
+        }
+        .intro-equation-name {
+            white-space: nowrap;
+            letter-spacing: -0.01em;
+        }
+        .intro-op {
+            color: #475569;
+            font-weight: 400;
+        }
+        .intro-exp { white-space: nowrap; }
+        .intro-exp sup {
+            font-size: 0.7em;
+            font-weight: 400;
+            line-height: 0;
+            vertical-align: 0.42em;
+            margin-left: 0.05em;
+        }
+        .intro-frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            text-align: center;
+            font-size: 0.88em;
+            line-height: 1.15;
+            padding: 0 0.14em;
+            white-space: nowrap;
+        }
+        .intro-frac > span:first-child {
+            width: 100%;
+            border-bottom: 1.5px solid #334155;
+            padding: 0 0.28em 0.14em;
+        }
+        .intro-frac > span:last-child {
+            width: 100%;
+            padding: 0.14em 0.28em 0;
+        }
+        .intro-paren-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.22rem;
+            white-space: nowrap;
+        }
+        .intro-paren-tall {
+            display: inline-block;
+            font-size: 1.75em;
+            font-weight: 400;
+            line-height: 0.9;
+            color: #334155;
+            transform: translateY(-0.04em) scaleX(0.85);
+            user-select: none;
+        }
+        .math-inline-katex {
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 0.14em;
+            font-weight: 400 !important;
+            font-style: normal;
+            line-height: 1;
+        }
+        .math-inline-katex .katex {
+            font-size: 0.96em;
+            font-weight: 400 !important;
+        }
+        .math-inline-katex-sm .katex {
+            font-size: 0.88em;
+        }
+        .math-notation,
+        .formula-box {
+            font-weight: 400;
+        }
+        .font-mono {
+            font-family: 'Be Vietnam Pro', sans-serif !important;
+        }
+        .math-frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            line-height: 1.05;
+            text-align: center;
+            padding: 0 0.12em;
+            white-space: nowrap;
+            font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+            font-weight: 400 !important;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+        .math-frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 0.18em 0.08em; }
+        .math-frac > span:last-child { padding: 0.08em 0.18em 0; }
+        .math-ratio {
+            display: inline-block;
+            vertical-align: baseline;
+            margin: 0 0.08em;
+            font: inherit;
+            font-weight: 400;
+            font-style: normal;
+            white-space: nowrap;
+        }
         .qa-card {
             background: linear-gradient(155deg, #071e3d 0%, #09254c 52%, #0b2d5b 100%);
             border-radius: 1rem;
-            padding: 1rem;
+            padding: 0.9rem;
             color: #ffffff;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
@@ -154,7 +279,7 @@
             background: rgba(255, 255, 255, 0.055);
             border: 1px solid rgba(255, 255, 255, 0.11);
             border-radius: 0.75rem;
-            padding: 0.65rem 0.75rem;
+            padding: 0.55rem 0.65rem;
         }
         .qa-tag {
             display: inline-block;
@@ -174,40 +299,57 @@
             flex-wrap: wrap;
             align-items: center;
             gap: 0.28rem;
-            font-family: Georgia, "Times New Roman", serif;
+            font-family: 'Be Vietnam Pro', sans-serif;
             font-size: 13px;
+            font-weight: 400;
+            font-style: normal;
             line-height: 1.35;
             color: #f8fafc;
         }
+        [id$="-qa-steps"] .qa-eq {
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            font-size: 11.75px;
+            gap: 0.2rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        [id$="-qa-steps"] .qa-eq::-webkit-scrollbar {
+            display: none;
+        }
+        [id$="-qa-steps"] .qa-eq > * {
+            flex-shrink: 0;
+        }
         .qa-var {
             font-style: italic;
+            font-weight: 400;
         }
         .qa-frac {
             display: inline-flex;
             flex-direction: column;
             align-items: center;
             vertical-align: middle;
-            margin: 0 0.12rem;
-            font-size: 11.5px;
+            margin: 0 0.08rem;
+            font-size: 0.9em;
             line-height: 1.15;
         }
         .qa-num {
-            padding: 0 0.25rem 0.14rem;
+            padding: 0 0.2rem 0.12rem;
             border-bottom: 1px solid rgba(226, 232, 240, 0.75);
             text-align: center;
             white-space: nowrap;
         }
         .qa-den {
-            padding: 0.14rem 0.25rem 0;
+            padding: 0.12rem 0.2rem 0;
             text-align: center;
             white-space: nowrap;
         }
         .qa-paren {
-            font-size: 1.85em;
+            font-size: 1.68em;
             font-weight: 300;
             line-height: 0.85;
             color: rgba(226, 232, 240, 0.9);
-            font-family: "Times New Roman", serif;
+            font-family: 'Be Vietnam Pro', sans-serif;
         }
         .qa-sqrt {
             display: inline-flex;
@@ -229,11 +371,11 @@
         .qa-pill {
             display: inline-flex;
             align-items: center;
-            padding: 0.14rem 0.5rem;
+            padding: 0.12rem 0.42rem;
             border-radius: 0.4rem;
             font-family: "Be Vietnam Pro", Inter, sans-serif;
-            font-size: 11.5px;
-            font-weight: 700;
+            font-size: 0.92em;
+            font-weight: 600;
             letter-spacing: 0.01em;
             white-space: nowrap;
         }
@@ -252,9 +394,115 @@
             border: 1px solid rgba(251, 191, 36, 0.45);
             color: #fef3c7;
         }
+        .math-inline {
+            display: inline;
+            vertical-align: baseline;
+            margin: 0;
+            font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+            font-weight: 400 !important;
+            font-style: normal;
+        }
+        .math-inline .katex {
+            font-size: 1.04em;
+            font-weight: 400 !important;
+            color: #0f172a;
+        }
+        .math-inline .katex .mfrac {
+            font-size: 1.16em;
+        }
+        .math-inline .katex .text {
+            font-family: 'Be Vietnam Pro', sans-serif !important;
+        }
+        .vi-sub {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 0.72em;
+            font-weight: 400;
+            font-style: normal;
+            vertical-align: -0.22em;
+            margin-left: 0.04em;
+            color: #334155;
+        }
+        .math-token {
+            white-space: nowrap;
+        }
+        /* Smooth guide & return transitions */
+        .page-transition-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2.5px;
+            background: linear-gradient(90deg, #38bdf8, #0062cc, #004ea8);
+            transform-origin: left center;
+            transform: scaleX(0);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 70;
+        }
+        @keyframes transitionSweep {
+            0% { transform: scaleX(0); opacity: 1; }
+            65% { transform: scaleX(1); opacity: 1; }
+            100% { transform: scaleX(1); opacity: 0; }
+        }
+        .page-transition-bar.is-sweeping {
+            animation: transitionSweep 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes guideEnter {
+            from { opacity: 0; transform: translateY(18px) scale(0.988); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .guide-enter {
+            animation: guideEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes tabReturnEnter {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-return-enter {
+            animation: tabReturnEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes sectionSpotlight {
+            0% {
+                background-color: rgba(0, 98, 204, 0.12);
+                box-shadow: inset 3px 0 0 #0062cc;
+            }
+            70% {
+                background-color: rgba(0, 98, 204, 0.05);
+                box-shadow: inset 3px 0 0 rgba(0, 98, 204, 0.5);
+            }
+            100% {
+                background-color: transparent;
+                box-shadow: inset 3px 0 0 transparent;
+            }
+        }
+        .section-spotlight {
+            border-radius: 0.75rem;
+            animation: sectionSpotlight 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .guide-trigger-btn {
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .guide-trigger-btn:hover {
+            transform: translateY(-1px);
+        }
+        .guide-trigger-btn:active {
+            transform: scale(0.97);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .guide-enter, .tab-return-enter, .page-transition-bar.is-sweeping, .section-spotlight {
+                animation: none !important;
+            }
+            .guide-trigger-btn:hover, .guide-trigger-btn:active {
+                transform: none !important;
+            }
+        }
+        .guide-section {
+            scroll-margin-top: 6.5rem;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
+    <div id="guide-transition-bar" class="page-transition-bar no-print"></div>
     <!-- ================= HEADER / TOP NAVIGATION BAR ================= -->
     <header class="sticky top-0 z-50 shadow-sm">
         <!-- Bar 1 (Trên cùng): Logo Trường & Khoa bên trái + Logo BEDLab bên phải -->
@@ -279,6 +527,11 @@
                         <div class="font-medium text-blue-100">Bộ môn Vật lý Hạt nhân - KTHN - VLYK, Khoa Vật lý - Vật lý Kỹ thuật</div>
                     </div>
                 </div>
+
+                <button id="nav-header-guide" onclick="openGuideFromCurrent()" class="guide-trigger-btn no-print px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold bg-white/15 hover:bg-white text-white hover:text-[#0d4fa6] border border-white/35 inline-flex items-center gap-1.5 shadow-sm cursor-pointer shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+                    <span>Hướng dẫn sử dụng</span>
+                </button>
 
             </div>
         </div>
@@ -463,69 +716,81 @@
         <!-- ==================== TAB 1: GIỚI THIỆU ==================== -->
         <section id="tab-intro" class="tab-panel hidden max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-                <div class="bg-gradient-to-r from-[#071e3d] to-[#0056b3] px-6 sm:px-10 py-8 text-white">
-                    <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wider uppercase mb-3">Cơ sở Lý thuyết &amp; Hướng dẫn</span>
-                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Mô hình Tuyến tính – Bậc hai (Linear-Quadratic Model)</h1>
-                    <p class="text-blue-100 mt-2 max-w-3xl text-sm sm:text-base leading-relaxed">
-                        Nền tảng định lượng cốt lõi trong Vật lý Y khoa và Xạ trị học hiện đại để đánh giá đáp ứng sinh học của mô bướu và mô lành đối với các phác đồ phân liều khác nhau.
-                    </p>
+                <div class="bg-gradient-to-r from-[#071e3d] to-[#0056b3] px-6 sm:px-10 py-8 text-white flex flex-wrap items-start justify-between gap-4">
+                    <div class="max-w-3xl">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wider uppercase mb-3">Cơ sở Lý thuyết &amp; Hướng dẫn</span>
+                        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Mô hình Tuyến tính – Bậc hai (Linear-Quadratic Model)</h1>
+                        <p class="text-blue-100 mt-2 text-sm sm:text-base leading-relaxed">
+                            Nền tảng định lượng cốt lõi trong Vật lý Y khoa và Xạ trị học hiện đại để đánh giá đáp ứng sinh học của mô bướu và mô lành đối với các phác đồ phân liều khác nhau.
+                        </p>
+                    </div>
+                    <button onclick="openGuide('intro', 'Giới thiệu', 'sec-map')" class="guide-trigger-btn no-print px-4 py-2 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#071e3d] border border-white/30 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 shrink-0 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+                        <span>Hướng dẫn sử dụng</span>
+                    </button>
                 </div>
 
                 <div class="p-6 sm:p-10 space-y-8">
                     <!-- 3 thẻ tóm tắt công thức -->
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div class="p-5 rounded-xl bg-blue-50/70 border border-blue-100">
+                        <div class="p-5 rounded-xl bg-blue-50/70 border border-blue-100 flex flex-col">
                             <div class="text-xs font-bold uppercase text-blue-700 mb-1">1. Tỷ lệ sống sót tế bào (SF)</div>
-                            <div class="text-lg font-bold text-slate-900 my-2 font-mono">SF = exp(-αD - βdD)</div>
+                            <div class="intro-equation" data-katex="\mathrm{SF} = e^{-(\alpha D + \beta d D)}" aria-label="SF equals e to the power of negative alpha D plus beta d D">
+                                <span class="intro-equation-name">SF</span><span class="intro-op">=</span><span class="intro-exp">e<sup>−(αD + βdD)</sup></span>
+                            </div>
                             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                                 Trong đó <strong>α</strong> đặc trưng cho tổn thương đứt gãy chuỗi kép DNA không hồi phục (tuyến tính theo liều) và <strong>β</strong> đặc trưng cho tổn thương tích lũy có thể hồi phục (bậc hai theo liều).
                             </p>
                         </div>
 
-                        <div class="p-5 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                        <div class="p-5 rounded-xl bg-indigo-50/70 border border-indigo-100 flex flex-col">
                             <div class="text-xs font-bold uppercase text-indigo-700 mb-1">2. Liều Hiệu dụng Sinh học (BED)</div>
-                            <div class="text-lg font-bold text-slate-900 my-2 font-mono">BED = n·d·[1 + d / (α/β)]</div>
+                            <div class="intro-equation" data-katex="\mathrm{BED} = n \cdot d \left(1 + \dfrac{d}{\alpha/\beta}\right)" aria-label="BED equals n times d times one plus d over alpha over beta">
+                                <span class="intro-equation-name">BED</span><span class="intro-op">=</span><span>n · d</span><span class="intro-paren-group"><span class="intro-paren-tall">(</span><span>1 +</span><span class="intro-frac"><span>d</span><span>α/β</span></span><span class="intro-paren-tall">)</span></span>
+                            </div>
                             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                                Biểu thị tổng liều vật lý cần thiết nếu chiếu xạ với suất liều cực thấp hoặc phân liều vô cùng nhỏ (d → 0) để đạt cùng một hiệu ứng sinh học. Đơn vị: <strong>Gy<sub>α/β</sub></strong>.
+                                Biểu thị tổng liều vật lý cần thiết nếu chiếu xạ với suất liều cực thấp hoặc phân liều vô cùng nhỏ <span class="whitespace-nowrap">(d → 0)</span> để đạt cùng một hiệu ứng sinh học. Đơn vị: <strong class="whitespace-nowrap">Gy<sub>α/β</sub></strong>.
                             </p>
                         </div>
 
-                        <div class="p-5 rounded-xl bg-sky-50/70 border border-sky-100">
+                        <div class="p-5 rounded-xl bg-sky-50/70 border border-sky-100 flex flex-col">
                             <div class="text-xs font-bold uppercase text-sky-700 mb-1">3. Liều Tương đương 2 Gy (EQD2)</div>
-                            <div class="text-lg font-bold text-slate-900 my-2 font-mono">EQD2 = BED / [1 + 2 / (α/β)]</div>
+                            <div class="intro-equation" data-katex="\mathrm{EQD2} = \dfrac{\mathrm{BED}}{1 + 2/(\alpha/\beta)}" aria-label="EQD2 equals BED over one plus two over alpha over beta">
+                                <span class="intro-equation-name">EQD2</span><span class="intro-op">=</span><span class="intro-frac"><span>BED</span><span>1 + 2/(α/β)</span></span>
+                            </div>
                             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                                Quy đổi bất kỳ phác đồ xạ trị nào về tổng liều tương đương của phác đồ chuẩn <strong>2 Gy/phân liều</strong>, giúp bác sĩ dễ dàng so sánh giới hạn chịu đựng của cơ quan nguy cấp (OAR).
+                                Quy đổi bất kỳ phác đồ xạ trị nào về tổng liều tương đương của phác đồ chuẩn <strong class="whitespace-nowrap">2 Gy/phân liều</strong>, giúp bác sĩ dễ dàng so sánh giới hạn chịu đựng của cơ quan nguy cấp (OAR).
                             </p>
                         </div>
                     </div>
 
                     <!-- Bảng ý nghĩa thông số Alpha / Beta -->
                     <div>
-                        <h2 class="text-lg font-bold text-slate-900 mb-3">Ý nghĩa sinh học của tỷ số α/β</h2>
+                        <h2 class="text-lg font-bold text-slate-900 mb-3">Ý nghĩa sinh học của tỷ số <span class="math-inline-katex" data-katex="\dfrac{\alpha}{\beta}" role="img" aria-label="alpha trên beta"><span class="math-frac"><span>α</span><span>β</span></span></span></h2>
                         <div class="overflow-x-auto border border-slate-200 rounded-xl">
                             <table class="w-full text-left border-collapse text-sm">
                                 <thead>
                                     <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
                                         <th class="py-3 px-4 font-semibold">Nhóm mô / Khối u</th>
-                                        <th class="py-3 px-4 font-semibold">Giá trị α/β điển hình</th>
+                                        <th class="py-3 px-4 font-semibold whitespace-nowrap">Giá trị <span class="math-inline-katex math-inline-katex-sm" data-katex="\dfrac{\alpha}{\beta}" role="img" aria-label="alpha trên beta"><span class="math-frac"><span>α</span><span>β</span></span></span> điển hình</th>
                                         <th class="py-3 px-4 font-semibold">Đặc điểm đáp ứng phân liều</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-slate-200">
                                     <tr>
                                         <td class="py-3 px-4 font-medium text-slate-900">Mô đáp ứng sớm &amp; Đa số khối u (Tủy xương, niêm mạc, u biểu mô)</td>
-                                        <td class="py-3 px-4 font-mono font-semibold text-blue-700">~ 10 Gy</td>
+                                        <td class="py-3 px-4 font-mono font-semibold text-blue-700 whitespace-nowrap">~ 10 Gy</td>
                                         <td class="py-3 px-4 text-slate-600">Ít nhạy cảm với thay đổi kích thước liều mỗi phân liều (d), nhưng chịu ảnh hưởng lớn bởi tổng thời gian điều trị (tái sinh nhanh).</td>
                                     </tr>
                                     <tr>
                                         <td class="py-3 px-4 font-medium text-slate-900">Mô lành đáp ứng muộn (Tủy sống, phổi, thận, não, mô liên kết)</td>
-                                        <td class="py-3 px-4 font-mono font-semibold text-amber-700">2 – 3 Gy</td>
+                                        <td class="py-3 px-4 font-mono font-semibold text-amber-700 whitespace-nowrap">2 – 3 Gy</td>
                                         <td class="py-3 px-4 text-slate-600">Rất nhạy cảm với liều mỗi phân liều (d). Tăng liều mỗi buổi (hypofractionation) làm tăng mạnh độc tính muộn.</td>
                                     </tr>
                                     <tr>
                                         <td class="py-3 px-4 font-medium text-slate-900">Khối u tăng sinh chậm (Ung thư tuyến tiền liệt, ung thư vú)</td>
-                                        <td class="py-3 px-4 font-mono font-semibold text-emerald-700">1.5 – 4 Gy</td>
-                                        <td class="py-3 px-4 text-slate-600">Có tỷ số α/β thấp hơn hoặc tương đương mô lành lân cận, tạo cơ sở khoa học cho xạ trị giảm phân liều (SBRT / Hypofractionation).</td>
+                                        <td class="py-3 px-4 font-mono font-semibold text-emerald-700 whitespace-nowrap">1.5 – 4 Gy</td>
+                                        <td class="py-3 px-4 text-slate-600">Có tỷ số <span class="math-inline-katex math-inline-katex-sm" data-katex="\alpha/\beta" aria-label="alpha trên beta">α/β</span> thấp hơn hoặc tương đương mô lành lân cận, tạo cơ sở khoa học cho xạ trị giảm phân liều (SBRT / Hypofractionation).</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -539,7 +804,7 @@
                             <p class="text-sm text-slate-600 mt-0.5">Chọn một trong 4 mô-đun tính toán chuyên sâu trên thanh điều hướng để bắt đầu mô phỏng ca lâm sàng.</p>
                         </div>
                         <button onclick="switchTab('mod1')" class="px-5 py-2.5 rounded-full bg-[#0062cc] hover:bg-[#004ea8] text-white text-sm font-semibold transition-colors shrink-0">
-                            Mở công cụ 1. bed cơ bản →
+                            Mở công cụ
                         </button>
                     </div>
                 </div>
@@ -554,9 +819,15 @@
                     <div class="text-xs font-bold uppercase tracking-wider text-[#0062cc]">MODULE 01</div>
                     <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Tính BED &amp; EQD2 (Không tính tái sinh)</h1>
                 </div>
-                <button onclick="window.print()" class="no-print px-4 py-2 rounded-full border border-slate-200 bg-slate-50 hover:bg-brandLight hover:text-[#0056b3] hover:border-blue-200 text-sm font-semibold text-slate-700 transition-all">
-                    In / Xuất PDF
-                </button>
+                <div class="no-print flex flex-wrap items-center gap-2.5">
+                    <button onclick="openGuide('mod1', '1. BED & EQD2', 'sec-mod1')" class="guide-trigger-btn px-4 py-2 rounded-full border border-blue-200 bg-brandLight hover:bg-[#0062cc] text-[#0056b3] hover:text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
+                        <span>Hướng dẫn sử dụng</span>
+                    </button>
+                    <button onclick="window.print()" class="px-4 py-2 rounded-full border border-slate-200 bg-slate-50 hover:bg-brandLight hover:text-[#0056b3] hover:border-blue-200 text-sm font-semibold text-slate-700 transition-all">
+                        In / Xuất PDF
+                    </button>
+                </div>
             </div>
 
             <!-- 3-Column Grid -->
@@ -729,9 +1000,15 @@
                     <div class="text-xs font-bold uppercase tracking-wider text-[#0062cc]">MODULE 02</div>
                     <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Tính BED có tính đến Tái sinh (Repopulation)</h1>
                 </div>
-                <button onclick="window.print()" class="no-print px-4 py-2 rounded-full border border-slate-200 bg-slate-50 hover:bg-brandLight hover:text-[#0056b3] hover:border-blue-200 text-sm font-semibold text-slate-700 transition-all">
-                    In / Xuất PDF
-                </button>
+                <div class="no-print flex flex-wrap items-center gap-2.5">
+                    <button onclick="openGuide('mod2', '2. BED Tái sinh', 'sec-mod2')" class="guide-trigger-btn px-4 py-2 rounded-full border border-blue-200 bg-brandLight hover:bg-[#0062cc] text-[#0056b3] hover:text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
+                        <span>Hướng dẫn sử dụng</span>
+                    </button>
+                    <button onclick="window.print()" class="px-4 py-2 rounded-full border border-slate-200 bg-slate-50 hover:bg-brandLight hover:text-[#0056b3] hover:border-blue-200 text-sm font-semibold text-slate-700 transition-all">
+                        In / Xuất PDF
+                    </button>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -903,9 +1180,15 @@
                     <div class="text-xs font-bold uppercase tracking-wider text-[#0062cc]">MODULE 03</div>
                     <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Chuyển đổi Phác đồ Điều trị (Đồng hiệu quả sinh học)</h1>
                 </div>
-                <button onclick="window.print()" class="no-print px-4 py-2 rounded-full border border-slate-200 bg-slate-50 hover:bg-brandLight hover:text-[#0056b3] hover:border-blue-200 text-sm font-semibold text-slate-700 transition-all">
-                    In / Xuất PDF
-                </button>
+                <div class="no-print flex flex-wrap items-center gap-2.5">
+                    <button onclick="openGuide('mod3', '3. Chuyển đổi Phác đồ', 'sec-mod3')" class="guide-trigger-btn px-4 py-2 rounded-full border border-blue-200 bg-brandLight hover:bg-[#0062cc] text-[#0056b3] hover:text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
+                        <span>Hướng dẫn sử dụng</span>
+                    </button>
+                    <button onclick="window.print()" class="px-4 py-2 rounded-full border border-slate-200 bg-slate-50 hover:bg-brandLight hover:text-[#0056b3] hover:border-blue-200 text-sm font-semibold text-slate-700 transition-all">
+                        In / Xuất PDF
+                    </button>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -1053,9 +1336,15 @@
                     <div class="text-xs font-bold uppercase tracking-wider text-[#0062cc]">MODULE 04</div>
                     <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Sửa sai Phân liều &amp; Bù Gián đoạn Điều trị</h1>
                 </div>
-                <button onclick="window.print()" class="no-print px-4 py-2 rounded-full border border-slate-200 bg-slate-50 hover:bg-brandLight hover:text-[#0056b3] hover:border-blue-200 text-sm font-semibold text-slate-700 transition-all">
-                    In / Xuất PDF
-                </button>
+                <div class="no-print flex flex-wrap items-center gap-2.5">
+                    <button onclick="openGuide('mod4', '4. Sửa sai & Bù liều', 'sec-mod4')" class="guide-trigger-btn px-4 py-2 rounded-full border border-blue-200 bg-brandLight hover:bg-[#0062cc] text-[#0056b3] hover:text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
+                        <span>Hướng dẫn sử dụng</span>
+                    </button>
+                    <button onclick="window.print()" class="px-4 py-2 rounded-full border border-slate-200 bg-slate-50 hover:bg-brandLight hover:text-[#0056b3] hover:border-blue-200 text-sm font-semibold text-slate-700 transition-all">
+                        In / Xuất PDF
+                    </button>
+                </div>
             </div>
 
             <!-- Sub-tabs Tình huống A / B -->
@@ -1217,34 +1506,393 @@
             </div>
         </section>
 
+        <!-- ==================== TAB 5: HƯỚNG DẪN SỬ DỤNG ==================== -->
+        <section id="tab-guide" class="tab-panel hidden max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+<div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <!-- Header Banner của trang Hướng dẫn -->
+            <div class="bg-gradient-to-r from-[#071e3d] via-[#0b2d5b] to-[#0056b3] px-6 sm:px-10 py-7 text-white">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div class="max-w-2xl">
+                        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Hướng dẫn sử dụng BEDLab</h1>
+                        <p class="text-blue-100 mt-2 text-sm sm:text-[15px] leading-relaxed">
+                            Hướng dẫn từng bước nhập thông số lâm sàng, đọc hộp Kiểm tra chéo công thức (QA), phân tích biểu đồ và xuất báo cáo PDF cho 4 mô-đun tính toán.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <!-- Nút Quay lại xuất hiện khi đi từ 1 trong 6 trang sang -->
+                        <button id="guide-return-btn" onclick="returnFromGuide()" class="hidden px-4 py-2 rounded-full bg-white text-[#071e3d] hover:bg-blue-50 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
+                            </svg>
+                            <span id="guide-return-label">Quay lại Trang chủ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thanh lọc nhanh theo mô-đun -->
+                <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center gap-2">
+                    <span class="text-xs text-blue-200 mr-1">Lọc nhanh:</span>
+                    <button onclick="filterGuide('all')" data-filter="all" class="guide-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#071e3d] cursor-pointer">Toàn bộ</button>
+                    <button onclick="filterGuide('overview')" data-filter="overview" class="guide-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-blue-100 hover:bg-white/20 cursor-pointer">Tổng quan</button>
+                    <button onclick="filterGuide('mod1')" data-filter="mod1" class="guide-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-blue-100 hover:bg-white/20 cursor-pointer">1. BED &amp; EQD2</button>
+                    <button onclick="filterGuide('mod2')" data-filter="mod2" class="guide-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-blue-100 hover:bg-white/20 cursor-pointer">2. BED Tái sinh</button>
+                    <button onclick="filterGuide('mod3')" data-filter="mod3" class="guide-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-blue-100 hover:bg-white/20 cursor-pointer">3. Chuyển đổi</button>
+                    <button onclick="filterGuide('mod4')" data-filter="mod4" class="guide-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-blue-100 hover:bg-white/20 cursor-pointer">4. Sửa sai &amp; Bù liều</button>
+                    <button onclick="filterGuide('qa')" data-filter="qa" class="guide-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-blue-100 hover:bg-white/20 cursor-pointer">QA &amp; Xuất PDF</button>
+                </div>
+            </div>
+
+            <!-- Nội dung tài liệu -->
+            <div class="p-6 sm:p-10 space-y-10">
+
+                    <!-- Mục 1: Bắt đầu nhanh -->
+                    <section id="sec-quickstart" data-group="overview" class="guide-section">
+                        <h2 class="text-xl font-bold text-slate-900 mb-2">Bắt đầu nhanh trong 3 bước</h2>
+                        <p class="text-sm text-slate-600 leading-relaxed max-w-3xl mb-5">
+                            Mỗi mô-đun trên BEDLab đều dùng chung một bố cục 3 cột từ trái sang phải: <strong>Nhập liệu</strong> → <strong>Kết quả &amp; Kiểm tra chéo (QA)</strong> → <strong>Biểu đồ &amp; Phân tích sinh học</strong>.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+                                <div class="text-xs font-bold text-[#0062cc] mb-1">Bước 1 · Chọn mô-đun</div>
+                                <div class="text-sm font-semibold text-slate-900 mb-1.5">Xác định bài toán xạ trị</div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Từ <strong>Trang chủ</strong> bấm <strong>Bắt đầu</strong> để vào Module 1, hoặc chọn trực tiếp mô-đun 1–4 trên thanh điều hướng phía trên.
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+                                <div class="text-xs font-bold text-[#0062cc] mb-1">Bước 2 · Nhập hoặc chọn mẫu</div>
+                                <div class="text-sm font-semibold text-slate-900 mb-1.5">Điền thông số phác đồ</div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Gõ số phân liều, liều/buổi, tỷ số <span class="math-inline" data-katex="\frac{\alpha}{\beta}">α/β</span> hoặc bấm các nút <strong>Ca lâm sàng mẫu</strong> và nút gợi ý <span class="math-token"><span class="math-inline" data-katex="\frac{\alpha}{\beta}">α/β</span>.</span> Kết quả tự cập nhật tức thì.
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+                                <div class="text-xs font-bold text-[#0062cc] mb-1">Bước 3 · Đối chiếu &amp; Xuất</div>
+                                <div class="text-sm font-semibold text-slate-900 mb-1.5">Kiểm tra QA và In PDF</div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Xem số liệu KPI, kiểm tra từng bước thế số ở hộp QA xanh navy, quan sát biểu đồ bên phải và bấm <strong>In / Xuất PDF</strong> khi hoàn tất.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Mục 2: Bản đồ chọn mô-đun -->
+                    <section id="sec-map" data-group="overview" class="guide-section pt-8 border-t border-slate-200">
+                        <h2 class="text-xl font-bold text-slate-900 mb-2">Chọn đúng mô-đun cho từng tình huống</h2>
+                        <p class="text-sm text-slate-600 leading-relaxed max-w-3xl mb-4">
+                            Bảng đối chiếu nhanh giúp bạn xác định nên dùng mô-đun nào theo mục đích tính toán.
+                        </p>
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                                        <th class="py-2.5 px-3.5 font-semibold whitespace-nowrap">Mô-đun</th>
+                                        <th class="py-2.5 px-3.5 font-semibold">Khi nào sử dụng</th>
+                                        <th class="py-2.5 px-3.5 font-semibold">Thông số đầu vào chính</th>
+                                        <th class="py-2.5 px-3.5 font-semibold">Kết quả đầu ra chính</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 text-slate-600">
+                                    <tr>
+                                        <td class="py-2.5 px-3.5 font-semibold text-slate-900 whitespace-nowrap">1. BED &amp; EQD2</td>
+                                        <td class="py-2.5 px-3.5">Đánh giá một phác đồ xạ trị chuẩn (bỏ qua thời gian).</td>
+                                        <td class="py-2.5 px-3.5"><span class="math-inline" data-katex="n, d">n, d</span>, <span class="math-token"><span class="math-inline" data-katex="\left(\frac{\alpha}{\beta}\right)">(α/β)</span><sub class="vi-sub">lành</sub>,</span> <span class="math-token"><span class="math-inline" data-katex="\left(\frac{\alpha}{\beta}\right)">(α/β)</span><sub class="vi-sub">bướu</sub></span></td>
+                                        <td class="py-2.5 px-3.5">BED, EQD2 hai mô, hệ số RE, đường cong sống sót LQ.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-3.5 font-semibold text-slate-900 whitespace-nowrap">2. BED Tái sinh</td>
+                                        <td class="py-2.5 px-3.5">Phác đồ kéo dài vượt mốc trễ tái sinh <span class="math-token"><span class="math-inline" data-katex="T_k">T<sub>k</sub></span>.</span></td>
+                                        <td class="py-2.5 px-3.5"><span class="math-inline" data-katex="n, d, T, T_k, K">n, d, T, T<sub>k</sub>, K</span> (+ OAR tuỳ chọn)</td>
+                                        <td class="py-2.5 px-3.5">BED trước/sau tái sinh, hao hụt <span class="math-token"><span class="math-inline" data-katex="\Delta\mathrm{BED}">ΔBED</span>,</span> số buổi 2 Gy mất.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-3.5 font-semibold text-slate-900 whitespace-nowrap">3. Chuyển đổi Phác đồ</td>
+                                        <td class="py-2.5 px-3.5">Đổi sang số buổi <span class="math-inline" data-katex="n_2">n<sub>2</sub></span> hoặc liều/buổi <span class="math-inline" data-katex="d_2">d<sub>2</sub></span> mới tương đương BED u.</td>
+                                        <td class="py-2.5 px-3.5"><span class="math-inline" data-katex="n_1, d_1, \frac{\alpha}{\beta}">n<sub>1</sub>, d<sub>1</sub>, α/β</span> và <span class="math-inline" data-katex="n_2">n<sub>2</sub></span> hoặc <span class="math-inline" data-katex="d_2">d<sub>2</sub></span></td>
+                                        <td class="py-2.5 px-3.5"><span class="math-inline" data-katex="d_2">d<sub>2</sub></span> (hoặc <span class="math-token"><span class="math-inline" data-katex="n_2">n<sub>2</sub></span>),</span> tổng liều <span class="math-token"><span class="math-inline" data-katex="D_2">D<sub>2</sub></span>,</span> đối chiếu EQD2 mô lành.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-3.5 font-semibold text-slate-900 whitespace-nowrap">4. Sửa sai &amp; Bù liều</td>
+                                        <td class="py-2.5 px-3.5">Xử lý sự cố chiếu sai liều (Joiner) hoặc gián đoạn giữa chừng.</td>
+                                        <td class="py-2.5 px-3.5">A: <span class="math-inline" data-katex="P, p, E, e">P, p, E, e</span> · B: <span class="math-inline" data-katex="n, d">n, d</span>, <span class="math-token"><span class="math-inline" data-katex="\Delta T">ΔT</span><sub class="vi-sub">nghỉ</sub>,</span> <span class="math-inline" data-katex="K">K</span></td>
+                                        <td class="py-2.5 px-3.5">Liều bù <span class="math-token"><span class="math-inline" data-katex="D">D</span><sub class="vi-sub">bù</sub>,</span> <span class="math-token"><span class="math-inline" data-katex="d">d</span><sub class="vi-sub">bù</sub>,</span> <span class="math-token"><span class="math-inline" data-katex="n">n</span><sub class="vi-sub">bù</sub></span> hoặc <span class="math-token"><span class="math-inline" data-katex="d">d</span><sub class="vi-sub">mới</sub>.</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Mục 3: Module 1 -->
+                    <section id="sec-mod1" data-group="mod1" class="guide-section pt-8 border-t border-slate-200 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-xl font-bold text-slate-900">1. Mô-đun BED &amp; EQD2 (Không tính tái sinh)</h2>
+                            <span class="px-2.5 py-1 rounded-full bg-blue-50 text-[#0056b3] text-xs font-semibold">Tab 1. BED &amp; EQD2</span>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed max-w-3xl">
+                            Dùng để tính nhanh tổng liều vật lý <span class="math-token"><span class="math-inline" data-katex="D = n \cdot d">D = n·d</span>,</span> liều hiệu dụng sinh học (BED) và liều tương đương 2 Gy (EQD2) song song cho cả <strong>Mô lành</strong> và <strong>Mô bướu</strong>.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm text-slate-600">
+                            <div class="space-y-2.5">
+                                <h3 class="font-semibold text-slate-900">Thao tác nhập liệu &amp; Preset</h3>
+                                <ul class="list-disc pl-5 space-y-1.5 leading-relaxed text-[13.5px]">
+                                    <li>Nhập <strong>Số phân liều (n)</strong> và <strong>Liều/buổi d (Gy)</strong> ở cột trái.</li>
+                                    <li>Nhập tỷ số <span class="math-inline" data-katex="\frac{\alpha}{\beta}">α/β</span> của mô lành và mô bướu, hoặc bấm nhanh các nút gợi ý (<code class="px-1 py-0.5 rounded bg-slate-100 text-slate-800 text-xs">2</code>, <code class="px-1 py-0.5 rounded bg-slate-100 text-slate-800 text-xs">3</code>, <code class="px-1 py-0.5 rounded bg-slate-100 text-slate-800 text-xs">10</code> và <code class="px-1 py-0.5 rounded bg-slate-100 text-slate-800 text-xs">1.5</code>, <code class="px-1 py-0.5 rounded bg-slate-100 text-slate-800 text-xs">4</code>, <code class="px-1 py-0.5 rounded bg-slate-100 text-slate-800 text-xs">10</code>).</li>
+                                    <li>Có thể chọn ngay 1 trong 3 <strong>Ca lâm sàng mẫu</strong>: <em>Tiền liệt tuyến (CHHiP 20×3.0 Gy)</em>, <em>Ung thư vú (START-B 15×2.67 Gy)</em>, hoặc <em>Đầu – Cổ (CFRT 35×2.0 Gy)</em>.</li>
+                                </ul>
+                            </div>
+
+                            <div class="space-y-2.5">
+                                <h3 class="font-semibold text-slate-900">Đọc biểu đồ &amp; Phân tích sinh học</h3>
+                                <ul class="list-disc pl-5 space-y-1.5 leading-relaxed text-[13.5px]">
+                                    <li>Ở cột phải, chuyển đổi qua lại giữa <strong>So sánh Liều</strong> (biểu đồ cột D, BED, EQD2) và <strong>Sống sót LQ</strong> (đường cong tỷ lệ sống sót tế bào SF theo liều).</li>
+                                    <li>Theo dõi <strong>Hệ số RE</strong> <span class="math-inline" data-katex="\left(1 + \frac{d}{\alpha/\beta}\right)">(1 + d/(α/β))</span> và nhãn phân loại phác đồ (CFRT, Hyperfx, MHRT, SBRT) cùng nhận xét ưu thế diệt u hay bảo vệ mô lành.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100 text-[13px] text-slate-700 leading-relaxed">
+                            <strong class="text-[#0056b3]">Ví dụ đối chiếu chuẩn (CHHiP):</strong> Nhập <span class="math-inline" data-katex="n = 20">n = 20</span>, <span class="math-inline" data-katex="d = 3.0\text{ Gy}">d = 3.0 Gy</span>, mô lành <span class="math-inline" data-katex="\frac{\alpha}{\beta} = 3">α/β = 3</span>, mô bướu <span class="math-inline" data-katex="\frac{\alpha}{\beta} = 1.5">α/β = 1.5</span> → Tổng <span class="math-token"><span class="math-inline" data-katex="D = 60.00\text{ Gy}">D = 60.00 Gy</span>;</span> Mô lành <span class="math-inline" data-katex="\mathrm{BED} = 120.00\text{ Gy}_3">120.00 Gy₃</span> <span class="math-token">(<span class="math-inline" data-katex="\mathrm{EQD2} = 72.00\text{ Gy}">72.00 Gy</span>);</span> Mô bướu <span class="math-inline" data-katex="\mathrm{BED} = 180.00\text{ Gy}_{1.5}">180.00 Gy₁.₅</span> <span class="math-token">(<span class="math-inline" data-katex="\mathrm{EQD2} = 77.14\text{ Gy}">77.14 Gy</span>).</span>
+                        </div>
+                    </section>
+
+                    <!-- Mục 4: Module 2 -->
+                    <section id="sec-mod2" data-group="mod2" class="guide-section pt-8 border-t border-slate-200 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-xl font-bold text-slate-900">2. Mô-đun BED Tái sinh (Kéo dài thời gian điều trị)</h2>
+                            <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">Tab 2. BED Tái sinh</span>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed max-w-3xl">
+                            Áp dụng cho khối u tăng sinh nhanh (như ung thư đầu – cổ, cổ tử cung) khi tổng thời gian điều trị thực tế <span class="math-inline" data-katex="T">T</span> kéo dài vượt qua thời điểm khởi phát tái sinh tăng tốc <span class="math-token"><span class="math-inline" data-katex="T_k">T<sub>k</sub></span>.</span>
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-[13.5px] text-slate-600">
+                            <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+                                <li><strong>Thời gian T (ngày)</strong>: Tổng số ngày từ buổi xạ đầu tiên đến buổi cuối cùng (tính cả thứ Bảy, Chủ nhật và ngày nghỉ).</li>
+                                <li><strong>Mốc trễ T<sub>k</sub> (ngày)</strong>: Thời điểm tế bào u bắt đầu tăng sinh bù trừ mạnh (thường 21–28 ngày). Nếu <span class="math-inline" data-katex="T \le T_k">T ≤ T<sub>k</sub></span> thì hao hụt bằng <span class="math-token"><span class="math-inline" data-katex="0.00">0.00</span>.</span></li>
+                                <li><strong>Hệ số tái sinh K (Gy/ngày)</strong>: Liều sinh học bị mất đi mỗi ngày sau mốc <span class="math-token"><span class="math-inline" data-katex="T_k">T<sub>k</sub></span>.</span></li>
+                            </ul>
+                            <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+                                <li><strong>Thông số riêng của mô lành (OAR)</strong>: Nhấn vào dòng mở rộng ở cuối cột nhập liệu nếu muốn hiệu chỉnh riêng liều bù trừ <span class="math-token"><span class="math-inline" data-katex="d_c">d<sub>c</sub></span>,</span> hệ số <span class="math-inline" data-katex="K_c">K<sub>c</sub></span> và mốc trễ <span class="math-inline" data-katex="T_{kc}">T<sub>kc</sub></span> cho mô lành.</li>
+                                <li><strong>Đọc kết quả cột phải</strong>: Biểu đồ thể hiện đường BED giữ ngang đến <span class="math-inline" data-katex="T_k">T<sub>k</sub></span> rồi giảm tuyến tính theo độ dốc <span class="math-token"><span class="math-inline" data-katex="K">K</span>;</span> hộp đánh giá quy đổi phần mất mát ra <em>% BED</em> và <em>số buổi chuẩn 2 Gy bị mất</em>.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100 text-[13px] text-slate-700 leading-relaxed">
+                            <strong class="text-indigo-700">Ví dụ đối chiếu chuẩn:</strong> <span class="math-inline" data-katex="30 \times 2.0\text{ Gy}">30 × 2.0 Gy</span> <span class="math-token">(<span class="math-inline" data-katex="\frac{\alpha}{\beta}">α/β</span><sub class="vi-sub">bướu</sub> <span class="math-inline" data-katex="= 10">= 10</span>),</span> <span class="math-inline" data-katex="T = 42, T_k = 28, K = 0.9">T = 42, T<sub>k</sub> = 28, K = 0.9</span> → <span class="math-token"><span class="math-inline" data-katex="\mathrm{BED}_0 = 72.00\text{ Gy}_{10}">BED<sub>0</sub> = 72.00 Gy<sub>10</sub></span>,</span> hao hụt <span class="math-inline" data-katex="12.60\text{ Gy}_{10}">12.60 Gy<sub>10</sub></span> <span class="math-token">(<span class="math-inline" data-katex="17.5\% \approx 5.3">17.5% ≈ 5.3</span> buổi 2 Gy),</span> <span class="math-token"><span class="math-inline" data-katex="\mathrm{BED}">BED</span><sub class="vi-sub">thực</sub> <span class="math-inline" data-katex="= 59.40\text{ Gy}_{10}">= 59.40 Gy<sub>10</sub></span>,</span> <span class="math-token"><span class="math-inline" data-katex="\mathrm{EQD2} = 49.50\text{ Gy}">EQD2 = 49.50 Gy</span>.</span>
+                        </div>
+                    </section>
+
+                    <!-- Mục 5: Module 3 -->
+                    <section id="sec-mod3" data-group="mod3" class="guide-section pt-8 border-t border-slate-200 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-xl font-bold text-slate-900">3. Mô-đun Chuyển đổi Phác đồ điều trị</h2>
+                            <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#0062cc] text-xs font-semibold">Tab 3. Chuyển đổi Phác đồ</span>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed max-w-3xl">
+                            Tìm phác đồ mới <span class="math-inline" data-katex="(n_2, d_2)">(n<sub>2</sub>, d<sub>2</sub>)</span> có cùng BED khối u với phác đồ gốc <span class="math-token"><span class="math-inline" data-katex="(n_1, d_1)">(n<sub>1</sub>, d<sub>1</sub>)</span>,</span> đồng thời tự động kiểm tra tác động lên mô lành muộn <span class="math-token">(<span class="math-inline" data-katex="\frac{\alpha}{\beta} = 3\text{ Gy}">α/β = 3 Gy</span>).</span>
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-[13.5px] text-slate-600">
+                            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1.5">
+                                <div class="font-semibold text-slate-900">Chế độ 1: Cố định n<sub>2</sub> → Tìm d<sub>2</sub></div>
+                                <p class="leading-relaxed">
+                                    Nhập số buổi mới <span class="math-inline" data-katex="n_2">n<sub>2</sub></span> mong muốn (ví dụ rút từ 25 xuống 15 buổi). Hệ thống giải phương trình bậc hai để tìm liều/buổi chính xác <span class="math-inline" data-katex="d_2">d<sub>2</sub></span> (4 chữ số thập phân) và tổng liều <span class="math-token"><span class="math-inline" data-katex="D_2 = n_2 \cdot d_2">D<sub>2</sub> = n<sub>2</sub>·d<sub>2</sub></span>.</span>
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1.5">
+                                <div class="font-semibold text-slate-900">Chế độ 2: Cố định d<sub>2</sub> → Tìm n<sub>2</sub></div>
+                                <p class="leading-relaxed">
+                                    Chọn nút radio thứ 2 khi muốn giữ mức liều mỗi buổi <span class="math-inline" data-katex="d_2">d<sub>2</sub></span> (ví dụ 1.2 Gy/buổi khi tăng phân liều). Hệ thống tính số buổi <span class="math-inline" data-katex="n_2">n<sub>2</sub></span> cần thiết.
+                                </p>
+                            </div>
+                        </div>
+
+                        <p class="text-[13.5px] text-slate-600 leading-relaxed">
+                            <strong>Lưu ý phần Đối chiếu mô lành (cột phải):</strong> Khi giảm phân liều <span class="math-token">(<span class="math-inline" data-katex="d_2 > d_1">d<sub>2</sub> &gt; d<sub>1</sub></span>)</span> trên khối u có <span class="math-token"><span class="math-inline" data-katex="\frac{\alpha}{\beta} > 3">α/β &gt; 3</span>,</span> dù BED khối u không đổi nhưng EQD2 lên mô lành muộn <span class="math-token">(<span class="math-inline" data-katex="\frac{\alpha}{\beta} = 3\text{ Gy}">α/β = 3 Gy</span>)</span> sẽ <strong>tăng</strong> — hệ thống tô đỏ cảnh báo để người dùng kiểm soát thể tích cơ quan nguy cấp (OAR).
+                        </p>
+
+                        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-100 text-[13px] text-slate-700 leading-relaxed">
+                            <strong class="text-[#0062cc]">Ví dụ đối chiếu chuẩn (Vú 25fx → 15fx):</strong> Gốc <span class="math-inline" data-katex="25 \times 2.0\text{ Gy}">25 × 2.0 Gy</span> <span class="math-token">(<span class="math-inline" data-katex="\frac{\alpha}{\beta} = 4">α/β = 4</span>),</span> chuyển sang <span class="math-inline" data-katex="n_2 = 15">n<sub>2</sub> = 15</span> → <span class="math-inline" data-katex="d_2 = 2.8990\text{ Gy}">d<sub>2</sub> = 2.8990 Gy</span> <span class="math-token">(<span class="math-inline" data-katex="\approx 2.90\text{ Gy}">≈ 2.90 Gy</span>),</span> <span class="math-token"><span class="math-inline" data-katex="D_2 = 43.48\text{ Gy}">D<sub>2</sub> = 43.48 Gy</span>,</span> EQD2 mô lành tăng <span class="math-token"><span class="math-inline" data-katex="50.00 \rightarrow 51.30\text{ Gy}">50.00 → 51.30 Gy</span>.</span>
+                        </div>
+                    </section>
+
+                    <!-- Mục 6: Module 4 -->
+                    <section id="sec-mod4" data-group="mod4" class="guide-section pt-8 border-t border-slate-200 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-xl font-bold text-slate-900">4. Mô-đun Sửa sai phân liều &amp; Bù gián đoạn</h2>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">Tab 4. Sửa sai &amp; Bù liều</span>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed max-w-3xl">
+                            Module 4 gồm 2 thẻ tình huống ở phía trên vùng nhập liệu để xử lý hai nhóm sai lệch thường gặp trên lâm sàng:
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-[13.5px] text-slate-600">
+                            <div class="p-4 rounded-xl border border-slate-200 space-y-2">
+                                <div class="font-semibold text-slate-900">Tình huống A: Chiếu sai liều (Định lý Joiner)</div>
+                                <p class="leading-relaxed">
+                                    Nhập <strong>Tổng liều</strong> và <strong>Liều/buổi</strong> cho kế hoạch gốc <span class="math-inline" data-katex="(P, p)">(P, p)</span> và phần đã chiếu sai <span class="math-token"><span class="math-inline" data-katex="(E, e)">(E, e)</span>.</span> Thuật toán Joiner triệt tiêu đồng thời <span class="math-inline" data-katex="\alpha">α</span> và <span class="math-inline" data-katex="\beta">β</span> nên đúng cho mọi loại mô mà không cần biết <span class="math-token"><span class="math-inline" data-katex="\frac{\alpha}{\beta}">α/β</span>.</span>
+                                </p>
+                                <p class="text-xs text-slate-500 leading-relaxed">
+                                    Ví dụ mẫu: <span class="math-inline" data-katex="P = 60, p = 2.0">P = 60, p = 2.0</span>, chiếu sai <span class="math-inline" data-katex="E = 15, e = 3.0">E = 15, e = 3.0</span> → cần bù <span class="math-token"><span class="math-inline" data-katex="D">D</span><sub class="vi-sub">bù</sub> <span class="math-inline" data-katex="= 45.00\text{ Gy}">= 45.00 Gy</span></span> với <span class="math-token"><span class="math-inline" data-katex="d">d</span><sub class="vi-sub">bù</sub> <span class="math-inline" data-katex="= 1.67\text{ Gy}">= 1.67 Gy</span></span> trong <strong>27 buổi</strong> (hộp Kiểm chứng đạt <strong>Khớp 100%</strong>).
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-xl border border-slate-200 space-y-2">
+                                <div class="font-semibold text-slate-900">Tình huống B: Gián đoạn điều trị</div>
+                                <p class="leading-relaxed">
+                                    Dùng khi bệnh nhân nghỉ điều trị nhiều ngày (hỏng máy, nghỉ lễ, tác dụng phụ). Nhập phác đồ gốc <span class="math-token">(<span class="math-inline" data-katex="n, d, \frac{\alpha}{\beta}">n, d, α/β</span>),</span> số buổi đã chiếu, số ngày nghỉ bù <span class="math-token"><span class="math-inline" data-katex="\Delta T">ΔT</span><sub class="vi-sub">nghỉ</sub>,</span> hệ số tái sinh <span class="math-inline" data-katex="K">K</span> và số buổi còn lại.
+                                </p>
+                                <p class="text-xs text-slate-500 leading-relaxed">
+                                    Hệ thống cộng thêm <span class="math-token"><span class="math-inline" data-katex="\mathrm{BED}">BED</span><sub class="vi-sub">bù</sub> <span class="math-inline" data-katex="= K \cdot \Delta T">= K·ΔT</span><sub class="vi-sub">nghỉ</sub></span> vào phần còn lại để suy ra liều/buổi mới <span class="math-token"><span class="math-inline" data-katex="d">d</span><sub class="vi-sub">mới</sub></span> bảo toàn đúng BED kế hoạch.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Mục 7: Hộp QA, In PDF & Lưu ý -->
+                    <section id="sec-qa" data-group="qa" class="guide-section pt-8 border-t border-slate-200 space-y-4">
+                        <h2 class="text-xl font-bold text-slate-900">Đọc hộp Kiểm tra chéo (QA), In/Xuất PDF &amp; Lưu ý</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-[13px] text-slate-600">
+                            <div class="p-4 rounded-xl bg-[#071e3d] text-slate-200 space-y-1.5">
+                                <div class="text-xs font-bold text-sky-300 uppercase tracking-wider">Hộp QA xanh navy</div>
+                                <p class="leading-relaxed">
+                                    Hiển thị công thức gốc ở ô đầu tiên, bên dưới là từng bước thay số thực tế và kết quả được đóng khung màu (xanh dương / ngọc / hổ phách) để đối chiếu thủ công nhanh.
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+                                <div class="text-xs font-bold text-slate-900 uppercase tracking-wider">In / Xuất PDF</div>
+                                <p class="leading-relaxed">
+                                    Nhấn <strong>In / Xuất PDF</strong> ở góc phải banner của mỗi mô-đun để mở hộp thoại in; thanh điều hướng sẽ tự động ẩn để trang in gọn đẹp trên khổ giấy A4/Landscape.
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+                                <div class="text-xs font-bold text-slate-900 uppercase tracking-wider">Đặt lại &amp; Phạm vi</div>
+                                <p class="leading-relaxed">
+                                    Nút <strong>Đặt lại</strong> khôi phục bộ tham số mặc định của mô-đun hiện tại. Công cụ phục vụ học tập và mô phỏng sinh học bức xạ, không thay thế phán quyết lâm sàng trực tiếp.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+            </div>
+        </div>
+        </section>
+
     </main>
 
     <!-- ================= JAVASCRIPT LOGIC ================= -->
     <script>
-        const allTabs = ['home', 'intro', 'mod1', 'mod2', 'mod3', 'mod4'];
+        const allTabs = ['home', 'intro', 'mod1', 'mod2', 'mod3', 'mod4', 'guide'];
         let m1ChartType = 'bar';
         let m4Scenario = 'A';
+        let activeMainTab = 'home';
+        let guideReturnTab = null;
 
-        function switchTab(target) {
+        const guideTabMap = {
+            home: { label: 'Trang chủ', sec: 'sec-quickstart' },
+            intro: { label: 'Giới thiệu', sec: 'sec-map' },
+            mod1: { label: '1. BED & EQD2', sec: 'sec-mod1' },
+            mod2: { label: '2. BED Tái sinh', sec: 'sec-mod2' },
+            mod3: { label: '3. Chuyển đổi Phác đồ', sec: 'sec-mod3' },
+            mod4: { label: '4. Sửa sai & Bù liều', sec: 'sec-mod4' }
+        };
+
+        function triggerTransitionBar() {
+            const bar = document.getElementById('guide-transition-bar');
+            if (!bar) return;
+            bar.classList.remove('is-sweeping');
+            void bar.offsetWidth;
+            bar.classList.add('is-sweeping');
+        }
+
+        function switchTab(target, opts = {}) {
+            if (target !== 'guide') {
+                activeMainTab = target;
+            }
             allTabs.forEach(t => {
                 const sec = document.getElementById('tab-' + t);
                 const btn = document.getElementById('nav-' + t);
                 if (t === target) {
-                    sec.classList.remove('hidden');
+                    sec.classList.remove('hidden', 'guide-enter', 'tab-return-enter');
+                    if (opts.enterClass) {
+                        void sec.offsetWidth;
+                        sec.classList.add(opts.enterClass);
+                    }
                     if (btn) {
                         btn.classList.add('bg-white', 'text-[#0056b3]', 'shadow-sm', 'font-semibold');
                         btn.classList.remove('text-slate-600', 'font-medium');
                     }
                 } else {
                     sec.classList.add('hidden');
+                    sec.classList.remove('guide-enter', 'tab-return-enter');
                     if (btn) {
                         btn.classList.remove('bg-white', 'text-[#0056b3]', 'shadow-sm', 'font-semibold');
                         btn.classList.add('text-slate-600', 'font-medium');
                     }
                 }
             });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const headerGuideBtn = document.getElementById('nav-header-guide');
+            if (headerGuideBtn) {
+                headerGuideBtn.className = target === 'guide'
+                    ? 'guide-trigger-btn no-print px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold bg-white text-[#0d4fa6] border border-white inline-flex items-center gap-1.5 shadow-sm cursor-pointer shrink-0'
+                    : 'guide-trigger-btn no-print px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold bg-white/15 hover:bg-white text-white hover:text-[#0d4fa6] border border-white/35 inline-flex items-center gap-1.5 shadow-sm cursor-pointer shrink-0';
+            }
+            if (!opts.skipScroll) {
+                window.scrollTo({ top: 0, behavior: opts.instantScroll ? 'auto' : 'smooth' });
+            }
             renderActiveChart(target);
+            requestAnimationFrame(fitQaEquations);
+        }
+
+        function openGuideFromCurrent() {
+            const origin = activeMainTab || 'home';
+            const meta = guideTabMap[origin] || guideTabMap.home;
+            openGuide(origin, meta.label, meta.sec);
+        }
+
+        function openGuide(originTab, originLabel, sectionId) {
+            guideReturnTab = originTab;
+            const retBtn = document.getElementById('guide-return-btn');
+            const retLabel = document.getElementById('guide-return-label');
+            if (originTab && originLabel && retBtn && retLabel) {
+                retLabel.textContent = 'Quay lại ' + originLabel;
+                retBtn.classList.remove('hidden');
+            }
+            filterGuide('all');
+            triggerTransitionBar();
+            switchTab('guide', { enterClass: 'guide-enter', instantScroll: true });
+            renderKatexMath();
+            if (sectionId && sectionId !== 'sec-quickstart') {
+                setTimeout(() => {
+                    const sec = document.getElementById(sectionId);
+                    if (sec) {
+                        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        sec.classList.remove('section-spotlight');
+                        void sec.offsetWidth;
+                        sec.classList.add('section-spotlight');
+                    }
+                }, 140);
+            }
+        }
+
+        function returnFromGuide() {
+            triggerTransitionBar();
+            switchTab(guideReturnTab || 'home', { enterClass: 'tab-return-enter' });
+        }
+
+        function filterGuide(group) {
+            document.querySelectorAll('#tab-guide .guide-section').forEach((sec) => {
+                sec.classList.toggle('hidden', group !== 'all' && sec.dataset.group !== group);
+            });
+            document.querySelectorAll('.guide-filter-btn').forEach((btn) => {
+                const active = btn.dataset.filter === group;
+                btn.className = active
+                    ? 'guide-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#071e3d] cursor-pointer'
+                    : 'guide-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-blue-100 hover:bg-white/20 cursor-pointer';
+            });
         }
 
         function setVal(id, val) {
@@ -1423,6 +2071,7 @@
             }
 
             drawM1Chart(D, bedOar, eqd2Oar, bedTumor, eqd2Tumor, abOar, abTumor);
+            fitQaEquations();
         }
 
         function drawM1Chart(D, bedOar, eqd2Oar, bedTumor, eqd2Tumor, abOar, abTumor) {
@@ -1457,7 +2106,7 @@
                 ctx.fillStyle = '#334155';
                 ctx.font = 'bold 10.5px "Be Vietnam Pro", sans-serif';
                 ctx.textAlign = 'left';
-                ctx.fillText('Liều (Gy / Gy_α/β)', leftX, 24);
+                ctx.fillText('Liều (Gy / Gy (α/β))', leftX, 24);
 
                 // Plot white box
                 ctx.fillStyle = '#ffffff';
@@ -1713,6 +2362,7 @@
             }
 
             drawM2Chart(rawBed, T, Tk, K, abTumorStr);
+            fitQaEquations();
         }
 
         function drawM2Chart(rawBed, T, Tk, K, abTumorStr) {
@@ -1754,7 +2404,7 @@
             ctx.fillStyle = '#334155';
             ctx.font = 'bold 10px "Be Vietnam Pro", sans-serif';
             ctx.textAlign = 'left';
-            ctx.fillText(`BED (Gy_${abTumorStr})`, leftX, 36);
+            ctx.fillText(`BED (Gy (${abTumorStr}))`, leftX, 36);
 
             // White plot background
             ctx.fillStyle = '#ffffff';
@@ -1960,7 +2610,7 @@
 
             document.getElementById('m3-note').innerHTML = `
                 <div><strong>Nhận xét:</strong> Chuyển từ <strong>${D1.toFixed(2)} Gy / ${n1Disp}fx</strong> sang <strong>${D2.toFixed(2)} Gy / ${n2Disp}fx</strong> (${deltaText}) trong khi giữ nguyên <strong>BED = ${bed1.toFixed(2)} Gy<sub>${abStr}</sub></strong>.</div>
-                <div class="pt-2 border-t border-blue-200/70 text-[11px] italic text-slate-600">${roundingNote}</div>
+                <div class="pt-2 border-t border-blue-200/70 text-[11px] text-slate-600">${roundingNote}</div>
             `;
 
             const formulaBox = document.getElementById('m3-qa-formula-box');
@@ -2102,6 +2752,7 @@
             }
 
             drawM3Chart(D1, D2, bed1, bed2, eqd1, eqd2, abStr);
+            fitQaEquations();
         }
 
         function drawM3Chart(D1, D2, bed1, bed2, eqd1, eqd2, abStr) {
@@ -2136,7 +2787,7 @@
             // Y-axis title
             ctx.fillStyle = '#334155';
             ctx.font = 'bold 10px "Be Vietnam Pro", sans-serif';
-            ctx.fillText(`Liều (Gy / Gy_${abStr})`, leftX, 36);
+            ctx.fillText(`Liều (Gy / Gy (${abStr}))`, leftX, 36);
 
             // Plot white box
             ctx.fillStyle = '#ffffff';
@@ -2162,7 +2813,7 @@
 
             const groups = [
                 { label: 'Tổng liều D', a: D1, b: D2 },
-                { label: `BED (Gy_${abStr})`, a: bed1, b: bed2 },
+                { label: `BED (Gy (${abStr}))`, a: bed1, b: bed2 },
                 { label: 'EQD2 (Gy)', a: eqd1, b: eqd2 }
             ];
             const slotW = plotW / groups.length;
@@ -2436,6 +3087,7 @@
 
                 drawM4Chart(n * d, done * d, totalRemDose, 'Kế hoạch gốc', 'Đã chiếu + Bù', 'B');
             }
+            fitQaEquations();
         }
 
         function drawM4Chart(origDose, doneDose, compDose, label1, label2, mode) {
@@ -2563,12 +3215,39 @@
             ctx.fillText(label2, c2, baseY + 17);
         }
 
+        function fitQaEquations() {
+            document.querySelectorAll('[id$="-qa-steps"] .qa-eq').forEach((el) => {
+                el.style.fontSize = '';
+                if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth) {
+                    const basePx = parseFloat(window.getComputedStyle(el).fontSize) || 11.75;
+                    const ratio = el.clientWidth / el.scrollWidth;
+                    el.style.fontSize = Math.max(8.5, basePx * ratio * 0.98).toFixed(2) + 'px';
+                }
+            });
+        }
+
+        function renderKatexMath() {
+            if (typeof katex === 'undefined') return;
+            document.querySelectorAll('[data-katex]').forEach((el) => {
+                if (el.dataset.katexRendered === 'true') return;
+                katex.render(el.dataset.katex, el, {
+                    throwOnError: false,
+                    displayMode: el.dataset.katexDisplay === 'true'
+                });
+                el.dataset.katexRendered = 'true';
+            });
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
+            renderKatexMath();
             calcMod1();
             calcMod2();
             calcMod3();
             calcMod4();
+            fitQaEquations();
         });
+        window.addEventListener('load', renderKatexMath);
+        window.addEventListener('resize', fitQaEquations);
     </script>
 </body>
 </html>
