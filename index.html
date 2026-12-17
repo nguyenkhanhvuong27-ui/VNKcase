@@ -250,11 +250,12 @@
             white-space: nowrap;
         }
         .qa-card {
-            background: linear-gradient(155deg, #071e3d 0%, #09254c 52%, #0b2d5b 100%);
-            border-radius: 1rem;
+            background: rgba(248, 250, 252, 0.85);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 0.875rem;
             padding: 0.9rem;
-            color: #ffffff;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            color: #0f172a;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
         .qa-header {
             display: flex;
@@ -262,37 +263,38 @@
             gap: 0.45rem;
             font-size: 11px;
             font-weight: 700;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             text-transform: uppercase;
-            color: #60a5fa;
+            color: #0056b3;
             margin-bottom: 0.65rem;
         }
         .qa-header-dot {
             width: 6px;
             height: 6px;
             border-radius: 9999px;
-            background: #38bdf8;
-            box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
+            background: #0062cc;
+            box-shadow: 0 0 0 3px rgba(0, 98, 204, 0.14);
             flex-shrink: 0;
         }
         .qa-box {
-            background: rgba(255, 255, 255, 0.055);
-            border: 1px solid rgba(255, 255, 255, 0.11);
+            background: #ffffff;
+            border: 1px solid rgba(226, 232, 240, 0.85);
             border-radius: 0.75rem;
             padding: 0.55rem 0.65rem;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
         }
         .qa-tag {
-            display: inline-block;
-            padding: 0.14rem 0.48rem;
-            border-radius: 0.375rem;
-            background: rgba(56, 189, 248, 0.14);
-            border: 1px solid rgba(96, 165, 250, 0.28);
-            color: #7dd3fc;
-            font-size: 9.5px;
+            display: block;
+            padding: 0;
+            border-radius: 0;
+            background: transparent;
+            border: none;
+            color: #0056b3;
+            font-size: 10px;
             font-weight: 700;
             letter-spacing: 0.06em;
             text-transform: uppercase;
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.35rem;
         }
         .qa-eq {
             display: flex;
@@ -304,7 +306,7 @@
             font-weight: 400;
             font-style: normal;
             line-height: 1.35;
-            color: #f8fafc;
+            color: #1e293b;
         }
         [id$="-qa-steps"] .qa-eq {
             flex-wrap: nowrap;
@@ -321,7 +323,7 @@
             flex-shrink: 0;
         }
         .qa-var {
-            font-style: italic;
+            font-style: normal;
             font-weight: 400;
         }
         .qa-frac {
@@ -335,7 +337,7 @@
         }
         .qa-num {
             padding: 0 0.2rem 0.12rem;
-            border-bottom: 1px solid rgba(226, 232, 240, 0.75);
+            border-bottom: 1px solid #475569;
             text-align: center;
             white-space: nowrap;
         }
@@ -348,7 +350,7 @@
             font-size: 1.68em;
             font-weight: 300;
             line-height: 0.85;
-            color: rgba(226, 232, 240, 0.9);
+            color: #475569;
             font-family: 'Be Vietnam Pro', sans-serif;
         }
         .qa-sqrt {
@@ -362,7 +364,7 @@
             margin-right: 0.05rem;
         }
         .qa-sqrt-body {
-            border-top: 1px solid rgba(248, 250, 252, 0.85);
+            border-top: 1px solid #334155;
             padding: 0.12rem 0.22rem 0;
             display: inline-flex;
             align-items: center;
@@ -371,28 +373,24 @@
         .qa-pill {
             display: inline-flex;
             align-items: center;
-            padding: 0.12rem 0.42rem;
-            border-radius: 0.4rem;
+            justify-content: flex-end;
+            margin-left: auto;
+            padding: 0 0 0 0.5rem;
+            border-radius: 0;
+            background: transparent;
+            border: none;
             font-family: "Be Vietnam Pro", Inter, sans-serif;
-            font-size: 0.92em;
-            font-weight: 600;
+            font-size: 0.95em;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
             letter-spacing: 0.01em;
+            text-align: right;
             white-space: nowrap;
         }
-        .qa-pill-blue {
-            background: rgba(2, 132, 199, 0.34);
-            border: 1px solid rgba(56, 189, 248, 0.45);
-            color: #e0f2fe;
-        }
-        .qa-pill-emerald {
-            background: rgba(16, 185, 129, 0.24);
-            border: 1px solid rgba(52, 211, 153, 0.45);
-            color: #d1fae5;
-        }
+        .qa-pill-blue,
+        .qa-pill-emerald,
         .qa-pill-amber {
-            background: rgba(245, 158, 11, 0.22);
-            border: 1px solid rgba(251, 191, 36, 0.45);
-            color: #fef3c7;
+            color: #0062cc;
         }
         .math-inline {
             display: inline;
@@ -480,10 +478,7 @@
             animation: sectionSpotlight 1.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .guide-trigger-btn {
-            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-        }
-        .guide-trigger-btn:hover {
-            transform: translateY(-1px);
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
         }
         .guide-trigger-btn:active {
             transform: scale(0.97);
@@ -527,11 +522,6 @@
                         <div class="font-medium text-blue-100">Bộ môn Vật lý Hạt nhân - KTHN - VLYK, Khoa Vật lý - Vật lý Kỹ thuật</div>
                     </div>
                 </div>
-
-                <button id="nav-header-guide" onclick="openGuideFromCurrent()" class="guide-trigger-btn no-print px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold bg-white/15 hover:bg-white text-white hover:text-[#0d4fa6] border border-white/35 inline-flex items-center gap-1.5 shadow-sm cursor-pointer shrink-0">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
-                    <span>Hướng dẫn sử dụng</span>
-                </button>
 
             </div>
         </div>
@@ -804,6 +794,34 @@
                                 </tbody>
                             </table>
                         </div>
+                        <div class="mt-3 p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 text-xs text-slate-600 leading-relaxed space-y-2">
+                            <div class="font-bold text-slate-800 uppercase tracking-wider text-[11px]">Nguồn tài liệu tham khảo</div>
+                            <ul class="list-disc pl-4 space-y-1.5">
+                                <li>
+                                    <strong>Giáo trình chuẩn (α/β ≈ 10 Gy cho mô sớm/đa số u; 2–3 Gy cho mô muộn):</strong>
+                                    Joiner MC, van der Kogel A (eds.). <em>Basic Clinical Radiobiology</em> (5th ed., CRC Press, 2018); Hall EJ, Giaccia AJ. <em>Radiobiology for the Radiologist</em> (8th ed., Wolters Kluwer, 2018).
+                                </li>
+                                <li>
+                                    <strong>Mô hình Tuyến tính – Bậc hai (LQ) &amp; BED:</strong>
+                                    Fowler JF. <em>The linear-quadratic formula and progress in fractionated radiotherapy.</em> Br J Radiol. 1989;62(740):679–694.
+                                    <a href="https://pubmed.ncbi.nlm.nih.gov/2670032/" target="_blank" rel="noopener noreferrer" class="text-[#0056b3] hover:underline font-medium">PubMed: 2670032</a> ·
+                                    <a href="https://doi.org/10.1259/0007-1285-62-740-679" target="_blank" rel="noopener noreferrer" class="text-[#0056b3] hover:underline font-medium">DOI</a>
+                                </li>
+                                <li>
+                                    <strong>Ung thư tuyến tiền liệt (α/β ≈ 1.5 Gy, 95% CI: 0.8–2.2 Gy):</strong>
+                                    Brenner DJ, Hall EJ. <em>Fractionation and protraction for radiotherapy of prostate carcinoma.</em> Int J Radiat Oncol Biol Phys. 1999;43(5):1095–1101.
+                                    <a href="https://pubmed.ncbi.nlm.nih.gov/10192361/" target="_blank" rel="noopener noreferrer" class="text-[#0056b3] hover:underline font-medium">PubMed: 10192361</a> ·
+                                    <a href="https://doi.org/10.1016/s0360-3016(98)00438-6" target="_blank" rel="noopener noreferrer" class="text-[#0056b3] hover:underline font-medium">DOI</a>
+                                </li>
+                                <li>
+                                    <strong>Ung thư vú (α/β ≈ 3–4 Gy, START-A &amp; START-B):</strong>
+                                    START Trialists' Group. <em>The UK Standardisation of Breast Radiotherapy (START) Trial A &amp; Trial B.</em> Lancet Oncol. 2008;9(4):331–341 &amp; Lancet. 2008;371(9618):1098–1107.
+                                    <a href="https://pubmed.ncbi.nlm.nih.gov/18356109/" target="_blank" rel="noopener noreferrer" class="text-[#0056b3] hover:underline font-medium">PubMed START-A: 18356109</a> ·
+                                    <a href="https://pubmed.ncbi.nlm.nih.gov/18355913/" target="_blank" rel="noopener noreferrer" class="text-[#0056b3] hover:underline font-medium">PubMed START-B: 18355913</a> ·
+                                    <a href="https://doi.org/10.1016/S0140-6736(08)60348-7" target="_blank" rel="noopener noreferrer" class="text-[#0056b3] hover:underline font-medium">DOI START-B</a>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
 
                     <!-- Hướng dẫn 4 công cụ -->
@@ -829,7 +847,7 @@
                     <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Tính BED &amp; EQD2 (Không tính tái sinh)</h1>
                 </div>
                 <div class="no-print flex flex-wrap items-center gap-2.5">
-                    <button onclick="openGuide('mod1', '1. BED & EQD2', 'sec-mod1')" class="guide-trigger-btn px-4 py-2 rounded-full border border-blue-200 bg-brandLight hover:bg-[#0062cc] text-[#0056b3] hover:text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                    <button onclick="openGuide('mod1', '1. BED & EQD2', 'sec-mod1')" class="guide-trigger-btn px-4 py-2 rounded-full border border-slate-200 bg-slate-50 hover:bg-brandLight hover:text-[#0056b3] hover:border-blue-200 text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 transition-all cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
                         <span>Hướng dẫn sử dụng</span>
                     </button>
@@ -918,7 +936,7 @@
                         <div class="p-3.5 rounded-xl bg-brandLight/70 border border-blue-200/70">
                             <div class="text-xs font-semibold text-[#0056b3]">BED Mô lành</div>
                             <div id="m1-bed-oar" class="text-2xl font-extrabold text-slate-900 mt-1">120.00</div>
-                            <div id="m1-bed-oar-unit" class="text-xs text-slate-500 mt-0.5">Gy<sub>3</sub></div>
+                            <div id="m1-bed-oar-unit" class="text-xs text-slate-500 mt-0.5">Gy</div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-sky-50/80 border border-sky-200/70">
                             <div class="text-xs font-semibold text-sky-800">EQD2 Mô lành</div>
@@ -928,7 +946,7 @@
                         <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200/70">
                             <div class="text-xs font-semibold text-rose-700">BED Mô bướu</div>
                             <div id="m1-bed-tumor" class="text-2xl font-extrabold text-slate-900 mt-1">180.00</div>
-                            <div id="m1-bed-tumor-unit" class="text-xs text-slate-500 mt-0.5">Gy<sub>1.5</sub></div>
+                            <div id="m1-bed-tumor-unit" class="text-xs text-slate-500 mt-0.5">Gy</div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/70">
                             <div class="text-xs font-semibold text-amber-800">EQD2 Mô bướu</div>
@@ -977,7 +995,13 @@
                                 <button id="m1-btn-sf" onclick="setM1Chart('sf')" class="px-3 py-1 rounded-full text-slate-600">Sống sót LQ</button>
                             </div>
                         </div>
-                        <canvas id="m1-canvas" width="420" height="295" class="w-full h-auto rounded-xl bg-slate-50/70 border border-slate-200/70"></canvas>
+                        <div class="relative group">
+                            <canvas id="m1-canvas" width="420" height="295" onclick="openChartZoom('m1-canvas', '1. BED & EQD2 — Biểu đồ trực quan', 'm1-chart-caption')" title="Nhấn để phóng to đồ thị" class="w-full h-auto rounded-xl bg-slate-50/70 border border-slate-200/70 cursor-zoom-in"></canvas>
+                            <button type="button" onclick="openChartZoom('m1-canvas', '1. BED & EQD2 — Biểu đồ trực quan', 'm1-chart-caption')" title="Phóng to đồ thị" class="no-print absolute top-2 right-2 px-2 py-1 rounded-lg bg-white/90 hover:bg-white border border-slate-200/90 shadow-sm text-[11px] font-semibold text-slate-700 hover:text-[#0056b3] inline-flex items-center gap-1 opacity-85 group-hover:opacity-100 transition-all cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6"/></svg>
+                                <span>Phóng to</span>
+                            </button>
+                        </div>
                         <p id="m1-chart-caption" class="text-xs text-slate-500 mt-2.5 leading-relaxed">Đối chiếu trực quan tổng liều D, BED và EQD2 giữa mô lành và mô bướu.</p>
                     </div>
 
@@ -997,6 +1021,7 @@
                             </div>
                         </div>
                         <p id="m1-bio-summary" class="text-xs text-slate-600 leading-relaxed"></p>
+                        <div id="m1-medical-advice" class="pt-2 border-t border-slate-200/80 text-xs text-slate-600 leading-relaxed"></div>
                     </div>
                 </div>
             </div>
@@ -1010,7 +1035,7 @@
                     <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Tính BED có tính đến Tái sinh (Repopulation)</h1>
                 </div>
                 <div class="no-print flex flex-wrap items-center gap-2.5">
-                    <button onclick="openGuide('mod2', '2. BED Tái sinh', 'sec-mod2')" class="guide-trigger-btn px-4 py-2 rounded-full border border-blue-200 bg-brandLight hover:bg-[#0062cc] text-[#0056b3] hover:text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                    <button onclick="openGuide('mod2', '2. BED Tái sinh', 'sec-mod2')" class="guide-trigger-btn px-4 py-2 rounded-full border border-slate-200 bg-slate-50 hover:bg-brandLight hover:text-[#0056b3] hover:border-blue-200 text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 transition-all cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
                         <span>Hướng dẫn sử dụng</span>
                     </button>
@@ -1106,17 +1131,17 @@
                         <div class="p-3.5 rounded-xl bg-brandLight/70 border border-blue-200/70">
                             <div class="text-xs font-semibold text-[#0056b3]">BED trước tái sinh</div>
                             <div id="m2-bed-raw" class="text-2xl font-extrabold text-slate-900 mt-1">72.00</div>
-                            <div id="m2-bed-raw-unit" class="text-xs text-slate-500">Gy<sub>10</sub></div>
+                            <div id="m2-bed-raw-unit" class="text-xs text-slate-500">Gy</div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/80">
                             <div class="text-xs font-semibold text-amber-800">BED hao hụt (T &gt; T<sub>k</sub>)</div>
                             <div id="m2-bed-loss" class="text-2xl font-extrabold text-amber-900 mt-1">-12.60</div>
-                            <div id="m2-bed-loss-unit" class="text-xs text-slate-500">Gy<sub>10</sub></div>
+                            <div id="m2-bed-loss-unit" class="text-xs text-slate-500">Gy</div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70">
                             <div class="text-xs font-semibold text-emerald-800">BED thực tế (Mô bướu)</div>
                             <div id="m2-bed-net" class="text-2xl font-extrabold text-slate-900 mt-1">59.40</div>
-                            <div id="m2-bed-net-unit" class="text-xs text-slate-500">Gy<sub>10</sub></div>
+                            <div id="m2-bed-net-unit" class="text-xs text-slate-500">Gy</div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-slate-100/80 border border-slate-200">
                             <div class="text-xs font-semibold text-slate-700">EQD2 sau tái sinh</div>
@@ -1126,9 +1151,9 @@
                     </div>
 
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs space-y-1.5">
-                        <div class="flex justify-between"><span class="text-slate-600">BED mô lành trước tái sinh</span><strong id="m2-oar-raw" class="text-slate-900">61.60 Gy<sub>3</sub></strong></div>
-                        <div class="flex justify-between"><span class="text-slate-600">BED mô lành hao hụt</span><strong id="m2-oar-loss" class="text-slate-900">0.00 Gy<sub>3</sub></strong></div>
-                        <div class="flex justify-between"><span class="text-slate-600">BED mô lành sau hiệu chỉnh</span><strong id="m2-oar-net" class="text-slate-900">61.60 Gy<sub>3</sub></strong></div>
+                        <div class="flex justify-between"><span class="text-slate-600">BED mô lành trước tái sinh</span><strong id="m2-oar-raw" class="text-slate-900">61.60 Gy</strong></div>
+                        <div class="flex justify-between"><span class="text-slate-600">BED mô lành hao hụt</span><strong id="m2-oar-loss" class="text-slate-900">0.00 Gy</strong></div>
+                        <div class="flex justify-between"><span class="text-slate-600">BED mô lành sau hiệu chỉnh</span><strong id="m2-oar-net" class="text-slate-900">61.60 Gy</strong></div>
                     </div>
 
                     <div class="qa-card">
@@ -1157,8 +1182,14 @@
                 <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
                     <div>
                         <h2 class="text-base font-bold text-slate-900 mb-3">Suy giảm BED theo thời gian T</h2>
-                        <canvas id="m2-canvas" width="420" height="310" class="w-full h-auto rounded-xl bg-slate-50/70 border border-slate-200/70"></canvas>
-                        <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">Đường BED mô bướu giữ nguyên đến ngày T<sub>k</sub> và giảm tuyến tính theo hệ số K khi T &gt; T<sub>k</sub>.</p>
+                        <div class="relative group">
+                            <canvas id="m2-canvas" width="420" height="310" onclick="openChartZoom('m2-canvas', '2. BED Tái sinh — Suy giảm BED theo thời gian T', 'm2-chart-caption')" title="Nhấn để phóng to đồ thị" class="w-full h-auto rounded-xl bg-slate-50/70 border border-slate-200/70 cursor-zoom-in"></canvas>
+                            <button type="button" onclick="openChartZoom('m2-canvas', '2. BED Tái sinh — Suy giảm BED theo thời gian T', 'm2-chart-caption')" title="Phóng to đồ thị" class="no-print absolute top-2 right-2 px-2 py-1 rounded-lg bg-white/90 hover:bg-white border border-slate-200/90 shadow-sm text-[11px] font-semibold text-slate-700 hover:text-[#0056b3] inline-flex items-center gap-1 opacity-85 group-hover:opacity-100 transition-all cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6"/></svg>
+                                <span>Phóng to</span>
+                            </button>
+                        </div>
+                        <p id="m2-chart-caption" class="text-xs text-slate-500 mt-2.5 leading-relaxed">Đường BED mô bướu giữ nguyên đến ngày T<sub>k</sub> và giảm tuyến tính theo hệ số K khi T &gt; T<sub>k</sub>.</p>
                     </div>
 
                     <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-2.5">
@@ -1177,6 +1208,7 @@
                             </div>
                         </div>
                         <p id="m2-repop-summary" class="text-xs text-slate-600 leading-relaxed"></p>
+                        <div id="m2-medical-advice" class="pt-2 border-t border-slate-200/80 text-xs text-slate-600 leading-relaxed"></div>
                     </div>
                 </div>
             </div>
@@ -1190,7 +1222,7 @@
                     <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Chuyển đổi phác đồ điều trị (Đồng hiệu quả sinh học)</h1>
                 </div>
                 <div class="no-print flex flex-wrap items-center gap-2.5">
-                    <button onclick="openGuide('mod3', '3. Chuyển đổi Phác đồ', 'sec-mod3')" class="guide-trigger-btn px-4 py-2 rounded-full border border-blue-200 bg-brandLight hover:bg-[#0062cc] text-[#0056b3] hover:text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                    <button onclick="openGuide('mod3', '3. Chuyển đổi Phác đồ', 'sec-mod3')" class="guide-trigger-btn px-4 py-2 rounded-full border border-slate-200 bg-slate-50 hover:bg-brandLight hover:text-[#0056b3] hover:border-blue-200 text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 transition-all cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
                         <span>Hướng dẫn sử dụng</span>
                     </button>
@@ -1313,8 +1345,14 @@
                 <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
                     <div>
                         <h2 class="text-base font-bold text-slate-900 mb-3">So sánh phác đồ gốc và mới</h2>
-                        <canvas id="m3-canvas" width="420" height="305" class="w-full h-auto rounded-xl bg-slate-50/70 border border-slate-200/70"></canvas>
-                        <p class="text-xs text-slate-500 mt-2.5 leading-relaxed">So sánh Tổng liều D, BED và EQD2 giữa phác đồ gốc và phác đồ mới đồng hiệu quả.</p>
+                        <div class="relative group">
+                            <canvas id="m3-canvas" width="420" height="305" onclick="openChartZoom('m3-canvas', '3. Chuyển đổi phác đồ — So sánh phác đồ gốc và mới', 'm3-chart-caption')" title="Nhấn để phóng to đồ thị" class="w-full h-auto rounded-xl bg-slate-50/70 border border-slate-200/70 cursor-zoom-in"></canvas>
+                            <button type="button" onclick="openChartZoom('m3-canvas', '3. Chuyển đổi phác đồ — So sánh phác đồ gốc và mới', 'm3-chart-caption')" title="Phóng to đồ thị" class="no-print absolute top-2 right-2 px-2 py-1 rounded-lg bg-white/90 hover:bg-white border border-slate-200/90 shadow-sm text-[11px] font-semibold text-slate-700 hover:text-[#0056b3] inline-flex items-center gap-1 opacity-85 group-hover:opacity-100 transition-all cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6"/></svg>
+                                <span>Phóng to</span>
+                            </button>
+                        </div>
+                        <p id="m3-chart-caption" class="text-xs text-slate-500 mt-2.5 leading-relaxed">So sánh Tổng liều D, BED và EQD2 giữa phác đồ gốc và phác đồ mới đồng hiệu quả.</p>
                     </div>
 
                     <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-2.5">
@@ -1333,6 +1371,7 @@
                             </div>
                         </div>
                         <p id="m3-oar-summary" class="text-xs text-slate-600 leading-relaxed"></p>
+                        <div id="m3-medical-advice" class="pt-2 border-t border-slate-200/80 text-xs text-slate-600 leading-relaxed"></div>
                     </div>
                 </div>
             </div>
@@ -1346,7 +1385,7 @@
                     <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Sửa sai phân liều &amp; Bù gián đoạn Điều trị</h1>
                 </div>
                 <div class="no-print flex flex-wrap items-center gap-2.5">
-                    <button onclick="openGuide('mod4', '4. Sửa sai & Bù liều', 'sec-mod4')" class="guide-trigger-btn px-4 py-2 rounded-full border border-blue-200 bg-brandLight hover:bg-[#0062cc] text-[#0056b3] hover:text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                    <button onclick="openGuide('mod4', '4. Sửa sai & Bù liều', 'sec-mod4')" class="guide-trigger-btn px-4 py-2 rounded-full border border-slate-200 bg-slate-50 hover:bg-brandLight hover:text-[#0056b3] hover:border-blue-200 text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 transition-all cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
                         <span>Hướng dẫn sử dụng</span>
                     </button>
@@ -1506,11 +1545,18 @@
                 <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
                     <div>
                         <h2 class="text-base font-bold text-slate-900 mb-3">Biểu đồ phân bố đã chiếu và cần bù</h2>
-                        <canvas id="m4-canvas" width="420" height="305" class="w-full h-auto rounded-xl bg-slate-50/70 border border-slate-200/70"></canvas>
+                        <div class="relative group">
+                            <canvas id="m4-canvas" width="420" height="305" onclick="openChartZoom('m4-canvas', '4. Sửa sai & Bù liều — Phân bố đã chiếu và cần bù', 'm4-chart-caption')" title="Nhấn để phóng to đồ thị" class="w-full h-auto rounded-xl bg-slate-50/70 border border-slate-200/70 cursor-zoom-in"></canvas>
+                            <button type="button" onclick="openChartZoom('m4-canvas', '4. Sửa sai & Bù liều — Phân bố đã chiếu và cần bù', 'm4-chart-caption')" title="Phóng to đồ thị" class="no-print absolute top-2 right-2 px-2 py-1 rounded-lg bg-white/90 hover:bg-white border border-slate-200/90 shadow-sm text-[11px] font-semibold text-slate-700 hover:text-[#0056b3] inline-flex items-center gap-1 opacity-85 group-hover:opacity-100 transition-all cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6"/></svg>
+                                <span>Phóng to</span>
+                            </button>
+                        </div>
                         <p id="m4-chart-caption" class="text-xs text-slate-500 mt-2.5 leading-relaxed">So sánh kế hoạch gốc với phần đã chiếu sai (đỏ cảnh báo) và phần cần bù hiệu chỉnh (xanh dương).</p>
                     </div>
 
                     <div id="m4-verify-card" class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-2"></div>
+                    <div id="m4-medical-advice" class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 text-xs text-slate-600 leading-relaxed"></div>
                 </div>
             </div>
         </section>
@@ -1690,7 +1736,7 @@
                         </div>
 
                         <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100 text-[13px] text-slate-700 leading-relaxed">
-                            <strong class="text-indigo-700">Ví dụ đối chiếu chuẩn:</strong> <span class="math-inline" data-katex="30 \times 2.0\text{ Gy}">30 × 2.0 Gy</span> <span class="math-token">(<span class="math-inline" data-katex="\frac{\alpha}{\beta}">α/β</span><sub class="vi-sub">bướu</sub> <span class="math-inline" data-katex="= 10">= 10</span>),</span> <span class="math-inline" data-katex="T = 42, T_k = 28, K = 0.9">T = 42, T<sub>k</sub> = 28, K = 0.9</span> → <span class="math-token"><span class="math-inline" data-katex="\mathrm{BED}_0 = 72.00\text{ Gy}_{10}">BED<sub>0</sub> = 72.00 Gy<sub>10</sub></span>,</span> hao hụt <span class="math-inline" data-katex="12.60\text{ Gy}_{10}">12.60 Gy<sub>10</sub></span> <span class="math-token">(<span class="math-inline" data-katex="17.5\% \approx 5.3">17.5% ≈ 5.3</span> buổi 2 Gy),</span> <span class="math-token"><span class="math-inline" data-katex="\mathrm{BED}">BED</span><sub class="vi-sub">thực</sub> <span class="math-inline" data-katex="= 59.40\text{ Gy}_{10}">= 59.40 Gy<sub>10</sub></span>,</span> <span class="math-token"><span class="math-inline" data-katex="\mathrm{EQD2} = 49.50\text{ Gy}">EQD2 = 49.50 Gy</span>.</span>
+                            <strong class="text-indigo-700">Ví dụ đối chiếu chuẩn:</strong> <span class="math-inline" data-katex="30 \times 2.0\text{ Gy}">30 × 2.0 Gy</span> <span class="math-token">(<span class="math-inline" data-katex="\frac{\alpha}{\beta}">α/β</span><sub class="vi-sub">bướu</sub> <span class="math-inline" data-katex="= 10">= 10</span>),</span> <span class="math-inline" data-katex="T = 42, T_k = 28, K = 0.9">T = 42, T<sub>k</sub> = 28, K = 0.9</span> → <span class="math-token"><span class="math-inline" data-katex="\mathrm{BED}_0 = 72.00\text{ Gy}_{10}">BED<sub>0</sub> = 72.00 Gy</span>,</span> hao hụt <span class="math-inline" data-katex="12.60\text{ Gy}_{10}">12.60 Gy</span> <span class="math-token">(<span class="math-inline" data-katex="17.5\% \approx 5.3">17.5% ≈ 5.3</span> buổi 2 Gy),</span> <span class="math-token"><span class="math-inline" data-katex="\mathrm{BED}">BED</span><sub class="vi-sub">thực</sub> <span class="math-inline" data-katex="= 59.40\text{ Gy}_{10}">= 59.40 Gy</span>,</span> <span class="math-token"><span class="math-inline" data-katex="\mathrm{EQD2} = 49.50\text{ Gy}">EQD2 = 49.50 Gy</span>.</span>
                         </div>
                     </section>
 
@@ -1791,6 +1837,25 @@
         </section>
 
     </main>
+
+    <!-- Modal phóng to đồ thị (dùng chung cho cả 4 mô-đun) -->
+    <div id="chart-zoom-modal" onclick="if (event.target === this) closeChartZoom()" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200/80 flex items-center justify-between gap-3 bg-slate-50/80">
+                <h3 id="chart-zoom-title" class="text-sm sm:text-base font-bold text-slate-900 truncate">Biểu đồ trực quan</h3>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="adjustChartZoom(-0.25)" title="Thu nhỏ" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer">−</button>
+                    <button type="button" id="chart-zoom-reset-btn" onclick="resetChartZoom()" title="Đặt lại 100%" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 tabular-nums cursor-pointer">100%</button>
+                    <button type="button" onclick="adjustChartZoom(0.25)" title="Phóng to thêm" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer">+</button>
+                    <button type="button" onclick="closeChartZoom()" title="Đóng (Esc)" class="ml-1.5 w-8 h-8 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-500 inline-flex items-center justify-center font-bold cursor-pointer">✕</button>
+                </div>
+            </div>
+            <div id="chart-zoom-viewport" class="flex-1 overflow-auto p-4 sm:p-6 bg-slate-50/50 flex items-center justify-center">
+                <img id="chart-zoom-img" src="" alt="Biểu đồ phóng to" style="transform-origin: center center;" class="w-full max-w-2xl h-auto rounded-xl bg-white border border-slate-200/80 shadow-sm transition-transform duration-150">
+            </div>
+            <div id="chart-zoom-caption" class="px-5 py-3 border-t border-slate-200/80 bg-white text-xs text-slate-600 leading-relaxed"></div>
+        </div>
+    </div>
 
     <!-- ================= JAVASCRIPT LOGIC ================= -->
     <script>
@@ -1949,6 +2014,58 @@
             return Number.isInteger(num) ? String(num) : String(parseFloat(num.toFixed(2)));
         }
 
+        function renderMedicalAdvice(elId, adviceText) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.innerHTML = `<strong class="text-[#0056b3]">Lời khuyên:</strong> <span class="text-slate-700">${adviceText}</span><div class="text-[11px] text-slate-600 mt-1">Lưu ý: Chỉ mang tính tham khảo học thuật, không thay thế chỉ định của bác sĩ chuyên khoa xạ trị.</div>`;
+        }
+
+        let currentChartZoom = 1;
+        function applyChartZoomScale() {
+            const img = document.getElementById('chart-zoom-img');
+            const btn = document.getElementById('chart-zoom-reset-btn');
+            if (img) {
+                img.style.width = `${Math.round(currentChartZoom * 100)}%`;
+                img.style.maxWidth = currentChartZoom > 1 ? 'none' : '42rem';
+            }
+            if (btn) btn.textContent = `${Math.round(currentChartZoom * 100)}%`;
+        }
+        function openChartZoom(canvasId, title, captionId) {
+            const canvas = document.getElementById(canvasId);
+            const modal = document.getElementById('chart-zoom-modal');
+            const img = document.getElementById('chart-zoom-img');
+            const titleEl = document.getElementById('chart-zoom-title');
+            const capEl = document.getElementById('chart-zoom-caption');
+            if (!canvas || !modal || !img) return;
+            img.src = canvas.toDataURL('image/png');
+            if (titleEl) titleEl.textContent = title || 'Biểu đồ trực quan';
+            if (capEl) {
+                const srcCap = captionId ? document.getElementById(captionId) : null;
+                capEl.innerHTML = srcCap ? srcCap.innerHTML : '';
+                capEl.classList.toggle('hidden', !srcCap || !srcCap.textContent.trim());
+            }
+            currentChartZoom = 1;
+            applyChartZoomScale();
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeChartZoom() {
+            const modal = document.getElementById('chart-zoom-modal');
+            if (modal) modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        function adjustChartZoom(delta) {
+            currentChartZoom = Math.min(2.5, Math.max(0.75, +(currentChartZoom + delta).toFixed(2)));
+            applyChartZoomScale();
+        }
+        function resetChartZoom() {
+            currentChartZoom = 1;
+            applyChartZoomScale();
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeChartZoom();
+        });
+
         // ---------------- MODULE 01 ----------------
         function setM1Chart(type) {
             m1ChartType = type;
@@ -1958,9 +2075,6 @@
             document.getElementById('m1-btn-sf').className = type === 'sf'
                 ? 'px-3 py-1 rounded-full bg-white text-[#0056b3] shadow-sm'
                 : 'px-3 py-1 rounded-full text-slate-600';
-            document.getElementById('m1-chart-caption').textContent = type === 'bar'
-                ? 'Đối chiếu trực quan tổng liều D, BED và EQD2 giữa mô lành và mô bướu.'
-                : 'Đường cong sống sót tế bào theo mô hình Tuyến tính – Bậc hai (LQ).';
             calcMod1();
         }
 
@@ -1996,10 +2110,10 @@
 
             document.getElementById('m1-total-d').textContent = `${D.toFixed(2)} Gy`;
             document.getElementById('m1-bed-oar').textContent = bedOar.toFixed(2);
-            document.getElementById('m1-bed-oar-unit').innerHTML = `Gy<sub>${abOarStr}</sub>`;
+            document.getElementById('m1-bed-oar-unit').innerHTML = `Gy`;
             document.getElementById('m1-eqd2-oar').textContent = eqd2Oar.toFixed(2);
             document.getElementById('m1-bed-tumor').textContent = bedTumor.toFixed(2);
-            document.getElementById('m1-bed-tumor-unit').innerHTML = `Gy<sub>${abTumorStr}</sub>`;
+            document.getElementById('m1-bed-tumor-unit').innerHTML = `Gy`;
             document.getElementById('m1-eqd2-tumor').textContent = eqd2Tumor.toFixed(2);
 
             // QA Steps
@@ -2020,7 +2134,7 @@
                         <span class="qa-frac"><span class="qa-num">${dStr}</span><span class="qa-den">${abOarStr}</span></span>
                         <span class="qa-paren">)</span>
                         <span>=</span>
-                        <span class="qa-pill qa-pill-blue">${bedOar.toFixed(2)} Gy<sub>${abOarStr}</sub></span>
+                        <span class="qa-pill qa-pill-blue">${bedOar.toFixed(2)} Gy</span>
                     </div>
                     <div class="qa-eq">
                         <span>EQD2<sub>lành</sub> =</span>
@@ -2038,7 +2152,7 @@
                         <span class="qa-frac"><span class="qa-num">${dStr}</span><span class="qa-den">${abTumorStr}</span></span>
                         <span class="qa-paren">)</span>
                         <span>=</span>
-                        <span class="qa-pill qa-pill-amber">${bedTumor.toFixed(2)} Gy<sub>${abTumorStr}</sub></span>
+                        <span class="qa-pill qa-pill-amber">${bedTumor.toFixed(2)} Gy</span>
                     </div>
                     <div class="qa-eq">
                         <span>EQD2<sub>bướu</sub> =</span>
@@ -2078,6 +2192,47 @@
             } else {
                 bioEl.innerHTML = `Hiệu quả sinh học tương đương giữa mô bướu và mô lành (chênh lệch EQD2 ≈ 0.00 Gy).`;
             }
+
+            // Nhận xét sơ bộ về đồ thị (cập nhật mỗi khi đồ thị hoặc thông số thay đổi)
+            const captionEl = document.getElementById('m1-chart-caption');
+            if (m1ChartType === 'bar') {
+                if (diffEqd2 > 0.05) {
+                    captionEl.innerHTML = `<strong>Nhận xét đồ thị:</strong> Từ tổng liều vật lý ${D.toFixed(2)} Gy, cột BED Bướu (${bedTumor.toFixed(2)} Gy) và EQD2 Bướu (${eqd2Tumor.toFixed(2)} Gy) đều cao hơn mô lành (${bedOar.toFixed(2)} Gy; ${eqd2Oar.toFixed(2)} Gy), cho thấy hiệu ứng sinh học tập trung vào mô đích.`;
+                } else if (diffEqd2 < -0.05) {
+                    captionEl.innerHTML = `<strong>Nhận xét đồ thị:</strong> Cột BED Lành (${bedOar.toFixed(2)} Gy) và EQD2 Lành (${eqd2Oar.toFixed(2)} Gy) đang cao hơn mô bướu (${bedTumor.toFixed(2)} Gy; ${eqd2Tumor.toFixed(2)} Gy) do α/β mô lành thấp hơn, cần chú ý tải liều lên mô lành.`;
+                } else {
+                    captionEl.innerHTML = `<strong>Nhận xét đồ thị:</strong> Chiều cao hai cột EQD2 Bướu (${eqd2Tumor.toFixed(2)} Gy) và EQD2 Lành (${eqd2Oar.toFixed(2)} Gy) gần tương đương nhau, hiệu ứng sinh học phân bố cân bằng giữa u và mô lành.`;
+                }
+            } else {
+                if (abTumor < abOar - 0.05) {
+                    captionEl.innerHTML = `<strong>Nhận xét đồ thị:</strong> Đường cong sống sót mô bướu (α/β = ${abTumorStr} Gy) dốc xuống nhanh hơn mô lành (α/β = ${abOarStr} Gy) ở liều d = ${dStr} Gy/buổi, cho thấy mô bướu nhạy cảm với tăng liều/phân liều hơn.`;
+                } else if (abTumor > abOar + 0.05) {
+                    captionEl.innerHTML = `<strong>Nhận xét đồ thị:</strong> Đường cong mô lành (α/β = ${abOarStr} Gy) uốn cong mạnh hơn mô bướu (α/β = ${abTumorStr} Gy) khi tăng liều mỗi buổi; chia nhỏ phân liều giúp bảo tồn mô lành tốt hơn.`;
+                } else {
+                    captionEl.innerHTML = `<strong>Nhận xét đồ thị:</strong> Hai đường cong sống sót LQ gần như trùng khớp do tỷ số α/β của mô lành và mô bướu tương đương nhau (≈ ${abTumorStr} Gy).`;
+                }
+            }
+
+            // Lời khuyên y tế cơ bản
+            let adviceText = '';
+            if (diffEqd2 > 0.05) {
+                if (d >= 5.0) {
+                    adviceText = `Phác đồ giảm phân liều cực đại (SBRT) tận dụng tốt đặc tính α/β thấp của bướu, nhưng đòi hỏi cố định chính xác, IGRT và kiểm soát nghiêm ngặt giới hạn liều mô lành lân cận (trực tràng, bàng quang, tủy sống).`;
+                } else if (d > 2.2) {
+                    adviceText = `Phác đồ giảm phân liều vừa giúp tối ưu diệt u và rút ngắn thời gian điều trị; vẫn cần kiểm tra biểu đồ liều–thể tích (DVH) và theo dõi độc tính cấp/muộn tại cơ quan nguy cấp.`;
+                } else {
+                    adviceText = `Lợi thế sinh học nghiêng về diệt u ở mức phân liều an toàn; tiếp tục duy trì theo dõi đáp ứng lâm sàng và bảo vệ mô lành theo quy trình chuẩn.`;
+                }
+            } else if (diffEqd2 < -0.05) {
+                if (d > 2.2) {
+                    adviceText = `Tăng liều mỗi buổi (d = ${dStr} Gy) làm tăng mạnh độc tính muộn trên mô lành (RE mô lành = ${reOar.toFixed(2)}). Nếu không dùng kỹ thuật khu trú liều cao bảo vệ OAR, nên cân nhắc chia nhỏ phân liều (~1.8–2.0 Gy/buổi).`;
+                } else {
+                    adviceText = `EQD2 mô lành đang cao hơn mô bướu; cần ưu tiên tối ưu kế hoạch xạ trị (IMRT/VMAT) để giảm thể tích mô lành nhận liều cao và theo dõi sát dấu hiệu độc tính.`;
+                }
+            } else {
+                adviceText = `Hiệu quả sinh học giữa mô bướu và mô lành cân bằng; cần đánh giá thêm phân bố liều không gian (DVH) và thể trạng bệnh nhân khi lựa chọn phác đồ.`;
+            }
+            renderMedicalAdvice('m1-medical-advice', adviceText);
 
             drawM1Chart(D, bedOar, eqd2Oar, bedTumor, eqd2Tumor, abOar, abTumor);
             fitQaEquations();
@@ -2299,16 +2454,16 @@
             const dStr = formatNumTrim(d);
 
             document.getElementById('m2-bed-raw').textContent = rawBed.toFixed(2);
-            document.getElementById('m2-bed-raw-unit').innerHTML = `Gy<sub>${abTumorStr}</sub>`;
+            document.getElementById('m2-bed-raw-unit').innerHTML = `Gy`;
             document.getElementById('m2-bed-loss').textContent = lossBed > 0 ? `-${lossBed.toFixed(2)}` : '0.00';
-            document.getElementById('m2-bed-loss-unit').innerHTML = `Gy<sub>${abTumorStr}</sub>`;
+            document.getElementById('m2-bed-loss-unit').innerHTML = `Gy`;
             document.getElementById('m2-bed-net').textContent = netBed.toFixed(2);
-            document.getElementById('m2-bed-net-unit').innerHTML = `Gy<sub>${abTumorStr}</sub>`;
+            document.getElementById('m2-bed-net-unit').innerHTML = `Gy`;
             document.getElementById('m2-eqd2-net').textContent = netEqd2.toFixed(2);
 
-            document.getElementById('m2-oar-raw').innerHTML = `${oarRaw.toFixed(2)} Gy<sub>${abOarStr}</sub>`;
-            document.getElementById('m2-oar-loss').innerHTML = oarLoss > 0 ? `-${oarLoss.toFixed(2)} Gy<sub>${abOarStr}</sub>` : `0.00 Gy<sub>${abOarStr}</sub>`;
-            document.getElementById('m2-oar-net').innerHTML = `${oarNet.toFixed(2)} Gy<sub>${abOarStr}</sub>`;
+            document.getElementById('m2-oar-raw').innerHTML = `${oarRaw.toFixed(2)} Gy`;
+            document.getElementById('m2-oar-loss').innerHTML = oarLoss > 0 ? `-${oarLoss.toFixed(2)} Gy` : `0.00 Gy`;
+            document.getElementById('m2-oar-net').innerHTML = `${oarNet.toFixed(2)} Gy`;
 
             document.getElementById('m2-qa-steps').innerHTML = `
                 <div class="qa-box">
@@ -2320,21 +2475,21 @@
                         <span class="qa-frac"><span class="qa-num">${dStr}</span><span class="qa-den">${abTumorStr}</span></span>
                         <span class="qa-paren">)</span>
                         <span>=</span>
-                        <span class="qa-pill qa-pill-blue">${rawBed.toFixed(2)} Gy<sub>${abTumorStr}</sub></span>
+                        <span class="qa-pill qa-pill-blue">${rawBed.toFixed(2)} Gy</span>
                     </div>
                 </div>
                 <div class="qa-box">
                     <div class="qa-tag">HAO HỤT</div>
                     <div class="qa-eq">
                         <span>ΔBED = ${formatNumTrim(K)} × max(0, ${formatNumTrim(T)} − ${formatNumTrim(Tk)}) =</span>
-                        <span class="qa-pill qa-pill-amber">${lossBed.toFixed(2)} Gy<sub>${abTumorStr}</sub></span>
+                        <span class="qa-pill qa-pill-amber">${lossBed.toFixed(2)} Gy</span>
                     </div>
                 </div>
                 <div class="qa-box space-y-2">
                     <div class="qa-tag">THỰC TẾ</div>
                     <div class="qa-eq">
                         <span>BED<sub>thực</sub> = ${rawBed.toFixed(2)} − ${lossBed.toFixed(2)} =</span>
-                        <span class="qa-pill qa-pill-emerald">${netBed.toFixed(2)} Gy<sub>${abTumorStr}</sub></span>
+                        <span class="qa-pill qa-pill-emerald">${netBed.toFixed(2)} Gy</span>
                     </div>
                     <div class="qa-eq">
                         <span>EQD2 =</span>
@@ -2364,11 +2519,19 @@
             document.getElementById('m2-loss-fx').textContent = lostFx > 0 ? `-${lostFx.toFixed(1)} buổi 2 Gy` : '0.0 buổi 2 Gy';
 
             const summaryEl = document.getElementById('m2-repop-summary');
+            let m2Advice = '';
             if (extraDays > 0 && lossBed > 0) {
                 summaryEl.innerHTML = `Kéo dài <strong>${formatNumTrim(extraDays)} ngày</strong> sau mốc T<sub>k</sub> làm hao hụt <strong>${lossPct.toFixed(1)}%</strong> BED (tương đương mất khoảng <strong>${lostFx.toFixed(1)} buổi chuẩn 2 Gy</strong>).`;
+                if (lossPct >= 15) {
+                    m2Advice = `Kéo dài tổng thời gian điều trị vượt T<sub>k</sub> làm hao hụt đáng kể hiệu quả kiểm soát u (-${lossPct.toFixed(1)}%). Cần hạn chế tối đa gián đoạn không cần thiết; nếu đã trễ lịch, trao đổi với bác sĩ xạ trị về phương án bù liều (như tăng cường 2 buổi/ngày hoặc chiếu thêm cuối tuần).`;
+                } else {
+                    m2Advice = `Có hao hụt nhẹ do tái sinh tăng tốc sau mốc T<sub>k</sub>. Nên duy trì lịch chiếu liên tục (5 buổi/tuần) và theo dõi sát tổng thời gian điều trị để không vượt quá kế hoạch.`;
+                }
             } else {
                 summaryEl.innerHTML = `Thời gian điều trị T = <strong>${formatNumTrim(T)} ngày</strong> chưa vượt mốc trễ T<sub>k</sub> = <strong>${formatNumTrim(Tk)} ngày</strong>, không ghi nhận hao hụt do tái sinh.`;
+                m2Advice = `Tổng thời gian điều trị nằm trong ngưỡng T<sub>k</sub>, chưa chịu ảnh hưởng của tái sinh tăng tốc. Tiếp tục tuân thủ lịch chiếu đều đặn để bảo toàn BED mục tiêu.`;
             }
+            renderMedicalAdvice('m2-medical-advice', m2Advice);
 
             drawM2Chart(rawBed, T, Tk, K, abTumorStr);
             fitQaEquations();
@@ -2603,8 +2766,8 @@
             document.getElementById('m3-t-d2').textContent = `${d2Disp} Gy`;
             document.getElementById('m3-t-D1').textContent = `${D1.toFixed(2)} Gy`;
             document.getElementById('m3-t-D2').textContent = `${D2.toFixed(2)} Gy`;
-            document.getElementById('m3-t-bed1').innerHTML = `${bed1.toFixed(2)} Gy<sub>${abStr}</sub>`;
-            document.getElementById('m3-t-bed2').innerHTML = `${bed2.toFixed(2)} Gy<sub>${abStr}</sub>`;
+            document.getElementById('m3-t-bed1').innerHTML = `${bed1.toFixed(2)} Gy`;
+            document.getElementById('m3-t-bed2').innerHTML = `${bed2.toFixed(2)} Gy`;
             document.getElementById('m3-t-eqd1').textContent = `${eqd1.toFixed(2)} Gy`;
             document.getElementById('m3-t-eqd2').textContent = `${eqd2.toFixed(2)} Gy`;
 
@@ -2614,11 +2777,11 @@
                 : `tăng ${Math.abs(deltaD).toFixed(2)} Gy tổng liều vật lý`;
 
             const roundingNote = mode === 'fix-n2'
-                ? `Ghi chú làm tròn: D<sub>2</sub> = ${D2.toFixed(2)} Gy được tính từ nghiệm chính xác d<sub>2</sub> = ${d2.toFixed(4)} Gy để bảo toàn tuyệt đối BED = ${bed1.toFixed(2)} Gy<sub>${abStr}</sub>.`
-                : `Ghi chú làm tròn: D<sub>2</sub> = ${D2.toFixed(2)} Gy được tính từ nghiệm chính xác n<sub>2</sub> = ${n2.toFixed(2)} buổi (với d<sub>2</sub> = ${formatNumTrim(d2)} Gy) để bảo toàn BED = ${bed1.toFixed(2)} Gy<sub>${abStr}</sub>.`;
+                ? `Ghi chú làm tròn: D<sub>2</sub> = ${D2.toFixed(2)} Gy được tính từ nghiệm chính xác d<sub>2</sub> = ${d2.toFixed(4)} Gy để bảo toàn tuyệt đối BED = ${bed1.toFixed(2)} Gy.`
+                : `Ghi chú làm tròn: D<sub>2</sub> = ${D2.toFixed(2)} Gy được tính từ nghiệm chính xác n<sub>2</sub> = ${n2.toFixed(2)} buổi (với d<sub>2</sub> = ${formatNumTrim(d2)} Gy) để bảo toàn BED = ${bed1.toFixed(2)} Gy.`;
 
             document.getElementById('m3-note').innerHTML = `
-                <div><strong>Nhận xét:</strong> Chuyển từ <strong>${D1.toFixed(2)} Gy / ${n1Disp}fx</strong> sang <strong>${D2.toFixed(2)} Gy / ${n2Disp}fx</strong> (${deltaText}) trong khi giữ nguyên <strong>BED = ${bed1.toFixed(2)} Gy<sub>${abStr}</sub></strong>.</div>
+                <div><strong>Nhận xét:</strong> Chuyển từ <strong>${D1.toFixed(2)} Gy / ${n1Disp}fx</strong> sang <strong>${D2.toFixed(2)} Gy / ${n2Disp}fx</strong> (${deltaText}) trong khi giữ nguyên <strong>BED = ${bed1.toFixed(2)} Gy</strong>.</div>
                 <div class="pt-2 border-t border-blue-200/70 text-[11px] text-slate-600">${roundingNote}</div>
             `;
 
@@ -2653,7 +2816,7 @@
                             <span class="qa-frac"><span class="qa-num">${d1Str}</span><span class="qa-den">${abStr}</span></span>
                             <span class="qa-paren">)</span>
                             <span>=</span>
-                            <span class="qa-pill qa-pill-blue">${bed1.toFixed(2)} Gy<sub>${abStr}</sub></span>
+                            <span class="qa-pill qa-pill-blue">${bed1.toFixed(2)} Gy</span>
                         </div>
                     </div>
                     <div class="qa-box">
@@ -2702,7 +2865,7 @@
                             <span class="qa-frac"><span class="qa-num">${d1Str}</span><span class="qa-den">${abStr}</span></span>
                             <span class="qa-paren">)</span>
                             <span>=</span>
-                            <span class="qa-pill qa-pill-blue">${bed1.toFixed(2)} Gy<sub>${abStr}</sub></span>
+                            <span class="qa-pill qa-pill-blue">${bed1.toFixed(2)} Gy</span>
                         </div>
                     </div>
                     <div class="qa-box">
@@ -2752,13 +2915,18 @@
             oarEqdEl.className = `text-sm font-bold mt-0.5 ${deltaOar > 0.05 ? 'text-rose-600' : (deltaOar < -0.05 ? 'text-emerald-700' : 'text-slate-900')}`;
 
             const oarSummary = document.getElementById('m3-oar-summary');
+            let m3Advice = '';
             if (deltaOar > 0.05) {
                 oarSummary.innerHTML = `Mô lành muộn (α/β = 3 Gy) chịu EQD2 <strong class="text-rose-600">tăng +${deltaOar.toFixed(2)} Gy</strong> (${eqdOar1.toFixed(2)} → ${eqdOar2.toFixed(2)} Gy) – cần kiểm soát chặt thể tích OAR.`;
+                m3Advice = `Phác đồ mới làm tăng tải liều sinh học lên mô lành muộn (+${deltaOar.toFixed(2)} Gy EQD2). Khi chuyển đổi cần kiểm tra kỹ giới hạn liều từng cơ quan nguy cấp (DVH), ưu tiên kỹ thuật điều biến liều (IMRT/VMAT) và theo dõi độc tính muộn.`;
             } else if (deltaOar < -0.05) {
                 oarSummary.innerHTML = `Mô lành muộn (α/β = 3 Gy) chịu EQD2 <strong class="text-emerald-700">giảm ${deltaOar.toFixed(2)} Gy</strong> (${eqdOar1.toFixed(2)} → ${eqdOar2.toFixed(2)} Gy) – có lợi cho bảo vệ OAR.`;
+                m3Advice = `Phác đồ mới giúp giảm EQD2 lên mô lành muộn (${deltaOar.toFixed(2)} Gy) trong khi vẫn bảo toàn BED diệt u. Vẫn cần đối chiếu tổng thời gian điều trị (tránh kéo dài làm tăng tái sinh) và thể trạng bệnh nhân.`;
             } else {
                 oarSummary.innerHTML = `Mô lành muộn (α/β = 3 Gy) chịu EQD2 tương đương (${eqdOar1.toFixed(2)} → ${eqdOar2.toFixed(2)} Gy).`;
+                m3Advice = `Hai phác đồ tương đương về cả BED diệt u lẫn EQD2 mô lành muộn. Cần kiểm tra thêm tổng thời gian điều trị và lịch trình thực tế của khoa xạ trị trước khi áp dụng.`;
             }
+            renderMedicalAdvice('m3-medical-advice', m3Advice);
 
             drawM3Chart(D1, D2, bed1, bed2, eqd1, eqd2, abStr);
             fitQaEquations();
@@ -3000,16 +3168,21 @@
                         </div>
                         <div class="px-3 py-2 rounded-lg bg-white border border-slate-200/70 flex items-center justify-between text-xs">
                             <span class="text-slate-600">Mô lành (α/β = 3 Gy)</span>
-                            <span class="font-semibold text-slate-800">${bedPlan3.toFixed(2)} = <strong class="text-emerald-700">${bedAct3.toFixed(2)} Gy<sub>3</sub></strong></span>
+                            <span class="font-semibold text-slate-800">${bedPlan3.toFixed(2)} = <strong class="text-emerald-700">${bedAct3.toFixed(2)} Gy</strong></span>
                         </div>
                         <div class="px-3 py-2 rounded-lg bg-white border border-slate-200/70 flex items-center justify-between text-xs">
                             <span class="text-slate-600">Mô bướu (α/β = 10 Gy)</span>
-                            <span class="font-semibold text-slate-800">${bedPlan10.toFixed(2)} = <strong class="text-emerald-700">${bedAct10.toFixed(2)} Gy<sub>10</sub></strong></span>
+                            <span class="font-semibold text-slate-800">${bedPlan10.toFixed(2)} = <strong class="text-emerald-700">${bedAct10.toFixed(2)} Gy</strong></span>
                         </div>
                         <p class="text-[11px] text-slate-500 leading-relaxed pt-0.5">Tổng BED thực tế sau bù khớp tuyệt đối kế hoạch gốc cho mọi tỷ số α/β.</p>
                     `;
+                    const m4AdviceA = (lieuBu > p * 1.35 || lieuBu < p * 0.65)
+                        ? `Liều/buổi bù (${lieuBu.toFixed(2)} Gy) chênh lệch khá lớn so với kế hoạch gốc (${formatNumTrim(p)} Gy). Cần bác sĩ xạ trị & kỹ sư vật lý kiểm tra lại tính khả thi lâm sàng, làm tròn số buổi thực tế (n<sub>bù</sub> = ${soBuoi.toFixed(2)}) và đánh giá nguy cơ độc tính cấp.`
+                        : `Phương pháp Joiner triệt tiêu đồng thời α và β, giúp bảo toàn hiệu ứng sinh học cho cả mô lành và mô bướu. Khi triển khai thực tế, làm tròn số buổi nguyên phù hợp và xác nhận lại kế hoạch trên hệ thống TPS.`;
+                    renderMedicalAdvice('m4-medical-advice', m4AdviceA);
                 } else {
                     verifyCard.innerHTML = `<div class="text-xs text-rose-700 font-medium">Không thể kiểm chứng Joiner khi dữ liệu vượt kế hoạch gốc.</div>`;
+                    renderMedicalAdvice('m4-medical-advice', 'Thông số đã chiếu vượt quá hoặc không tương thích với kế hoạch gốc; cần hội chẩn trực tiếp với bác sĩ xạ trị và kỹ sư vật lý y khoa để đánh giá lại liều tích lũy (DVH) và phương án xử lý sự cố.');
                 }
 
                 drawM4Chart(P, E, dBu, 'Kế hoạch gốc (P)', 'Chiếu sai + Cần bù', 'A');
@@ -3036,7 +3209,7 @@
                 const actualTotalBed = doneBed - penalty + totalRemDose * (1 + dNew / ab);
 
                 document.getElementById('m4-kpi1-label').textContent = 'BED cần bù thêm';
-                document.getElementById('m4-kpi1-val').innerHTML = `+${penalty.toFixed(2)} Gy<sub>${abStr}</sub>`;
+                document.getElementById('m4-kpi1-val').innerHTML = `+${penalty.toFixed(2)} Gy`;
                 document.getElementById('m4-kpi2-label').innerHTML = 'Liều/buổi mới (d<sub>mới</sub>)';
                 document.getElementById('m4-kpi2-val').textContent = `${dNew.toFixed(2)} Gy`;
 
@@ -3058,14 +3231,14 @@
                         <div class="qa-tag">HAO HỤT</div>
                         <div class="qa-eq">
                             <span>BED<sub>bù</sub> = ${formatNumTrim(K)} × ${formatNumTrim(gap)} =</span>
-                            <span class="qa-pill qa-pill-amber">+${penalty.toFixed(2)} Gy<sub>${abStr}</sub></span>
+                            <span class="qa-pill qa-pill-amber">+${penalty.toFixed(2)} Gy</span>
                         </div>
                     </div>
                     <div class="qa-box">
                         <div class="qa-tag">BED CẦN BÙ</div>
                         <div class="qa-eq">
                             <span>BED<sub>còn</sub> = ${targetBed.toFixed(2)} − ${doneBed.toFixed(2)} + ${penalty.toFixed(2)} =</span>
-                            <span class="qa-pill qa-pill-blue">${needRemBed.toFixed(2)} Gy<sub>${abStr}</sub></span>
+                            <span class="qa-pill qa-pill-blue">${needRemBed.toFixed(2)} Gy</span>
                         </div>
                     </div>
                     <div class="qa-box">
@@ -3086,13 +3259,17 @@
                     </div>
                     <div class="px-3 py-2 rounded-lg bg-white border border-slate-200/70 flex items-center justify-between text-xs">
                         <span class="text-slate-600">BED mục tiêu vs. Thực tế</span>
-                        <span class="font-semibold text-slate-800">${targetBed.toFixed(2)} = <strong class="text-emerald-700">${actualTotalBed.toFixed(2)} Gy<sub>${abStr}</sub></strong></span>
+                        <span class="font-semibold text-slate-800">${targetBed.toFixed(2)} = <strong class="text-emerald-700">${actualTotalBed.toFixed(2)} Gy</strong></span>
                     </div>
                     <div class="px-3 py-2 rounded-lg bg-white border border-slate-200/70 flex items-center justify-between text-xs">
                         <span class="text-slate-600">Tổng liều vật lý mới</span>
                         <span class="font-semibold text-slate-800">${(done * d + totalRemDose).toFixed(2)} Gy <span class="text-slate-400">(gốc ${(n * d).toFixed(2)} Gy)</span></span>
                     </div>
                 `;
+                const m4AdviceB = (dNew > d * 1.25)
+                    ? `Liều/buổi mới (${dNew.toFixed(2)} Gy) tăng đáng kể so với liều gốc (${formatNumTrim(d)} Gy), có thể làm tăng nguy cơ độc tính muộn ở mô lành. Nên cân nhắc chiếu bù 2 lần/ngày (cách nhau ≥ 6 giờ) hoặc chiếu thêm ngày cuối tuần để giữ liều/buổi an toàn.`
+                    : `Mức tăng liều/buổi (${dNew.toFixed(2)} Gy) nằm trong ngưỡng dễ dung nạp hơn để bù phần BED hao hụt do nghỉ ${formatNumTrim(gap)} ngày. Cần theo dõi sát phản ứng mô lành và hoàn tất phần còn lại đúng tiến độ.`;
+                renderMedicalAdvice('m4-medical-advice', m4AdviceB);
 
                 drawM4Chart(n * d, done * d, totalRemDose, 'Kế hoạch gốc', 'Đã chiếu + Bù', 'B');
             }
